@@ -1,4 +1,4 @@
-﻿// diy.js —— P7 DIY 编辑器：1000×1404 制卡画布
+// diy.js —— P7 DIY 编辑器：1000×1404 制卡画布
 import { api } from "../api.js";
 import { store } from "../store.js";
 import { toast } from "../ui/toast.js";

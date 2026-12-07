@@ -1,4 +1,4 @@
-﻿// diy-render.js —— DIY 卡面渲染器（2026-11-30 复刻版）
+// diy-render.js —— DIY 卡面渲染器（2026-11-30 复刻版）
 // 逐层对齐原版 diykard（index-CTw2cKeY.js）的 common / location / flash 三段函数。
 // 这里只画，不管状态与素材加载；调用方传 (ctx, state, imgs)。
 export const CW = 1000;
