@@ -272,6 +272,26 @@ function setIconImage(s, imgs) {
   return imgs.cornerImage || imgs.setIcon;
 }
 
+// 内置套装角标素材由 design/gen-set-icons.py 重制为 4×（真 alpha，去掉了纸底方块）。
+// 老语义是「素材像素 × setIconScale」，素材放大 4 倍会让角标也放大 4 倍，
+// 所以内置角标改按「原素材宽」算盒子；自定义上传的角标（模板预设 / 手工上传）
+// 仍走素材像素，尺寸行为与改版前完全一致。新增套装时这张表要和脚本 SETS 同步。
+const SET_ICON_BASE_W = {
+  "基础": 52, "军团": 54, "冬季战争": 42, "忠诚": 42, "战区": 56, "战友": 42,
+  "秘密行动": 48, "突破": 54, "血与铁": 47, "海战": 47, "世纪大战": 48,
+};
+const SET_ICON_SRC_SCALE = 4;   // 内置角标素材的放大倍数（与 gen-set-icons.py 的 --scale 对应）
+
+function setIconBox(corner, s, imgs) {
+  const sc = clamp(num(s.setIconScale, 1.25), 0, 3);
+  // 内置素材（/diy-assets/.../cornerIcon/）：按原素材宽算；
+  // 名字不在表里时按素材宽 / 倍数兜底（diy.js 对未知套装会退回「基础」图）。
+  const builtin = !imgs.cornerImage && String(corner.src || "").indexOf("/cornerIcon/") >= 0;
+  const baseW = builtin ? (SET_ICON_BASE_W[s.setIcon] || corner.width / SET_ICON_SRC_SCALE) : 0;
+  const w = (baseW || corner.width) * sc;
+  return { w: w, h: w * corner.height / corner.width };
+}
+
 function categoryImage(s, imgs) {
   return imgs.typeImage || imgs.category;
 }
@@ -416,9 +436,8 @@ function renderCommon(ctx, s, imgs) {
   if (s.rarity && imgs.rarity) ctx.drawImage(imgs.rarity, 500 - imgs.rarity.width / 2, 1348);
   const corner = setIconImage(s, imgs);
   if (corner) {
-    const sc = clamp(num(s.setIconScale, 1.25), 0, 3);
-    const w = corner.width * sc, h = corner.height * sc;
-    ctx.drawImage(corner, 950 - w / 2 + num(s.setIconOffsetX), 1360 - h / 2 + num(s.setIconOffsetY), w, h);
+    const box = setIconBox(corner, s, imgs);
+    ctx.drawImage(corner, 950 - box.w / 2 + num(s.setIconOffsetX), 1360 - box.h / 2 + num(s.setIconOffsetY), box.w, box.h);
   }
 
   drawFooter(ctx, s, "#4e4e4e");
@@ -568,9 +587,8 @@ function renderFlash(ctx, s, imgs) {
   }
   const corner = setIconImage(s, imgs);
   if (corner) {
-    const sc = clamp(num(s.setIconScale, 1.25), 0, 3);
-    const w = corner.width * sc, h = corner.height * sc;
-    ctx.drawImage(corner, 950 - w / 2 + num(s.setIconOffsetX), 1360 - h / 2 + num(s.setIconOffsetY), w, h);
+    const box = setIconBox(corner, s, imgs);
+    ctx.drawImage(corner, 950 - box.w / 2 + num(s.setIconOffsetX), 1360 - box.h / 2 + num(s.setIconOffsetY), box.w, box.h);
   }
   drawFooter(ctx, s, color);
 }
