@@ -19,6 +19,11 @@ import sys
 import zipfile
 from pathlib import Path
 
+try:  # Windows 非 UTF-8 控制台（CI runner 管道下是 cp1252）打印中文会炸
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
 ROOT = Path(__file__).resolve().parents[2]
 JOBS = [  # (来源目录, 附件名)
     ("00_AI速读", "kards-ai-pack.zip"),
