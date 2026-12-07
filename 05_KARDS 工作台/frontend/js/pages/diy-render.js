@@ -1,4 +1,4 @@
-// diy-render.js —— DIY 卡面渲染器（2026-11-30 复刻版）
+﻿// diy-render.js —— DIY 卡面渲染器（2026-11-30 复刻版）
 // 逐层对齐原版 diykard（index-CTw2cKeY.js）的 common / location / flash 三段函数。
 // 这里只画，不管状态与素材加载；调用方传 (ctx, state, imgs)。
 export const CW = 1000;
@@ -280,16 +280,21 @@ const SET_ICON_BASE_W = {
   "基础": 52, "军团": 54, "冬季战争": 42, "忠诚": 42, "战区": 56, "战友": 42,
   "秘密行动": 48, "突破": 54, "血与铁": 47, "海战": 47, "世纪大战": 48,
 };
-const SET_ICON_SRC_SCALE = 4;   // 内置角标素材的放大倍数（与 gen-set-icons.py 的 --scale 对应）
 
 function setIconBox(corner, s, imgs) {
   const sc = clamp(num(s.setIconScale, 1.25), 0, 3);
-  // 内置素材（/diy-assets/.../cornerIcon/）：按原素材宽算；
-  // 名字不在表里时按素材宽 / 倍数兜底（diy.js 对未知套装会退回「基础」图）。
-  const builtin = !imgs.cornerImage && String(corner.src || "").indexOf("/cornerIcon/") >= 0;
-  const baseW = builtin ? (SET_ICON_BASE_W[s.setIcon] || corner.width / SET_ICON_SRC_SCALE) : 0;
-  const w = (baseW || corner.width) * sc;
-  return { w: w, h: w * corner.height / corner.width };
+  // 内置角标（diy.js 不传 cornerImage）按「原素材宽 × 缩放」算，4× 素材不会把角标放大 4 倍；
+  // 自定义上传的角标（模板预设 / 手工上传）传 cornerImage，仍按素材像素，尺寸与改版前一致。
+  // 名字不在表里时退回「基础」的基准宽（diy.js 对未知套装正是加载 基础.png），
+  // 这样素材无论按 1× 还是 4× 重新生成，盒子都不跟着漂。
+  const builtin = !imgs.cornerImage;
+  const known = builtin && Object.prototype.hasOwnProperty.call(SET_ICON_BASE_W, s.setIcon);
+  const baseW = builtin ? (known ? SET_ICON_BASE_W[s.setIcon] : SET_ICON_BASE_W["基础"]) : corner.width;
+  const w = baseW * sc;
+  const h = w * corner.height / corner.width;
+  // 图片还没 load 完（width=0）时别算出 NaN 盒子，直接跳过这一帧
+  if (!isFinite(w) || !isFinite(h) || w <= 0 || h <= 0) return null;
+  return { w: w, h: h };
 }
 
 function categoryImage(s, imgs) {
@@ -435,8 +440,8 @@ function renderCommon(ctx, s, imgs) {
   // 稀有度 / 角标
   if (s.rarity && imgs.rarity) ctx.drawImage(imgs.rarity, 500 - imgs.rarity.width / 2, 1348);
   const corner = setIconImage(s, imgs);
-  if (corner) {
-    const box = setIconBox(corner, s, imgs);
+  const box = corner ? setIconBox(corner, s, imgs) : null;
+  if (box) {
     ctx.drawImage(corner, 950 - box.w / 2 + num(s.setIconOffsetX), 1360 - box.h / 2 + num(s.setIconOffsetY), box.w, box.h);
   }
 
@@ -586,8 +591,8 @@ function renderFlash(ctx, s, imgs) {
     ctx.drawImage(imgs.flashRarity, x, 1342);
   }
   const corner = setIconImage(s, imgs);
-  if (corner) {
-    const box = setIconBox(corner, s, imgs);
+  const box = corner ? setIconBox(corner, s, imgs) : null;
+  if (box) {
     ctx.drawImage(corner, 950 - box.w / 2 + num(s.setIconOffsetX), 1360 - box.h / 2 + num(s.setIconOffsetY), box.w, box.h);
   }
   drawFooter(ctx, s, color);

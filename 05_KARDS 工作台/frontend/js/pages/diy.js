@@ -1,4 +1,4 @@
-// diy.js —— P7 DIY 编辑器：1000×1404 制卡画布
+﻿// diy.js —— P7 DIY 编辑器：1000×1404 制卡画布
 import { api } from "../api.js";
 import { store } from "../store.js";
 import { toast } from "../ui/toast.js";
@@ -202,8 +202,9 @@ async function renderCanvas() {
     ? asset("flashCard/type/" + typeName + ".png")
     : asset("category/" + (typeName === "反制" ? "反制指令" : typeName) + ".png");
   const typeSrc = state.typeImage || baseType;
+  // 角标走 24h 强缓存（server.py 的 _CACHE_IMMUTABLE），换素材必须换版本串，否则已打开的页面还是旧图
   const cornerSrc = state.cornerImage || (state.setIcon
-    ? asset("playerCustomization/cornerIcon/" + (SETS.includes(state.setIcon) ? state.setIcon : "基础") + ".png")
+    ? asset("playerCustomization/cornerIcon/" + (SETS.includes(state.setIcon) ? state.setIcon : "基础") + ".png") + "?v=4x"
     : null);
   const airType = /战斗机|轰炸机/.test(state.type);
   const neutral = nation.name === "中立";

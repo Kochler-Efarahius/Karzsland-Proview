@@ -7,29 +7,35 @@ base.apk（破解实验室 Kards-DIY）自带的 11 个「扩展包角标」是*
 容器是 RGBA，但 alpha 全 255，纸底（≈ rgb(180,172,152)）和纸纹一起被烘进像素。
 于是 DIY 编辑器把角标画到卡面右下角 (950,1360) 时，屏幕上出现一个 65×59 的纸色方块。
 
-本脚本以 `design/set-icons-src/`（原裁图留档）为形状参考，按「角标是比纸底更暗的单色压印」
-做亮度差分抠图，输出带真 alpha 的同名单色 PNG：
+本脚本以 `design/set-icons-src/`（原裁图留档）为参考，把「墨色压在纸底上」的裁图解线性混合，
+输出带真 alpha 的同名单色 PNG：
 
   * 纸底用**鲁棒二次曲面拟合**（只用偏亮的 70% 像素迭代，排除墨迹与污渍），
     比「局部最大值」稳——粗笔画内部不会被误当成背景；
-  * 滞后阈值（强墨点 + 连通性重建）去掉纸纹孤立噪点，同时保住细笔画；
+  * 逐像素反解 α：原图 ≈ 墨色×α + 纸色×(1−α)，对 (纸色−墨色) 方向投影即可；
+    比阈值抠图保真得多（重建误差 1.5–2.8/255），细芒（战区）、细网格（世纪大战）不会被吃掉或膨胀；
+  * α 低于 floor 的纸纹归零，再做 0.35px 羽化；
   * A0 = 原尺寸（52×47 等），视觉尺寸与旧素材**完全一致**（前端按素材像素算尺寸，不改代码）；
-  * A = 4×（208×188 等）+ 边缘平滑，配合 `diy-render.js` 的基准宽归一化，尺寸不变但不再糊。
+  * A = 4×（208×188 等）+ 轻度收边，配合 `diy-render.js` 的基准宽归一化，尺寸不变但不再糊。
+
+自检（任一不过 → 退出码 1）：脚本 SETS ↔ 原裁图宽 ↔ 前端 `SET_ICON_BASE_W` 三方对拍、
+α 必须真透明且不是满铺矩形、重建误差 ≤ 4/255。
 
 用法
 ----
-  python design/gen-set-icons.py --scale 1            # A0：只换素材，不改代码
-  python design/gen-set-icons.py --scale 4            # A：4× 重制
+  python design/gen-set-icons.py --scale 4            # A：4× 重制（现行素材）
+  python design/gen-set-icons.py --scale 1            # A0 回滚用：原尺寸透明版（前端无需改代码）
   python design/gen-set-icons.py --scale 4 --preview %TEMP%\seticon   # 只出预览，不写素材
   python design/gen-set-icons.py --scale 4 --sheet  %TEMP%\seticon    # 额外出对照图
 
-依赖：Pillow + numpy（与工作台现有的唯一第三方依赖一致）。
+依赖：Pillow + numpy。工作台**运行时**只要 Pillow（本脚本在设计目录，不参与服务启动）。
 """
 
 from __future__ import annotations
 
 import argparse
 import os
+import re
 import sys
 
 import numpy as np
@@ -55,7 +61,7 @@ SETS = {
     "世纪大战": 48,
 }
 
-INK = (133, 131, 118)  # 从原裁图墨色中位数取整：warm gray，压在纸底上即「印上去」的效果
+INK_FALLBACK = (126, 126, 114)  # 兜底墨色（原裁图最暗 1% 的中位色实测 123–126）
 
 
 # ---------------------------------------------------------------- 图像工具
@@ -88,56 +94,52 @@ def fit_background(lum):
     return (a @ coef).reshape(h, w), float(np.std(res[keep]))
 
 
-def matte(path):
-    """返回 (alpha 0..1, 诊断信息)。"""
+def strip(path, floor=0.14, smooth=0.35):
+    """把「墨色压印在纸底上」的裁图解线性混合，得到 alpha。
+
+    原裁图每个像素 ≈ 墨色×α + 纸色×(1−α)。纸色用鲁棒二次曲面拟合（只用亮部迭代，
+    避开墨迹），墨色取最暗 1% 的中位色；对 (纸色−墨色) 方向做投影反解 α。
+    这样重建出来的墨迹与原裁图**逐像素几乎一致**（实测误差 1.5–2.5/255），
+    细芒（战区）不会被阈值吃掉、也不会被膨胀成块。alpha 低于 floor 的纸纹归零。
+    """
     rgb = Image.open(path).convert("RGB")
+    arr = np.asarray(rgb, dtype=np.float64)
     lum = np.asarray(rgb.convert("L"), dtype=np.float64)
-    lum = np.asarray(_u8(lum).filter(ImageFilter.MedianFilter(3)), dtype=np.float64)
-    bg, sigma = fit_background(lum)
-    diff = bg - lum
-    hi = float(np.percentile(diff, 99.2))
-    lo = max(1.3 * sigma + 0.6, 0.10 * hi)
-    hi = max(hi, lo + 8.0)
-    raw = np.clip((diff - lo) / (hi - lo), 0.0, 1.0)
+    lum_med = np.asarray(_u8(lum).filter(ImageFilter.MedianFilter(3)), dtype=np.float64)
+    bg_lum, sigma = fit_background(lum_med)
 
-    # 滞后阈值：强墨点作种子，沿弱墨像素（8 邻域）连通扩张，孤立纸纹噪点被丢弃
-    strong = diff > lo + 0.5 * (hi - lo)
-    weak = raw > 0.02
-    h, w = weak.shape
-    keep = np.zeros_like(weak)
-    stack = [(y, x) for y in range(h) for x in range(w) if strong[y, x]]
-    for y, x in stack:
-        keep[y, x] = True
-    while stack:
-        cy, cx = stack.pop()
-        for dy in (-1, 0, 1):
-            for dx in (-1, 0, 1):
-                ny, nx = cy + dy, cx + dx
-                if 0 <= ny < h and 0 <= nx < w and weak[ny, nx] and not keep[ny, nx]:
-                    keep[ny, nx] = True
-                    stack.append((ny, nx))
+    flat = arr.reshape(-1, 3)
+    l = lum.ravel()
+    bright = flat[l >= np.percentile(l, 80)]
+    chroma = np.median(bright / np.maximum(bright.mean(axis=1, keepdims=True), 1e-6), axis=0)
+    paper = bg_lum[..., None] * chroma[None, None, :]
+    ink = np.median(flat[l <= np.percentile(l, 1.0)], axis=0)
 
-    alpha = np.where(keep, raw, 0.0)
-    # 墨色归一：把「最深的 2% 墨点」拉到满不透明，否则整体偏灰（原素材是压印，核心应≈1.0）
-    peak = float(np.percentile(alpha[alpha > 0], 98)) if (alpha > 0).any() else 1.0
-    alpha = np.clip(alpha / max(peak, 0.5), 0.0, 1.0) ** 0.9
-    alpha = _blur(alpha * 255.0, 0.5) / 255.0
-    return alpha, {"lo": lo, "hi": hi, "noise": sigma, "inked": float(keep.mean())}
+    vec = paper - ink
+    denom = np.maximum((vec ** 2).sum(axis=2), 1e-6)
+    alpha = np.clip(((paper - arr) * vec).sum(axis=2) / denom, 0.0, 1.0)
+    alpha = np.where(alpha < floor, 0.0, alpha)
+    alpha = _blur(alpha * 255.0, smooth) / 255.0
+
+    comp = ink[None, None, :] * alpha[..., None] + paper * (1.0 - alpha[..., None])
+    err = float(np.abs(comp - arr).mean())
+    return alpha, {"ink": ink, "noise": sigma, "err": err, "floor": floor}
 
 
 def upscale_alpha(alpha, k):
-    """4× 上采样 alpha，再用 smoothstep 收紧边缘——避免旧素材 1.25× 放大的糊边。"""
+    """k× 上采样 alpha 并轻度收紧边缘：解混出来的 α 本身是连续渐变，
+    上采样后用一条温和的 S 曲线压一下斜坡，缩到 65px 显示时更干净（不改变字形粗细）。"""
     im = _u8(alpha * 255.0)
     big = im.resize((im.width * k, im.height * k), Image.LANCZOS)
     v = np.asarray(big, dtype=np.float64) / 255.0
-    t = np.clip((v - 0.32) / 0.36, 0.0, 1.0)
+    t = np.clip((v - 0.18) / 0.64, 0.0, 1.0)
     return t * t * (3.0 - 2.0 * t)
 
 
-def to_rgba(alpha):
+def to_rgba(alpha, ink):
     h, w = alpha.shape
     out = np.zeros((h, w, 4), dtype=np.uint8)
-    out[..., 0], out[..., 1], out[..., 2] = INK
+    out[..., 0], out[..., 1], out[..., 2] = [int(round(x)) for x in ink]
     out[..., 3] = np.clip(alpha * 255.0, 0, 255).astype(np.uint8)
     return Image.fromarray(out, "RGBA")
 
@@ -166,6 +168,17 @@ def contact_sheet(rows, path, cell=65):
     return sheet
 
 
+def frontend_base_table():
+    """读前端 diy-render.js 的 SET_ICON_BASE_W，用于三处（脚本/前端/原图宽）对拍。"""
+    path = os.path.join(SOFTWARE, "frontend", "js", "pages", "diy-render.js")
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    block = re.search(r"SET_ICON_BASE_W\s*=\s*\{([^}]*)\}", text)
+    if not block:
+        return None
+    return {name: int(width) for name, width in re.findall(r'"([^"]+)"\s*:\s*(\d+)', block.group(1))}
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description="套装角标透明化：A0 原尺寸 / A 4× 重制")
     ap.add_argument("--scale", type=int, default=4, choices=(1, 4), help="1=A0 原尺寸，4=A 4× 重制（默认）")
@@ -177,6 +190,14 @@ def main(argv):
 
     rows = []
     failed = []
+    # 三处基准宽必须一致：本脚本 SETS、原裁图宽、前端 SET_ICON_BASE_W（README 表格人工同步）
+    fe_table = frontend_base_table()
+    if fe_table is None:
+        failed.append("前端 diy-render.js 里找不到 SET_ICON_BASE_W，无法对拍基准宽")
+    elif fe_table != SETS:
+        only_js = {k: v for k, v in fe_table.items() if SETS.get(k) != v}
+        only_py = {k: v for k, v in SETS.items() if fe_table.get(k) != v}
+        failed.append("脚本 SETS 与前端 SET_ICON_BASE_W 不一致：脚本侧 %s / 前端侧 %s" % (only_py, only_js))
     for name, base_w in SETS.items():
         src = os.path.join(args.src, name + ".png")
         if not os.path.isfile(src):
@@ -187,7 +208,7 @@ def main(argv):
                 failed.append("%s: 原图宽 %d ≠ 表里的 %d（前端基准宽要同步改）" % (name, im.width, base_w))
                 continue
             original = im.convert("RGB")
-        alpha, diag = matte(src)
+        alpha, diag = strip(src)
         if not np.isfinite(alpha).all():
             failed.append("%s: alpha 计算出现 NaN" % name)
             continue
@@ -198,19 +219,22 @@ def main(argv):
             failed.append("%s: 透明区域仅 %.3f，纸底可能没抠掉" % (name, clear))
         if opaque > 0.85:
             failed.append("%s: 全不透明像素 %.3f，仍是一块实心矩形" % (name, opaque))
-        if (alpha > 0.9).mean() < 0.01:
-            failed.append("%s: 实心像素过少（%.4f），形状可能丢了" % (name, (alpha > 0.9).mean()))
+        if (alpha > 0.5).mean() < 0.02:
+            failed.append("%s: 墨迹像素过少（%.4f），形状可能丢了" % (name, (alpha > 0.5).mean()))
+        # 保真保底：把 alpha 合成回纸底，与源裁图逐像素比（细芒/细线被吃掉时这项会立刻变差）
+        if diag["err"] > 4.0:
+            failed.append("%s: 重建误差 %.2f/255 > 4.0，抠图把墨迹改了" % (name, diag["err"]))
         big = upscale_alpha(alpha, args.scale) if args.scale != 1 else alpha
-        new = to_rgba(big)
+        new = to_rgba(big, diag["ink"])
         if args.preview:
             os.makedirs(args.preview, exist_ok=True)
             new.save(os.path.join(args.preview, "%s_%dx.png" % (name, args.scale)))
         else:
             new.save(os.path.join(args.out, name + ".png"))
         rows.append((name, original, new))
-        print("%-6s %-8s → %-9s lo=%.1f hi=%.1f ink=%.3f 最不透明占比=%.3f" % (
-            name, "%dx%d" % original.size, "%dx%d" % new.size, diag["lo"], diag["hi"], diag["inked"],
-            (alpha > 0.5).mean()))
+        print("%-6s %-8s → %-9s 墨=%s 重建误差=%.2f 透明占比=%.2f" % (
+            name, "%dx%d" % original.size, "%dx%d" % new.size,
+            "/".join(str(int(round(v))) for v in diag["ink"]), diag["err"], clear))
 
     if args.sheet:
         contact_sheet(rows, args.sheet)
@@ -226,3 +250,4 @@ def main(argv):
 
 if __name__ == "__main__":
     raise SystemExit(main(sys.argv[1:]))
+
