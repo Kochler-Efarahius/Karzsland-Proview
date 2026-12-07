@@ -99,7 +99,7 @@
 ## 8. 依赖与已知偏差
 
 - 第三方依赖：运行时只有 **Pillow**（`cards.py:11`、`deck_image.py:6`，本机 12.3.0）；`design/` 下的设计脚本另需 **numpy**（`gen-set-icons.py`、`render-card-text.py`），不参与服务启动。`数据库总说明书.md:120` 写的「stdlib MVP，无第三方依赖」与代码不符。
-- DIY 内置套装角标（2026-12-07）：素材是 **4× 真 alpha PNG**（`design/gen-set-icons.py` 从 `design/set-icons-src/` 原裁图线性解混生成，重建误差 ≤4/255，脚本自带三方表对拍与形状保底）。`diy-render.js` 的 `setIconBox()` 用 `SET_ICON_BASE_W` 按「原素材宽」算盒子，所以换 4× 素材不会把角标放大；自定义角标（模板预设/上传，`imgs.cornerImage`）仍按素材像素。**新增套装要同步四处**：`diy.js:SETS`、`diy-render.js:SET_ICON_BASE_W`、`gen-set-icons.py:SETS`、`set-icons-src/README.md`，否则脚本会退出 1。角标 URL 带 `?v=4x` 破 PNG 的 24h 强缓存，重生成素材后要同步改版本串。
+- DIY 内置套装角标（2026-12-07）：素材是 **4× 真 alpha PNG**（`design/gen-set-icons.py` 从 `design/set-icons-src/` 原裁图线性解混生成，重建误差 ≤4/255，脚本自带保底自检）。`diy-render.js` 的 `setIconBox()` 用 `SET_ICON_BASE_W` 按「原素材宽」算盒子，所以换 4× 素材不会把角标放大；自定义角标（模板预设/上传，`imgs.cornerImage`）仍按素材像素。**新增套装要同步四处**：`diy.js:SETS`、`diy-render.js:SET_ICON_BASE_W`、`gen-set-icons.py:SETS`、`set-icons-src/README.md`——其中前三处由脚本启动时自动对拍（不一致退出 1），README 表格人工同步。角标 URL 带 `?v=4x` 破 PNG 的 24h 强缓存（只对刷新后的新代码生效，长开标签页需刷新一次），重生成素材后要同步改版本串。
 - 两份 Python 并存：`run.ps1` 写死的 DSH 运行时（3.12，含 Pillow）与 PATH 上的 3.15（也含 Pillow）。**换机器必须改 `run.ps1:9`**。
 - `00_AI速读/schema.json` 与生成器的衍生物导入码描述曾同错（1 字符口径），T04 已改对（现为「84/85 张 2 字符、1 张 1 字符」），此条留作变更记录。
 - `window.__kzBoard`（boards.js:870）、`window.__kzDiy/__kzDiyRender`（diy.js:1061）是 design/ 下探针与导出脚本的承重把手，不是调试残留，勿删。

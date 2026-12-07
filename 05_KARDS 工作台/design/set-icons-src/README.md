@@ -51,12 +51,21 @@ python design/gen-set-icons.py --scale 4     # A：4× 重制（现行素材；�
 python design/gen-set-icons.py --scale 1     # A0 回滚用：原尺寸透明版（前端不用改，但会糊一点）
 ```
 
-原图宽必须与 `gen-set-icons.py` 的 `SETS`、以及 `frontend/js/pages/diy-render.js` 的
-`SET_ICON_BASE_W` 三处一致：脚本启动时会读前端那张表并对拍（不一致直接退出 1），
-原图宽也逐张校验；本文件这张表是人工同步的说明，改了记得一起改。
+原图宽必须与 `gen-set-icons.py` 的 `SETS`、`frontend/js/pages/diy.js` 的 `SETS` 选项、以及
+`frontend/js/pages/diy-render.js` 的 `SET_ICON_BASE_W` 一致：脚本启动时会读这两份前端代码并对拍
+（不一致直接退出 1），原图宽也逐张校验。本文件这张表是人工同步的说明，改了记得一起改。
 
 ## 换素材时的缓存约定
 
 角标 PNG 走 `Cache-Control: public, max-age=86400`（`backend/server.py` 的 `_CACHE_IMMUTABLE`），
 所以 `frontend/js/pages/diy.js` 给内置角标 URL 带了版本串（现为 `?v=4x`）。
 **重新生成素材后必须同步改这个版本串**，否则已打开过的页面 24 小时内仍用旧图。
+
+## 已知边界
+
+- **部署后刷新一次**：`?v=4x` 只保证「新代码」拿到新图。部署前就打开、一直没刷新的标签页，
+  切到某个之前没缓存过的套装时，旧渲染器会把 4× 素材按 4 倍画（260px）；刷新一次即恢复。
+- **柔边是原样**：线性解混保留了原裁图的柔边与低对比（重建误差 ≤2.8/255），所以新图标比
+  「阈值抠图」版更软、更贴原图。想更硬：调 `strip(floor=...)` 或 `upscale_alpha` 的 S 曲线再生成，
+  一条命令，不用改前端。
+

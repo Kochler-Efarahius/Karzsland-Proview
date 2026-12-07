@@ -179,6 +179,17 @@ def frontend_base_table():
     return {name: int(width) for name, width in re.findall(r'"([^"]+)"\s*:\s*(\d+)', block.group(1))}
 
 
+def frontend_option_sets():
+    """读前端 diy.js 的 SETS 选项数组（下拉里能选到的套装名）。"""
+    path = os.path.join(SOFTWARE, "frontend", "js", "pages", "diy.js")
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    block = re.search(r"const SETS\s*=\s*\[([^\]]*)\]", text)
+    if not block:
+        return None
+    return re.findall(r'"([^"]+)"', block.group(1))
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description="套装角标透明化：A0 原尺寸 / A 4× 重制")
     ap.add_argument("--scale", type=int, default=4, choices=(1, 4), help="1=A0 原尺寸，4=A 4× 重制（默认）")
@@ -198,6 +209,13 @@ def main(argv):
         only_js = {k: v for k, v in fe_table.items() if SETS.get(k) != v}
         only_py = {k: v for k, v in SETS.items() if fe_table.get(k) != v}
         failed.append("脚本 SETS 与前端 SET_ICON_BASE_W 不一致：脚本侧 %s / 前端侧 %s" % (only_py, only_js))
+    # diy.js 的下拉选项也要对拍：只改它、不改脚本/素材时，加载角标会 404 → 角标静默消失
+    fe_sets = frontend_option_sets()
+    if fe_sets is None:
+        failed.append("前端 diy.js 里找不到 SETS，无法对拍套装选项")
+    elif set(fe_sets) != set(SETS):
+        failed.append("脚本 SETS 与 diy.js 套装选项不一致：脚本缺 %s / 前端缺 %s"
+                      % (sorted(set(SETS) - set(fe_sets)), sorted(set(fe_sets) - set(SETS))))
     for name, base_w in SETS.items():
         src = os.path.join(args.src, name + ".png")
         if not os.path.isfile(src):
