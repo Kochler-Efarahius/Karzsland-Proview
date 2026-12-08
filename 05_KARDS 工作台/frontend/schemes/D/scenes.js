@@ -61,7 +61,7 @@
         + '<span class="hicons">' + NI(d.main, flip) + NI(d.ally, flip) + "</span>"
         + '<b class="hname">' + esc(d.name) + "</b>"
         + '<span class="hrow"><span class="hcnt">' + d.cards + ' <i>/ ' + d.cap + '</i></span><span class="hupd">' + d.updated + "</span></span></a>";
-      const tiles = hdeck(MZ.decks[0], true)
+      const tiles = MZ.decks.slice(0, 1).map((d) => hdeck(d, true)).join("")
         + MZ.decks.slice(1).map((d) => hdeck(d, false)).join("")
         + '<a class="hdeck new" data-deck-new href="/?p=decks&new=1"><span class="hplus">' + ic.plus + '</span><b class="hname">新建卡组</b><span class="hupd">空白或从代码导入</span></a>';
 
@@ -101,7 +101,7 @@
         + "</div></div></div></section>"
         /* 我的卡组（白色带） */
         + '<section class="band wband"><div class="band-in">'
-        + '<div class="bhead"><h2>我的卡组</h2><span class="bnote">7 套 · 上次编辑 12-07</span></div>'
+        + '<div class="bhead"><h2>我的卡组</h2><span class="bnote">' + MZ.decks.length + " 套" + ((last) => last ? " · 上次编辑 " + last : "")(MZ.decks.reduce((m, d) => d.updated > m ? d.updated : m, "")) + '</span></div>'
         + '<div class="hdecks">' + tiles + "</div>"
         + "</div></section>"
         /* 今日一卡 + 继续上次 + 最近动态 */
@@ -125,7 +125,7 @@
         /* 统计带 + 资料库概览 */
         + '<section class="band"><div class="band-in">'
         + '<div class="bigstats">'
-        + [["1,646", "卡牌"], ["382", "卡牌关系"], ["7", "卡组"], ["15", "总部"]].map((s) => '<div class="bstat"><b>' + s[0] + "</b><span>" + s[1] + "</span></div>").join("")
+        + [["1,646", "卡牌"], ["382", "卡牌关系"], [String(MZ.decks.length), "卡组"], ["15", "总部"]].map((s) => '<div class="bstat"><b>' + s[0] + "</b><span>" + s[1] + "</span></div>").join("")
         + "</div>"
         + '<div class="ovhead"><span class="eyebrow2">资料库概览</span><span class="bnote">官方库 v54 · 全部为本地已索引数据</span></div>'
         + '<div class="ovgrid">'
@@ -251,8 +251,8 @@
     /* ==================== settings ==================== */
     settings() {
       let s = MZ.frag.settings();
-      s = s.replace('<button class="kz-scheme on">', '<button class="kz-scheme">');
-      s = s.replace('<button class="kz-scheme"><i class="kz-sw sD">', '<button class="kz-scheme on"><i class="kz-sw sD">');
+      // 样机在这里把方案卡的选中态从第一张（A）挪到 D。部署版不用挪：base.js 按真实选中的方案标 on
+      // （那两行 replace 在部署版里其实匹配不到任何东西——按钮上多了 data-scheme-pick——留着只会误导）
       // 两栏网格打包：顶栏 | 导入与导出 同排，DIY 上限 | 导出与删除 同排，数据与备份通栏
       const parts = s.split("</section>");
       const ioIdx = parts.findIndex((p) => p.indexOf("data-io") >= 0);
@@ -286,16 +286,8 @@
         t.style.setProperty("--rx", "0deg");
       });
     },
-    // 卡组卡的操作按钮接到对应页面（编辑卡组 / 数据分析）；换封面时给新封面一个淡入
+    // 换封面时给新封面一个淡入。卡组卡上的按钮统一由 base.js 处理，这里不再单独写死跳转
     decks(body) {
-      body.querySelectorAll(".kz-dc-acts").forEach((acts) => {
-        acts.addEventListener("click", (e) => {
-          const b = e.target.closest(".kz-btn");
-          if (!b) return;
-          if (b.textContent === "编辑卡组") location.href = "/?p=deck-edit";
-          else if (b.textContent === "数据分析") location.href = "/?p=analysis";
-        });
-      });
       const mo = new MutationObserver((muts) => {
         muts.forEach((m) => {
           const img = m.target;

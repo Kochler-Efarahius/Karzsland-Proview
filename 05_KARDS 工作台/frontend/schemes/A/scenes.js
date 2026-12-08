@@ -59,7 +59,7 @@ window.SCENES = (function () {
         + '<footer class="ft"><div class="rule"></div><div class="ft-row">'
         + '<span class="ft-c"><i class="tr dim">SHORTCUTS</i><span class="lk dim">查看快捷键</span></span>'
         + '<span class="ft-c"><i class="tr dim">DATA</i><span class="lk dim">官方库 V54 · 本地离线</span></span>'
-        + '<span class="ft-st dim">' + T("1,646 CARDS · 382 RELATIONS · 7 DECKS · 15 HQS") + "</span></div></footer>");
+        + '<span class="ft-st dim">' + T("1,646 CARDS · 382 RELATIONS · " + MZ.decks.length + " DECKS · 15 HQS") + "</span></div></footer>");
     },
 
     /* ---------- cards：筛选 v2 / 工具行 / 已选条件 / 网格 / 详情 / 放大浮层 ---------- */

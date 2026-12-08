@@ -44,7 +44,7 @@
   function home() {
     const dc = MZ.detailCard;
     const strip = `<section class="strip">
-      ${[["1,646", "张卡牌 · CARDS"], ["382", "条关系 · RELATIONS"], ["7", "套卡组 · DECKS"], ["15", "个总部 · HQ"]]
+      ${[["1,646", "张卡牌 · CARDS"], ["382", "条关系 · RELATIONS"], [String(MZ.decks.length), "套卡组 · DECKS"], ["15", "个总部 · HQ"]]
         .map(([n, u]) => `<div><b class="num">${n}</b><span class="eyebrow">${u}</span></div>`).join("")}
     </section>`;
 
@@ -101,12 +101,12 @@
 
     const duo = `<section class="duo">
       <section><div class="cell-h">${ic(ICONS.clock)}<h3>继续上次</h3><span class="note">5 个最近打开的文件</span></div>${recentRows}</section>
-      <section><div class="cell-h">${ic(ICONS.stack)}<h3>我的卡组</h3><span class="note">7 套 · 新建卡组 ›</span></div>${deckRows}</section>
+      <section><div class="cell-h">${ic(ICONS.stack)}<h3>我的卡组</h3><span class="note">${MZ.decks.length} 套 · 新建卡组 ›</span></div>${deckRows}</section>
       <section><div class="cell-h">${ic(ICONS.board)}<h3>测评白板</h3><span class="note">5 块白板</span></div>${boardRows}</section>
       <section><div class="cell-h">${ic(ICONS.chart)}<h3>资料库概览</h3><span class="note">官方库 v54 · 细条按真实计数</span></div>${overview}</section>
     </section>`;
 
-    const picks = [MZ.decks[0], MZ.decks[2], MZ.decks[4]];
+    const picks = MZ.decks.filter((d, i) => i % 2 === 0).slice(0, 3); // 卡组不足时有多少显示多少
     const wineCells = picks.map((d) => {
       const pool = MZ.pick({ nation: d.main, unit: true });
       const c = pool[Math.floor(pool.length * 0.62)] || pool[0];
@@ -116,10 +116,10 @@
           ${apill("打开卡组", "wine sm", "/?p=decks")}
         </div></div>`;
     }).join("");
-    const wine = `<section class="ch wine dots">
+    const wine = picks.length ? `<section class="ch wine dots">
       <div class="ch-head"><span class="eyebrow">精选推荐 · PICKS</span><h2>我的卡组</h2></div>
       <div class="ch-cells">${wineCells}</div>
-    </section>`;
+    </section>` : ""; // 没有卡组时精选区整块不显示
 
     const pine = `<section class="ch pine">
       <div class="pine-cells">
@@ -179,7 +179,7 @@
      ============================================================ */
   function decks() {
     return shell("decks", stage(`<div class="sheet"><section class="col"><div class="dk">
-      <div class="dk-head"><span class="eyebrow">DECKS · 7 套</span><h2>卡组库</h2>
+      <div class="dk-head"><span class="eyebrow">DECKS · ${MZ.decks.length} 套</span><h2>卡组库</h2>
         ${MZ.frag.deckFilterBtn()}
         <span class="mut">点击卡组查看操作</span><span class="sp"></span>
         <span class="kz-dfcount num" data-df-count>7 / 7 套</span></div>
@@ -261,7 +261,7 @@
       <b>${esc(d.name)}</b><span class="cnt num">${d.cards} / ${d.cap}</span></div>`).join("");
     return shell("analysis", stage(`<div class="sheet">
       <aside class="col">
-        <div class="anhead"><h5>卡组 DECKS</h5><span class="sp"></span><span class="mut num">7 套</span></div>
+        <div class="anhead"><h5>卡组 DECKS</h5><span class="sp"></span><span class="mut num">${MZ.decks.length} 套</span></div>
         <div class="anlist" data-scroll>${rows}</div>
         <div class="an-foot">对比基准 · 先手 S6 = 25.68%</div>
       </aside>

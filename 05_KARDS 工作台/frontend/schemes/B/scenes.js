@@ -145,7 +145,7 @@
       + "</section></main>"
       + MZ.frag.deckFilterPanel() + MZ.frag.deckNew() + MZ.frag.deckCover();
     const subbar = sub(
-      segp([["图块", true], ["列表", false]]) + '<span class="bz-sub-note">7 套 · 按更新时间排序</span>',
+      segp([["图块", true], ["列表", false]]) + '<span class="bz-sub-note">' + MZ.decks.length + " 套 · 按更新时间排序</span>",
       search("s360", "搜索卡组名称", true)
     );
     return app(nav("decks") + subbar + main);
@@ -232,7 +232,7 @@
       + '<button type="button" class="bz-btn pri blk dlist-end">选择其他卡组</button></aside>'
       + '<aside class="bz-paramzone" data-scroll>' + MZ.frag.anParams() + "</aside>"
       + '<section class="bz-anr">'
-      + '<header class="bz-an-top"><h2>卡组数据分析</h2><span class="bz-an-sub">' + esc(MZ.decks[0].name) + " · 模型 M = 39 · 目标 2 种 · 跨度 38 回合</span></header>"
+      + '<header class="bz-an-top"><h2>卡组数据分析</h2><span class="bz-an-sub">' + esc((MZ.decks[0] || { name: "" }).name) + " · 模型 M = 39 · 目标 2 种 · 跨度 38 回合</span></header>"
       + '<div class="bz-kpizone" data-scroll>' + MZ.frag.kpis() + "</div>"
       + "</section></main>";
     return app(nav("analysis") + subbar + main);

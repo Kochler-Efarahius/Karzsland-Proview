@@ -68,7 +68,7 @@
     const acts = MZ.activity.map((a) =>
       '<li><span class="ta">' + a[0] + "</span><p>" + esc(a[1]) + "</p></li>").join("");
     const sDecks = '<section class="sec two">'
-      + '<div class="sheet">' + shead("DECKS · 07", "我的卡组", '<a class="tlink"' + P("decks") + '>新建卡组</a>') + '<div class="hdecks">' + deckRows + "</div></div>"
+      + '<div class="sheet">' + shead("DECKS · " + String(MZ.decks.length).padStart(2, "0"), "我的卡组", '<a class="tlink"' + P("decks") + '>新建卡组</a>') + '<div class="hdecks">' + deckRows + "</div></div>"
       + '<div class="notecard mint tilt">' + shead("ACTIVITY", "最近动态") + '<ul class="tl">' + acts + "</ul></div></section>";
 
     const ovb = (zh, en, rows, max, foot) =>

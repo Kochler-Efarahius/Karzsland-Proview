@@ -195,7 +195,7 @@
     + '<section class="kz-dg"><h3><b>史</b>版本历史</h3><div class="kz-vers"><button class="kz-ver"><b>v2</b><span>2026-12-06 21:00</span></button><button class="kz-ver"><b>v1</b><span>2026-12-06 21:00</span></button></div></section>'
     + '<section class="kz-dg"><h3><b>库</b>DIY 库<span>2 张</span></h3><div class="kz-lib"><button class="kz-lrow"><img src="' + MZ.detailCard.t + '" alt=""><span>测试 T-34</span><i>载入</i></button><button class="kz-lrow"><img src="' + (MZ.byName("KV-1S") || MZ.detailCard).t + '" alt=""><span>新疆卡牌</span><i>载入</i></button></div></section></div>';
   F.settings = () => '<div class="kz-sets">'
-    + '<section class="kz-set wide"><h2>外观方案<span>5 套独立设计，不止换色</span></h2><div class="kz-schemes">' + MZ.SCHEMES.map((s, i) => '<button class="kz-scheme' + (i === 0 ? " on" : "") + '"><i class="kz-sw s' + s[0] + '"></i><b>' + s[1] + "</b><small>" + s[0] + " · " + s[2] + "</small></button>").join("") + "</div></section>"
+    + '<section class="kz-set wide"><h2>外观方案<span>5 套独立设计，不止换色</span></h2><div class="kz-schemes">' + MZ.SCHEMES.map((s) => '<button class="kz-scheme' + (s[0] === (document.documentElement.dataset.scheme || "A") ? " on" : "") + '" data-scheme-pick="' + s[0] + '"><i class="kz-sw s' + s[0] + '"></i><b>' + s[1] + "</b><small>" + s[0] + " · " + s[2] + "</small></button>").join("") + "</div></section>" // 当前方案标 on；点选切换由 bridge.js 接（样机里每套方案是独立页面，不需要切换）
     + '<section class="kz-set"><h2>顶栏与快捷栏</h2><div class="kz-grid2">' + chk("总卡牌数", true) + chk("DIY 卡牌数", true) + chk("卡组数", false) + chk("白板数", false) + "</div>" + slider("快捷栏宽度 220px", 50) + chk("隐藏快捷栏", false) + chk("顶栏默认收起", false) + chk("精确数值输入", true, ' data-precise-toggle title="开启后，DIY 的数值滑杆带数值输入框和 0.1 加减小按钮"') + "</section>"
     + F.ioSection()
     + '<section class="kz-set"><h2>导出与删除</h2>' + select("卡组导出默认", "代码 + 图片") + chk("覆盖卡组前二次确认", true) + chk("删除白板前二次确认", true) + "</section>"
@@ -276,11 +276,13 @@
   };
   // 卡组卡：与卡牌同一比例（416 : 585），封面 = 该卡组的封面卡（可用操作区的「设置封面」换）。点击后 is-open：置于顶层并向下伸展出操作按钮
   const DECK_ART = { "苏美 · 钢铁洪流": "T-34-85", "英苏 · 反制防线": "喷火 Mk IIa", "德日 · 闪击": "Ju 87 B 斯图卡", "日德 · 舰载速攻": "航母战", "美英 · 战略轰炸": "B-17 飞行堡垒" };
-  MZ.cover = {}; // 在样机里换过的封面：卡组名 → 卡名（只在当前页面有效）
-  MZ.coverCard = (d, i) => (MZ.cover[d.name] && MZ.byName(MZ.cover[d.name])) || MZ.byName(DECK_ART[d.name]) || MZ.spread(MZ.pick({ nation: d.main }), 7)[i % 7] || MZ.detailCard;
+  MZ.cover = {}; // 换过的封面：卡组 id → 卡牌 id。接了接口时（bridge.js）存进设置里的 deckCovers
+  MZ.coverCard = (d, i) => (MZ.cover[d.id] && MZ.find(MZ.cover[d.id])) || MZ.byName(DECK_ART[d.name]) || MZ.spread(MZ.pick({ nation: d.main }), 7)[i % 7] || MZ.detailCard;
   MZ.deckArt = (d, i) => MZ.im(MZ.coverCard(d, i), true);
-  // 每套卡组的卡表（样机用，确定性生成）：封面卡 + 主国 13 种 + 盟国 4 种，各带张数，按费用从低到高
+  // 每套卡组的卡表（样机用，确定性生成）：封面卡 + 主国 13 种 + 盟国 4 种，各带张数，按费用从低到高。
+  // 真实卡组带 _lines（接口给的卡表，bridge.js 整理成同样的 { c, n } 结构），有就直接用
   MZ.deckLines = function (d, i) {
+    if (d._lines) return d._lines;
     const main = MZ.spread(MZ.pick({ nation: d.main }), 15).slice(0, 13), ally = d.ally === d.main ? [] : MZ.spread(MZ.pick({ nation: d.ally }), 6).slice(0, 4);
     return MZ.dedupe([MZ.coverCard(d, i)].concat(main, ally)).map((c, k) => ({ c, n: 1 + ((i * 5 + k * 7) % 3) })).sort((a, b) => (a.c.cost - b.c.cost) || a.c.name.localeCompare(b.c.name, "zh"));
   };
@@ -397,7 +399,7 @@
     const sub = ov.querySelector("[data-cv-sub]"), grid = ov.querySelector("[data-cover-grid]");
     if (sub) sub.textContent = MZ.short(d.main) + " + " + MZ.short(d.ally) + " · " + lines.length + " 种卡牌 · 按费用从低到高";
     if (grid) grid.innerHTML = lines.map((l) => { const on = l.c === cur;
-      return '<button type="button" class="kz-cv-card' + (on ? " is-on" : "") + '" data-cover-pick data-name="' + esc(l.c.name) + '" data-cost="' + l.c.cost + '" aria-pressed="' + on + '"><img src="' + l.c.t + '" alt="' + esc(l.c.name) + '"><span class="kz-cv-cost"><b>' + l.c.cost + "</b>K</span><span class=\"kz-cv-name\">" + esc(l.c.name) + '</span><i class="kz-cv-n">×' + l.n + "</i></button>"; }).join("");
+      return '<button type="button" class="kz-cv-card' + (on ? " is-on" : "") + '" data-cover-pick data-id="' + esc(l.c.id) + '" data-name="' + esc(l.c.name) + '" data-cost="' + l.c.cost + '" aria-pressed="' + on + '"><img src="' + l.c.t + '" alt="' + esc(l.c.name) + '"><span class="kz-cv-cost"><b>' + l.c.cost + "</b>K</span><span class=\"kz-cv-name\">" + esc(l.c.name) + '</span><i class="kz-cv-n">×' + l.n + "</i></button>"; }).join("");
     ov.dataset.deck = i;
     UI.show(ov);
   };
@@ -478,7 +480,31 @@
       else DN.ally = DN.ally === n ? null : n;
       UI.renderDeckNew(); return;
     }
-    if ((el = t("[data-dn-create]")) && el.getAttribute("aria-disabled") === "true") { e.preventDefault(); return; }
+    if ((el = t("[data-dn-create]"))) {
+      if (el.getAttribute("aria-disabled") === "true") { e.preventDefault(); return; }
+      if (!MZ.api || !MZ.api.createDeck) return; // 没接接口（样机）：保持原样，跳到示例页
+      // 「创建并进入编辑器」：真的建一套卡组，再进编辑器。新版编辑器页面还没做成真的，先进旧版编辑器
+      e.preventDefault();
+      if (!DN.main || !DN.ally || MZ.creating) return;
+      const payload = { mode: DN.mode, mainNation: DN.main, allyNation: DN.ally };
+      if (DN.mode === "diy") {
+        const caps = document.querySelector("[data-dn-caps]");
+        const inputs = caps ? caps.querySelectorAll("input[type=number]") : [];
+        const num = (n) => (inputs[n] && Number(inputs[n].value)) || 0;
+        payload.mainCap = num(0) || 28; payload.allyCap = num(1) || 12;
+      }
+      MZ.creating = true;
+      // 建好就离开本页。万一响应里没有卡组 id（后端不该这样），也不能按「创建失败」留在原地——卡组其实已经建了，再点会重复建
+      MZ.api.createDeck(payload).then((deck) => { location.href = deck && deck.id ? "/app.html#/decks/" + encodeURIComponent(deck.id) + "/edit" : "/?p=decks"; })
+        .catch(() => { MZ.creating = false; el.textContent = "创建失败，请重试"; setTimeout(() => { el.textContent = "创建并进入编辑器"; }, 2500); });
+      return;
+    }
+    // 卡组操作里接了接口的一项：「编辑卡组」。其余（复制代码 / 导出图片 / 克隆 / 高亮 / 删除）目前还是样机的演示按钮，点了没有效果
+    if ((el = t("[data-deck-act]")) && el.dataset.deckAct === "edit") {
+      const d = MZ.decks[Number(el.closest("[data-deck-card]").dataset.deck)];
+      if (d && d.id) location.href = "/app.html#/decks/" + encodeURIComponent(d.id) + "/edit";
+      return;
+    }
     // 设置封面：打开浮层 → 选一张（单选）→ 确认后这套卡组的封面换成它；取消 / 背景 / Esc 不改
     if ((el = t("[data-deck-act]")) && el.dataset.deckAct === "cover") { UI.openCover(Number(el.closest("[data-deck-card]").dataset.deck)); return; }
     if ((el = t("[data-cover-pick]"))) {
@@ -487,10 +513,20 @@
     }
     if (t("[data-cover-confirm]")) {
       const ov = document.querySelector('[data-overlay="deck-cover"]'), pick = ov ? ov.querySelector("[data-cover-pick].is-on") : null, i = ov ? Number(ov.dataset.deck) : -1;
-      const card = pick ? MZ.byName(pick.dataset.name) : null, img = document.querySelector('[data-deck-card][data-deck="' + i + '"] .kz-dc-art img');
-      if (card && MZ.decks[i]) MZ.cover[MZ.decks[i].name] = card.name;
+      const card = pick ? MZ.find(pick.dataset.id) : null, img = document.querySelector('[data-deck-card][data-deck="' + i + '"] .kz-dc-art img');
+      const d = MZ.decks[i], before = d ? MZ.cover[d.id] : undefined;
+      if (card && d) MZ.cover[d.id] = card.id;
       if (card && img) img.src = MZ.im(card, true);
-      if (ov) UI.hide(ov); return;
+      if (ov) UI.hide(ov);
+      // 接了接口就存进设置。没存上就把封面退回原样，并重新打开浮层、在说明行里告知（还没有提示组件）
+      if (card && d && MZ.api && MZ.api.setCover) MZ.api.setCover(d.id, card.id, card.name).catch(() => {
+        MZ.cover[d.id] = before;
+        if (img) img.src = MZ.deckArt(d, i);
+        UI.openCover(i);
+        const sub = ov && ov.querySelector("[data-cv-sub]");
+        if (sub) sub.textContent = "封面没有保存成功，请重试";
+      });
+      return;
     }
     // 卡组筛选面板
     if ((el = t("[data-deck-filter]"))) { e.preventDefault(); UI.renderDeckFilter(); UI.toggleDeckFilter(); return; }
@@ -600,5 +636,6 @@
     if (get("new") && ov) { UI.resetDeckNew(); ov.hidden = false; flag(ov, true); ov.classList.add("is-in"); }
     MZ.ready();
   };
-  document.addEventListener("DOMContentLoaded", MZ.boot);
+  // 接了真数据桥（bridge.js 会置 MZ.deferBoot）时，由它在接口数据到齐后再启动，整页只渲染一次；没有桥就照常启动
+  document.addEventListener("DOMContentLoaded", function () { if (!MZ.deferBoot) MZ.boot(); });
 })();

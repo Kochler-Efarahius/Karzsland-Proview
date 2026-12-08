@@ -6,18 +6,20 @@
 <!-- 五套方案共用基础样式 -->
 <link rel="stylesheet" href="/common/fonts.css">
 <link rel="stylesheet" href="/common/struct.css">
-<!-- 方案皮肤（由底部 inline script 按设置选择） -->
-<link rel="stylesheet" href="/schemes/A/A.css" id="schemeCss">
+<!-- 方案皮肤：由紧随其后的 inline script 按设置写出对应方案的链接 -->
 <script>
   (function () {
+    var scheme = "A";
     try {
-      // 方案选择：白名单校验后换 CSS + 标记
-      var scheme = localStorage.getItem("kz.scheme");
-      if (scheme && /^[A-E]$/.test(scheme)) {
-        document.documentElement.dataset.scheme = scheme;
-        var link = document.getElementById("schemeCss");
-        if (link) link.href = "/schemes/" + scheme + "/" + scheme + ".css";
-      }
+      // 方案选择：白名单校验后标记到 <html data-scheme>（下方载入页面结构时取用）
+      var saved = localStorage.getItem("kz.scheme");
+      if (/^[A-E]$/.test(saved || "")) scheme = saved;
+    } catch (e) { /* 首屏容错 */ }
+    document.documentElement.dataset.scheme = scheme;
+    // 皮肤随方案走，这里直接写出对应方案的样式链接。
+    // 不能写死 A.css 再改 href：那样会先多发一次 A.css，还可能闪一下 A 的底色。
+    document.write('<link rel="stylesheet" href="/schemes/' + scheme + '/' + scheme + '.css" id="schemeCss">');
+    try {
       // 顶栏折叠状态
       var ui = JSON.parse(localStorage.getItem("kz.ui") || "{}");
       if (ui.topbarCollapsed) document.documentElement.dataset.topbar = "collapsed";
@@ -30,18 +32,12 @@
 <script src="/common/data.js"></script>
 <!-- 样机公共代码：MZ.frag 生成器 + 事件系统 + boot -->
 <script src="/common/base.js"></script>
-<!-- 真数据桥：从工作台 API 加载用户卡组/设置 → 注入 MZ → 拦截操作走真接口 -->
-<script src="/bridge.js"></script>
-<!-- 方案页面渲染器（每套方案定义不同的 SCENES 对象） -->
-<script src="/schemes/A/scenes.js" id="schemeScenes"></script>
+<!-- 真数据桥：从工作台 API 加载用户卡组/设置 → 注入 MZ → 操作走真接口 -->
+<script src="/common/bridge.js"></script>
+<!-- 方案页面渲染器（每套方案定义不同的 SCENES 对象）。
+     页面结构与皮肤必须出自同一套方案，所以要在启动前按方案同步载入；
+     写死一个 <script src> 再改 src 是不行的——脚本那时已执行完，改属性不会重新加载。 -->
 <script>
-  // 方案切换时重加载 scenes.js + CSS
-  (function () {
-    var scheme = localStorage.getItem("kz.scheme") || "A";
-    var scenesEl = document.getElementById("schemeScenes");
-    if (scheme !== "A" && /^[A-E]$/.test(scheme)) {
-      scenesEl.src = "/schemes/" + scheme + "/scenes.js";
-    }
-  })();
+  document.write('<script src="/schemes/' + (document.documentElement.dataset.scheme || "A") + '/scenes.js"><\/script>');
 </script>
 </body></html>
