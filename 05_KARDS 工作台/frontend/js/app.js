@@ -135,13 +135,13 @@ function renderCrumb(nav) {
   }
 }
 
+// 卡牌库、设置在入口页（/?p=…，新前端）；这里只剩分析 / 白板 / DIY / 编辑器四个重度页。轻页面一律去入口页
+function goLight(scene, extra) {
+  location.href = "/?p=" + scene + (extra || "");
+}
+
 function focusCardSearch() {
-  if (location.hash === "#/cards") {
-    window.dispatchEvent(new Event("kz:focus-search"));
-  } else {
-    store.set({ focusCardSearch: true });
-    location.hash = "#/cards";
-  }
+  goLight("cards", "&focus=1");
 }
 
 function closeMenus() {
@@ -302,7 +302,7 @@ function bindChrome() {
       store.set({ topbarCollapsed: !store.get("topbarCollapsed") });
     } else if (mod && ev.key === ",") {
       ev.preventDefault();
-      location.hash = "#/settings";
+      goLight("settings");
     } else if (ev.key === "Escape") {
       closeMenus();
     }

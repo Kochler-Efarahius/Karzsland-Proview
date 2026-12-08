@@ -106,7 +106,8 @@ async function load() {
         deck._cards = (detail.cards || []).filter((c) => c.card && c.card.thumb);
       } catch (e) { deck._cards = []; }
     }));
-    if (dtok === detailsToken && token === loadToken) renderAll();
+    // 先清加载态再渲染：空状态只在「不在加载中」时才显示，顺序反了空库就成了空白页
+    if (dtok === detailsToken && token === loadToken) { state.loading = false; renderAll(); }
   } catch (err) {
     toast("卡组加载失败：" + err.message, "bad");
   } finally {

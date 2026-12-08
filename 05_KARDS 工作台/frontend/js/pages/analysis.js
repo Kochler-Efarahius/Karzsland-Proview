@@ -799,7 +799,12 @@ export default async function render({ view }) {
   const onKeydown = (ev) => {
     if (ev.key === "Escape" && refs.overlay && !refs.overlay.hidden) closeOverlay();
   };
-  const wanted = store.get("analysisDeckId");
+  // 新前端卡组卡上的「数据分析」：分析页在旧前端、整页跳转后内存里的 store 带不过去，用会话存储带一句卡组 id（读一次就清掉）
+  let wanted = store.get("analysisDeckId");
+  try {
+    if (!wanted && sessionStorage.getItem("kz.analysisDeckId")) wanted = sessionStorage.getItem("kz.analysisDeckId");
+    sessionStorage.removeItem("kz.analysisDeckId");
+  } catch (e) { /* 读不了会话存储就按没指定处理 */ }
   if (wanted) {
     store.set({ analysisDeckId: null });
     await loadDeck(wanted);

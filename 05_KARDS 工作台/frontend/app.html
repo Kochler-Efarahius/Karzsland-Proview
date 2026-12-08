@@ -48,14 +48,14 @@
 <div class="app" id="app">
   <header class="bar">
     <div class="bar-full">
-      <a class="brand" href="#/">卡兹大陆</a>
+      <a class="brand" href="/?p=home">卡兹大陆</a>
       <nav>
-        <a href="#/cards" data-route="/cards">卡牌库</a>
-        <a href="#/decks" data-route="/decks">卡组库</a>
+        <a href="/?p=cards" data-route="/cards">卡牌库</a>
+        <a href="/?p=decks" data-route="/decks">卡组库</a>
         <a href="#/boards" data-route="/boards">测评白板</a>
         <a href="#/analysis" data-route="/analysis">数据分析</a>
         <a href="#/diy" data-route="/diy">DIY 编辑器</a>
-        <a href="#/settings" data-route="/settings">设置</a>
+        <a href="/?p=settings" data-route="/settings">设置</a>
       </nav>
       <span class="sp"></span>
       <div class="status" id="status">
@@ -70,13 +70,13 @@
       <button class="iconbtn" id="btnScheme" title="切换外观方案" aria-label="切换外观方案" aria-haspopup="true" aria-expanded="false">
         <svg class="i"><use href="#i-theme"/></svg>
       </button>
-      <a class="kz-btn kz-pri" id="btnNewDeck" href="#/decks/new">新建卡组</a>
+      <a class="kz-btn kz-pri" id="btnNewDeck" href="/?p=decks&amp;new=1">新建卡组</a>
       <button type="button" class="bar-toggle" data-bar-toggle aria-label="收起顶栏">收起 ▴</button>
       <div class="menu scheme-menu" id="schemeMenu" hidden role="menu" aria-label="外观方案"></div>
       <div class="menu stats-menu" id="statMenu" hidden aria-label="顶栏数据"></div>
     </div>
     <div class="bar-mini">
-      <a class="brand" href="#/">卡兹大陆</a>
+      <a class="brand" href="/?p=home">卡兹大陆</a>
       <span class="sp"></span>
       <button type="button" class="bar-toggle bar-expand" data-bar-toggle aria-label="展开顶栏">展开顶栏 ▾</button>
     </div>

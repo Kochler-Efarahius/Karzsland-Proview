@@ -15,7 +15,10 @@
 
 /* ---------- 外壳：顶栏收起 = 文档流里的细条，结构上压不住任何元素 ---------- */
 .app { display: flex; flex-direction: column; height: 100vh; }
-.bar { position: relative; overflow: hidden; flex: none; }
+/* 顶栏高度是结构契约：bar-full / bar-mini 是绝对定位，容器没有高度顶栏就整条不见（只剩 1px 底线）。
+   五套方案都定义了 --bar-h / --bar-mini-h，在这里统一用上；只在各方案 CSS 里各写一份的话，漏掉的那几套就没有顶栏 */
+.bar { position: relative; overflow: hidden; flex: none; height: var(--bar-h, 52px); }
+html[data-topbar="collapsed"] .bar { height: var(--bar-mini-h, 32px); }
 .bar-full, .bar-mini { position: absolute; inset: 0 24px; display: flex; align-items: center; gap: 18px; transition: opacity .16s ease, visibility .16s; }
 .bar .sp { flex: 1; }
 .bar a { color: inherit; text-decoration: none; }

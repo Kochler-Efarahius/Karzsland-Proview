@@ -554,7 +554,7 @@ export default async function render({ view, params }) {
   refs.capsBtn.addEventListener("click", openCaps);
   page.querySelector("#btnSaveExit").addEventListener("click", async () => {
     await save({ silent: false });
-    location.hash = "#/decks";
+    location.href = "/?p=decks"; // 卡组库在入口页（新前端）
   });
   const ov = page.querySelector("#overview");
   refs.ovList.addEventListener("dragover", (ev) => { ev.preventDefault(); state.lastOverOverview = true; });

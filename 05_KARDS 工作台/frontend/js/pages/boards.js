@@ -699,7 +699,7 @@ function bindCanvas() {
   c.on("selection:updated", () => { els.alignPanel.hidden = c.getActiveObjects().length < 2; });
   c.on("selection:cleared", () => { els.alignPanel.hidden = true; });
   c.on("path:created", (e) => { if (!e.path.kind) e.path.set({ kind: "draw" }); });
-  c.on("mouse:dblclick", (e) => { if (e.target && e.target.kind === "card") location.hash = "#/cards"; });
+  c.on("mouse:dblclick", (e) => { if (e.target && e.target.kind === "card") location.href = "/?p=cards"; }); // 卡牌库在入口页（新前端）
   c.on("mouse:wheel", (e) => {
     e.e.preventDefault(); e.e.stopPropagation();
     let zoom = c.getZoom(); zoom *= 0.999 ** e.e.deltaY;
@@ -824,6 +824,12 @@ function onKeyDown(e) {
   else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") { e.preventDefault(); redo(); }
   else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); saveNow(); }
   else if (e.key === "Escape") { setTool("select"); }
+  else if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === "w") {
+    // W：新建便签（入口页设置页里标的快捷键）
+    e.preventDefault();
+    const noteBtn = els.toolPanel && els.toolPanel.querySelector("#noteBtn");
+    if (noteBtn) noteBtn.click();
+  }
   else if (e.key === "Delete" || e.key === "Backspace") {
     if (document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
     const active = state.canvas.getActiveObjects();
