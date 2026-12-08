@@ -41,6 +41,7 @@
 {"source": "327th_pathfinders", "target": "327th_pathfinders_vet", "type": "老兵", "sourceName": "第 327 探路者步兵团", "targetName": "第 327 探路者步兵团（老兵）"}
 {"source": "35_grenadier", "target": "35_grenadier_vet", "type": "老兵", "sourceName": "第 35 掷弹兵团", "targetName": "第 35 掷弹兵团（老兵）"}
 {"source": "38th_guard_rifles", "target": "t34_1942", "type": "衍生", "sourceName": "近卫步兵第 38 团", "targetName": "T-34 1942"}
+{"source": "38th_guard_rifles", "target": "t34_1942_b", "type": "衍生物", "sourceName": "近卫步兵第 38 团", "targetName": "T-34 1942（衍生物）"}
 {"source": "392nd_rifles", "target": "392nd_rifles_vet", "type": "老兵", "sourceName": "步兵第 392 团", "targetName": "步兵第 392 团（老兵）"}
 {"source": "3rd_carpathian", "target": "24th_uan", "type": "衍生", "sourceName": "喀尔巴阡第 3 步兵营", "targetName": "第 24 乌兰骑兵团"}
 {"source": "3rd_morskoi_pekhoty", "target": "blast", "type": "衍生物", "sourceName": "海军步兵第 3 旅", "targetName": "爆破（衍生物）"}
@@ -61,6 +62,7 @@
 {"source": "64_panzergrenadier", "target": "64_panzergrenadier_vet", "type": "老兵", "sourceName": "第 64 装甲掷弹兵团", "targetName": "第 64 装甲掷弹兵团（老兵）"}
 {"source": "64_panzergrenadier_vet", "target": "64_panzergrenadier_vet", "type": "衍生", "sourceName": "第 64 装甲掷弹兵团（老兵）", "targetName": "第 64 装甲掷弹兵团（老兵）"}
 {"source": "654th_rifles", "target": "t70", "type": "衍生", "sourceName": "步兵第 654 团", "targetName": "T-70"}
+{"source": "654th_rifles", "target": "t70_b", "type": "衍生物", "sourceName": "步兵第 654 团", "targetName": "T-70（衍生物）"}
 {"source": "6th_airborne", "target": "t34_1942_b", "type": "衍生物", "sourceName": "近卫空降第 6 团", "targetName": "T-34 1942（衍生物）"}
 {"source": "6th_brigade_nz", "target": "6th_brigade_nz_vet", "type": "老兵", "sourceName": "新西兰第 6 旅", "targetName": "新西兰第 6 旅（老兵）"}
 {"source": "7075_aluminium", "target": "a6m2_zero", "type": "衍生", "sourceName": "7075 铝（衍生物）", "targetName": "A6M2 零战"}
@@ -124,6 +126,7 @@
 {"source": "decisive_defense", "target": "6th_alpini_regiment", "type": "衍生", "sourceName": "关键防御", "targetName": "第 6 山地团"}
 {"source": "deep_operation", "target": "light_infantry", "type": "衍生物", "sourceName": "大纵深作战", "targetName": "轻步兵（衍生物）"}
 {"source": "defend_the_pass", "target": "neutral_guard", "type": "衍生物", "sourceName": "守卫隘口", "targetName": "中立卫兵（衍生物）"}
+{"source": "depths_of_winter", "target": "light_infantry", "type": "衍生物", "sourceName": "严冬", "targetName": "轻步兵（衍生物）"}
 {"source": "desert_dust", "target": "garrison", "type": "衍生物", "sourceName": "沙尘满目", "targetName": "卫戍（衍生物）"}
 {"source": "disastrous_victory", "target": "neutral_guard", "type": "衍生物", "sourceName": "苦胜", "targetName": "中立卫兵（衍生物）"}
 {"source": "do_or_die", "target": "blast", "type": "衍生物", "sourceName": "拼死一搏", "targetName": "爆破（衍生物）"}
@@ -213,6 +216,7 @@
 {"source": "km_prinz_eugen", "target": "production", "type": "衍生物", "sourceName": "KM 欧根亲王号", "targetName": "生产（衍生物）"}
 {"source": "last_rites", "target": "kamikaze", "type": "衍生物", "sourceName": "最后的仪式", "targetName": "神风特攻队（衍生物）"}
 {"source": "liberation", "target": "resistance_b", "type": "衍生物", "sourceName": "解放", "targetName": "抵抗（衍生物）"}
+{"source": "line_of_engagement", "target": "light_infantry", "type": "衍生物", "sourceName": "交战线", "targetName": "轻步兵（衍生物）"}
 {"source": "line_of_fire", "target": "su76m", "type": "衍生", "sourceName": "射界", "targetName": "SU-76M"}
 {"source": "m4a2", "target": "m4a2", "type": "衍生", "sourceName": "M4A2", "targetName": "M4A2"}
 {"source": "manchester_ia", "target": "precision_bombing", "type": "衍生", "sourceName": "曼彻斯特 Mk Ia", "targetName": "精准轰炸"}
@@ -318,6 +322,7 @@
 {"source": "saar_offensive", "target": "cross_of_lorraine", "type": "衍生", "sourceName": "萨尔攻势", "targetName": "洛林十字"}
 {"source": "salpa_line", "target": "sissi", "type": "衍生物", "sourceName": "萨尔帕防线", "targetName": "游击队员（衍生物）"}
 {"source": "scouting_party", "target": "33rd_recon", "type": "衍生", "sourceName": "侦察队", "targetName": "搜索第三十三联队"}
+{"source": "screening_force", "target": "brewster_f2a", "type": "衍生物", "sourceName": "掩护部队", "targetName": "F2A 水牛（衍生物）"}
 {"source": "screening_force", "target": "sbd_3_dauntless", "type": "衍生", "sourceName": "掩护部队", "targetName": "SBD 3 无畏"}
 {"source": "semper_fi", "target": "22nd_marines", "type": "衍生", "sourceName": "永远忠诚", "targetName": "第 22 陆战团"}
 {"source": "set_up_to_fall", "target": "neutral_guard", "type": "衍生物", "sourceName": "诱敌深入", "targetName": "中立卫兵（衍生物）"}
@@ -358,6 +363,7 @@
 {"source": "the_white_death", "target": "sissi", "type": "衍生物", "sourceName": "白色死神", "targetName": "游击队员（衍生物）"}
 {"source": "tigercat", "target": "sbd_3_dauntless", "type": "衍生", "sourceName": "F7F 虎猫", "targetName": "SBD 3 无畏"}
 {"source": "tractor_factories", "target": "t34_1942", "type": "衍生", "sourceName": "拖拉机厂", "targetName": "T-34 1942"}
+{"source": "tractor_factories", "target": "t34_1942_b", "type": "衍生物", "sourceName": "拖拉机厂", "targetName": "T-34 1942（衍生物）"}
 {"source": "tropic_lightning", "target": "tropic_lightning_vet", "type": "老兵", "sourceName": "热带闪电师", "targetName": "热带闪电师（老兵）"}
 {"source": "tupolev_tb3", "target": "i16_ishak", "type": "衍生", "sourceName": "特勃-3", "targetName": "伊-16 毛驴"}
 {"source": "type_94_tk", "target": "surprise_attack", "type": "衍生", "sourceName": "九四式轻装甲车", "targetName": "偷袭"}

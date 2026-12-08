@@ -18,7 +18,7 @@
 {"id": "panzer_ia", "name": "一号坦克 A 型", "text": "部署：若有友方步兵，抽 1 张牌。"}
 {"id": "panzer_ib", "name": "一号坦克 B 型", "text": "本单位对敌方总部造成伤害时，升为老兵。"}
 {"id": "panzer_ib_vet", "name": "一号坦克 B 型（老兵）", "text": "升为老兵时，将 1 张“一号坦克 B 型”加入手牌。"}
-{"id": "panzer_i_dak", "name": "一号坦克 DAK", "text": "烟幕移至前线时，获得冲击。"}
+{"id": "panzer_i_dak", "name": "一号坦克 DAK", "text": "烟幕进军时，获得冲击。"}
 {"id": "through_the_breach", "name": "乘虚而入", "text": "对 1 个单位造成 1 点伤害。若其在支援阵线，改为造成 2 点伤害。"}
 {"id": "panzer_iia", "name": "二号坦克 A 型", "text": "闪击,烟幕"}
 {"id": "panzer_iic", "name": "二号坦克 C 型", "text": "友方单位升为老兵时，使其获得 +2+1。"}
@@ -40,7 +40,7 @@
 {"id": "sustained_pressure", "name": "持续施压", "text": "对 1 个单位造成等同于本回合单位行动花费的指挥点数的伤害。"}
 {"id": "support_column", "name": "支援纵队", "text": "使 1 个单位获得：“相邻陆军具有 +1 攻击力和 -1 行动花费。”"}
 {"id": "careless_talk", "name": "无心漫谈", "text": "敌方单位部署时，对其造成 3 点伤害。"}
-{"id": "tactical_retreat", "name": "暂避锋芒", "text": "友方单位被攻击时，在伤害造成前将其返回手中。"}
+{"id": "tactical_retreat", "name": "暂避锋芒", "text": "使 1 个花费不大于 4 的友方德国单位撤退。将 1 张复制加入手中。"}
 {"id": "rout", "name": "溃敌", "text": "将 1 个花费不大于 2 的单位转换为“溃军”。"}
 {"id": "lurking_danger", "name": "潜在危险", "text": "抽 2 张反制。"}
 {"id": "blackout", "name": "灯火管制", "text": "压制 1 个敌方空军，抽 1 张牌。"}
@@ -49,8 +49,8 @@
 {"id": "102_grenadier", "name": "第 102 掷弹兵团", "text": "冲击行动后，升为老兵。"}
 {"id": "102_grenadier_vet", "name": "第 102 掷弹兵团（老兵）", "text": "冲击"}
 {"id": "158_nachschub", "name": "第 158 补给营", "text": "烟幕一回合一次，友方回合中消灭敌方单位时，获得 2 个指挥点。"}
-{"id": "18_infantry_regiment", "name": "第 18 步兵团", "text": "协力,冲击部署：移至前线。"}
-{"id": "28_jger_regiment", "name": "第 28 猎兵团", "text": "烟幕移至前线时，获得伏击。"}
+{"id": "18_infantry_regiment", "name": "第 18 步兵团", "text": "冲击,协力部署：进军。"}
+{"id": "28_jger_regiment", "name": "第 28 猎兵团", "text": "烟幕进军时，获得伏击。"}
 {"id": "30_infantry_regiment", "name": "第 30 步兵团", "text": "闪击友方德国单位行动后，本单位获得 -1 行动花费。"}
 {"id": "4_pioneer_battalion", "name": "第 4 先锋营", "text": "部署：使前线所有友方陆军获得 +1 防御力。"}
 {"id": "432_infantry_regiment", "name": "第 432 步兵团", "text": ""}
@@ -62,7 +62,7 @@
 {"id": "foiled_plans", "name": "轻虑浅谋", "text": "敌方指令使用时，对敌方总部造成等同于其花费的伤害。"}
 {"id": "lightning_strike", "name": "闪电袭击", "text": "敌方额外抽 1 张牌时，对其总部造成 4 点伤害。"}
 {"id": "panzer_35t", "name": "35(t) 坦克", "text": "闪击部署：若有友方步兵，获得 -1 行动花费。"}
-{"id": "pz_befehlswagen_35t", "name": "35(t) 指挥车", "text": "友方占领前线时，若本单位在手中，将其加入前线。"}
+{"id": "pz_befehlswagen_35t", "name": "35(t) 指挥车", "text": "友方占领前线时，若本单位在手中，加入前线。"}
 {"id": "heinkel_he_115", "name": "He 115", "text": "闪击本单位攻击后，将 1 张“战利品”加入手牌。"}
 {"id": "heinkel_he_59", "name": "He 59", "text": "一回合一次，友方单位升为老兵时，抽 1 张牌，获得 1 个指挥点。"}
 {"id": "henschel_hs_123", "name": "Hs 123", "text": "奋战"}
@@ -78,7 +78,7 @@
 {"id": "tank_maneuver", "name": "坦克机动（衍生物）", "text": "使 1 个友方坦克获得 +2+1。将 1 张“空中支援”加入手中。"}
 {"id": "panzer", "name": "坦克（衍生物）", "text": ""}
 {"id": "retaliation", "name": "复仇", "text": "友方总部受到伤害后，对敌方总部造成同等伤害。"}
-{"id": "missing", "name": "失踪", "text": "单位移至前线时，将其消灭。"}
+{"id": "missing", "name": "失踪", "text": "单位进军时，将其消灭。"}
 {"id": "claim_objective", "name": "夺取目标", "text": "本回合，单位行动每花费过 1 个指挥点，使所有友方单位获得一次 +1 攻击力。"}
 {"id": "oldenburg_regiment", "name": "奥尔登堡团", "text": "进军时，抽 1 张牌。部署：敌方召集 1 个“中立卫兵”。"}
 {"id": "ride_of_the_valkyries", "name": "女武神的骑行", "text": "使敌方总部获得：“每回合，累计受到的伤害不小于 3 时，获得 2 个指挥点。”"}
@@ -97,8 +97,8 @@
 {"id": "22_infantry_regiment", "name": "第 22 步兵团", "text": "友方回合结束时，若前线有友方单位，抽 1 张牌。"}
 {"id": "27_fsiliers", "name": "第 27 燧发枪兵团", "text": "协力,冲击德国单位加入手牌时，使其获得-1 花费，至少为 1。"}
 {"id": "3_fallschirmjger", "name": "第 3 空降猎兵团", "text": "闪击友方回合开始时，同一阵线每有1 个坦克，获得一次 +1 攻击力。"}
-{"id": "36_kradschtzen", "name": "第 36 摩托化步兵营", "text": "友方德国单位移至前线时，使其获得 +1 攻击力和 -1 行动花费。"}
-{"id": "50_infantry_regiment", "name": "第 50 步兵团", "text": "移至前线时，升为老兵。"}
+{"id": "36_kradschtzen", "name": "第 36 摩托化步兵营", "text": "友方德国单位进军时，使其获得 +1 攻击力和 -1 行动花费。"}
+{"id": "50_infantry_regiment", "name": "第 50 步兵团", "text": "进军时，升为老兵。"}
 {"id": "50_infantry_regiment_vet", "name": "第 50 步兵团（老兵）", "text": "伏击"}
 {"id": "59_panzergrenadier", "name": "第 59 装甲掷弹兵团", "text": "本单位能在同一回合移动并攻击。"}
 {"id": "62_infantry_regiment", "name": "第 62 步兵团", "text": "冲击部署：使 1 个友方单位获得 -1 行动花费。"}
@@ -136,9 +136,9 @@
 {"id": "stug_iii_g_schrzen", "name": "三号突击炮 G 型 裙甲型", "text": "钳击钳击：+1 重甲。"}
 {"id": "harass", "name": "侵扰", "text": "将 1 个单位返回手牌。若有友方空军，随机将其转换为 1 个花费相同的单位。"}
 {"id": "humble", "name": "击溃", "text": "对 2 个敌方单位造成 3 点伤害。每消灭 1 个单位，敌方召集 1 个“溃军”。"}
-{"id": "encirclement", "name": "包围", "text": "将前线 1 个花费不大于 3 的友方单位的复制加入同一阵线，使其获得闪击。"}
+{"id": "encirclement", "name": "包围", "text": "召集前线 1 个花费不大于 3 的友方单位的复制，使其获得闪击。"}
 {"id": "counterattack", "name": "反击", "text": "使所有友方老兵单位获得 +2+2。使每个友方单位随机与 1 个敌方单位战斗。"}
-{"id": "envelop", "name": "合围", "text": "单位移至前线时，消灭前线所有单位。"}
+{"id": "envelop", "name": "合围", "text": "单位进军后，消灭前线所有单位。"}
 {"id": "flammpanzer", "name": "喷火坦克", "text": "部署：消灭 1 个花费不大于 1 的敌方单位。"}
 {"id": "nebelwerfer_42", "name": "喷烟者 42 型", "text": "部署：对 1 个敌方单位造成 1 点伤害。"}
 {"id": "jagdpanzer_iv", "name": "四号坦克歼击车", "text": "友方单位攻击并消灭敌方单位时，随机将 1 张敌方手牌转换为“生产”。"}
@@ -155,15 +155,15 @@
 {"id": "breakthrough", "name": "突破", "text": "对 1 个单位造成 3 点伤害。若其被消灭，使所有友方单位具有 -1行动花费，直到回合结束。"}
 {"id": "101_infantry_regiment", "name": "第 101 步兵团", "text": "钳击钳击：本单位攻击时，获得 +1+1。"}
 {"id": "115_panzergrenadier", "name": "第 115 装甲掷弹兵团", "text": "闪击部署：召集 1 个“坦克”。"}
-{"id": "13_gebirgsjger", "name": "第 13 山地猎兵团", "text": "山地友方山地单位加入或部署时，获得 +1+1。"}
+{"id": "13_gebirgsjger", "name": "第 13 山地猎兵团", "text": "山地友方山地单位部署或召集时，获得 +1+1。"}
 {"id": "136_gebirgsjger", "name": "第 136 山地猎兵团", "text": "山地"}
 {"id": "14_panzergrenadier", "name": "第 14 装甲掷弹兵团", "text": "闪击友方部署坦克时，升为老兵。"}
 {"id": "14_panzergrenadier_vet", "name": "第 14 装甲掷弹兵团（老兵）", "text": "闪击,冲击友方被压制的单位可以行动。"}
-{"id": "3_panzergrenadier", "name": "第 3 装甲掷弹兵团", "text": "闪击友方德国单位行动后，本单位获得 +1+1。"}
+{"id": "3_panzergrenadier", "name": "第 3 装甲掷弹兵团", "text": "闪击其他友方德国单位行动后，本单位获得 +1+1。"}
 {"id": "304_panzergrenadier", "name": "第 304 装甲掷弹兵团", "text": "闪击部署：本回合，若此前敌方总部受到过伤害，获得 +2+2。"}
 {"id": "33_panzergrenadier", "name": "第 33 装甲掷弹兵团", "text": "部署：使所有友方坦克获得 +2攻击力。"}
-{"id": "342_fsiliers", "name": "第 342 燧发枪兵营", "text": "移至前线时，使前线所有单位获得 +2 攻击力。"}
-{"id": "361_afrika_regiment", "name": "第 361 非洲兵团", "text": "移至前线时，对敌方总部造成 3 点伤害。"}
+{"id": "342_fsiliers", "name": "第 342 燧发枪兵营", "text": "进军时，使前线所有单位获得 +2 攻击力。"}
+{"id": "361_afrika_regiment", "name": "第 361 非洲兵团", "text": "进军时，对敌方总部造成 3 点伤害。"}
 {"id": "39_panzergrenadier", "name": "第 39 装甲掷弹兵团", "text": "本单位在前线时，具有 +2 攻击力。部署：与 1 个友方单位交换位置。"}
 {"id": "4_fallschirmjger", "name": "第 4 空降猎兵团", "text": "闪击,奋战部署：选择手牌中的 1 张花费不大于 2 的单位，使其花费为 0。"}
 {"id": "5_panzergrenadier", "name": "第 5 装甲掷弹兵团", "text": "钳击钳击：本单位攻击并存活后，使其他友方钳击单位获得 +1+1。"}
@@ -208,22 +208,22 @@
 {"id": "wolfpack", "name": "狼群战术", "text": "将 1 个单位返回手牌。敌方随机弃 1 张牌。"}
 {"id": "jagdpanther", "name": "猎豹", "text": "伏击"}
 {"id": "tip_of_the_spear", "name": "矛尖", "text": "消灭 1 个花费不大于 3 的单位。可以指向隐蔽单位。"}
-{"id": "momentum", "name": "破竹之势", "text": "若前线没有敌方单位，将 2 个“一号坦克 B 型”加入前线。"}
+{"id": "momentum", "name": "破竹之势", "text": "若前线没有敌方单位，将 2 个“一号坦克 B 型”召集至前线。"}
 {"id": "sky_barons", "name": "空中男爵", "text": "消灭 1 个空军，抽 1 张牌。"}
 {"id": "contest_doctrine", "name": "竞争战法（衍生物）", "text": "开发 1 张德国中型或重型坦克。使友方总部获得：“友方坦克部署时，使其获得 +1+1。”"}
 {"id": "113_schtzen", "name": "第 113 步枪兵团", "text": "部署：与 1 个敌方单位战斗。"}
-{"id": "139_gebirgsjger", "name": "第 139 山地猎兵团", "text": "山地友方山地单位加入或部署时，对敌方总部造成 2 点伤害。"}
+{"id": "139_gebirgsjger", "name": "第 139 山地猎兵团", "text": "山地友方山地单位部署或召集时，对敌方总部造成 2 点伤害。"}
 {"id": "159_infantry_regiment", "name": "第 159 步兵团", "text": "冲击中立单位被消灭时，获得 +2+1。"}
 {"id": "182_landwehr", "name": "第 182 国土防卫团", "text": "友方单位累计行动三次后，升为老兵。"}
 {"id": "182_landwehr_vet", "name": "第 182 国土防卫团（老兵）", "text": "友方单位行动后，获得行动花费的指挥点。"}
 {"id": "2_marine_division", "name": "第 2 海军步兵师", "text": "一回合一次，友方使用海军牌时，对敌方总部造成 3 点伤害。"}
-{"id": "25_panzergrenadier", "name": "第 25 装甲掷弹兵团", "text": "移至前线时，获得守护。"}
+{"id": "25_panzergrenadier", "name": "第 25 装甲掷弹兵团", "text": "进军时，获得守护。"}
 {"id": "40_panzergrenadier", "name": "第 40 装甲掷弹兵团", "text": "闪击,协力部署：将 1 个单位返回手牌。若是友方单位，抽 1 张牌。"}
 {"id": "43_infantry_regiment", "name": "第 43 步兵团", "text": "协力友方回合结束时，若卡组顶是偶数花费的牌，将其抽取。"}
 {"id": "7_schtzen", "name": "第 7 步枪兵团", "text": "闪击本单位攻击并消灭 1 个单位时，升为老兵。"}
 {"id": "7_schtzen_vet", "name": "第 7 步枪兵团（老兵）", "text": "升为老兵时，对敌方总部造成 3 点伤害。"}
 {"id": "81_infantry_regiment", "name": "第 81 步兵团", "text": "对抗守护单位和总部时，具有+3 攻击力。"}
-{"id": "second_front", "name": "第二战线", "text": "移除 1 个德国陆军。下个敌方回合结束时，将其返回并复制。"}
+{"id": "second_front", "name": "第二战线", "text": "移除 1 个德国陆军。下个敌方回合结束时，将其返回，召集 1 个复制。"}
 {"id": "happy_time", "name": "美好时光", "text": "从敌方 3 张手牌中选择 1 张。将 1张复制加入手中，将两者转换为“计划”。"}
 {"id": "pursuit", "name": "追击", "text": "使 1 个单位撤退。本回合，使所有友方单位具有 -1 行动花费。"}
 {"id": "10_5_cm_lefh", "name": "105 毫米轻型榴弹炮", "text": "部署：对敌方总部造成 2 点伤害。"}
@@ -246,10 +246,10 @@
 {"id": "171_infantry_regiment", "name": "第 171 步兵团", "text": "闪击若本单位是唯一友方单位，具有+4 攻击力。"}
 {"id": "20_panzergrenadier", "name": "第 20 装甲掷弹兵团", "text": "闪击部署：将 1 张“35(t) 坦克”和 1 张“协同作战”加入手牌。"}
 {"id": "92_infantry_regiment", "name": "第 92 步兵团", "text": "冲击部署：从“闪电战”、“空中男爵”和“战术打击”中开发 1 张。"}
-{"id": "panther_a", "name": "豹式坦克 A 型", "text": "重甲 1移至前线时，下个敌方回合开始时，敌方无法抽牌。"}
+{"id": "panther_a", "name": "豹式坦克 A 型", "text": "重甲 1进军时，下个敌方回合开始时，敌方无法抽牌。"}
 {"id": "panther_g", "name": "豹式坦克 G 型", "text": "重甲 1无法被敌方指令指向。"}
 {"id": "bypass", "name": "迂回", "text": "对 1 个总部造成等同于前线所有友方德国坦克花费之和的伤害。"}
-{"id": "a_bridge_too_far", "name": "遥远的桥", "text": "敌方回合结束时，若可能，将 1个“三号坦克 J 型”加入前线。否则，消灭前线所有单位。"}
+{"id": "a_bridge_too_far", "name": "遥远的桥", "text": "敌方回合结束时，若可能，将 1 个“三号坦克 J 型”召集至前线。否则，消灭前线所有单位。"}
 {"id": "hummel", "name": "野蜂式自行火炮", "text": "部署：若有友方坦克，使 1 个敌方单位撤退。"}
 {"id": "eagle_day", "name": "鹰日计划", "text": "选择手牌中的 1 张德国空军，将其加入战场并使其获得闪击。回合结束时，将其返回手牌。"}
 {"id": "case_yellow", "name": "黄色方案", "text": "造成 1 点伤害。使所有友方单位获得 +1+0。敌方随机弃 1 张牌。"}
@@ -260,7 +260,7 @@
 {"id": "jet_prototype", "name": "喷气机原型机", "text": "闪击部署：移除卡组顶 6 张牌。每有 1 张偶数花费的牌，获得 -1 行动花费。"}
 {"id": "panzer_iv_f2", "name": "四号坦克 F2 型", "text": "部署：使 1 个单位撤退。"}
 {"id": "panzer_ivj", "name": "四号坦克 J 型", "text": "闪击本单位攻击后，获得 +1 行动花费。"}
-{"id": "mountain_offensive", "name": "山地攻势", "text": "随机将花费为 1，2 和 3 的山地单位各 1 个加入支援阵线。"}
+{"id": "mountain_offensive", "name": "山地攻势", "text": "随机召集花费为 1、2、3 的山地单位各 1 个。"}
 {"id": "exploit_the_gap", "name": "扩大优势", "text": "若前线有友方单位，从卡组顶 3 张单位中选择 1 张，使其获得闪击且花费为 0，将其余 2 张置于卡组底。"}
 {"id": "expanded_reich_rd", "name": "扩展德意志帝国研发（衍生物）", "text": "抉择：将 1 张“合成机油” 或 1 张“高级德意志帝国研发”加入手牌。"}
 {"id": "119_grenadier", "name": "第 119 掷弹兵团", "text": "奋战若有友方“第 35 掷弹兵团”，升为老兵。"}
@@ -286,14 +286,14 @@
 {"id": "tiger_ie", "name": "虎式坦克 E 型", "text": "重甲 2无法被敌方指令指向。"}
 {"id": "tiger_ih", "name": "虎式坦克 H 型", "text": "重甲 2无法被压制。"}
 {"id": "gathering_storm", "name": "风暴前夕", "text": "抽 1 张步兵，坦克，炮兵和战斗机。"}
-{"id": "panzerzug_61_bp42", "name": "BP-42 装甲列车", "text": "重甲 1部署：将 2 个具有闪击的“第 59装甲掷弹兵团”加入支援阵线。"}
+{"id": "panzerzug_61_bp42", "name": "BP-42 装甲列车", "text": "重甲 1部署：召集 2 个“第 59 装甲掷弹兵团”，使其获得闪击。"}
 {"id": "me_262a_schwalbe", "name": "Me 262 A 飞燕", "text": "部署：消灭所有敌方空军。"}
 {"id": "capitulation", "name": "一触即溃", "text": "将所有敌方单位转换为“溃军”。"}
 {"id": "case_blue", "name": "蓝色方案", "text": "每有 1 个攻击力不小于 4 的友方单位，对 1 个敌方目标造成 4 点伤害。"}
 {"id": "advanced_reich_rd", "name": "高级德意志帝国研发（衍生物）", "text": "抉择：将 1 张“XXI 级 U 型潜艇” 或 1 张“铀工程”加入手牌。"}
 {"id": "active_sonar", "name": "主动声呐（衍生物）", "text": "压制所有敌方单位，使对手手牌获得 +3 花费。"}
 {"id": "synthetic_rubber", "name": "合成橡胶（衍生物）", "text": "使 1 个单位获得 +4 防御力，使其攻击力等同于其防御力。"}
-{"id": "unexpected_resistance", "name": "意外反抗", "text": "单位移至前线时，将其压制。若其具有闪击，改为将其消灭。"}
+{"id": "unexpected_resistance", "name": "意外反抗", "text": "单位进军时，将其压制。若其具有闪击，改为将其消灭。"}
 {"id": "evasive_action", "name": "规避动作", "text": "敌方部署单位部署时，反制其部署。"}
 {"id": "against_the_odds", "name": "迎难而上", "text": "单位攻击后，将其压制。抽 1 张牌。"}
 {"id": "radar", "name": "雷达（衍生物）", "text": "抽 1 张牌。使友方总部获得 +4 防御力。"}
@@ -350,7 +350,7 @@
 {"id": "universal_carrier", "name": "通用载具", "text": "烟幕友方“计划”具有 -1 花费。友方使用“计划”时，将 1 张“爆破”加入手中。"}
 {"id": "pound", "name": "重击", "text": "对 1 个陆军造成等同于所有友方空军攻击力之和的伤害。"}
 {"id": "aa_barrage", "name": "防空弹幕", "text": "使 1 个空军撤退，使友方总部获得 +2 防御力。"}
-{"id": "entanglement", "name": "障碍", "text": "友方单位被攻击时，使其在伤害造成前获得 +2 防御力。将 1 个“卫戍”加入支援阵线。"}
+{"id": "entanglement", "name": "障碍", "text": "友方单位被攻击时，使其在伤害造成前获得 +2 防御力。召集 1 个“卫戍”。"}
 {"id": "2_pounder", "name": "2 磅炮", "text": "对抗坦克时，具有 +1 攻击力。"}
 {"id": "hms_sceptre", "name": "HMS 权杖号", "text": "敌方使用指令时，将其反制，转换为“计划”并返回手牌。"}
 {"id": "m3a3_honey", "name": "M3A3 甜心", "text": "友方抽 1 张牌时，使友方总部获得 +1 防御力。"}
@@ -380,7 +380,7 @@
 {"id": "naval_support", "name": "海军支援", "text": "使 1 个单位的攻击力等同于其防御力。"}
 {"id": "sea_embargo", "name": "海运禁令", "text": "使 1 个单位获得 +1+1。若是空军，开发 1 张攻击力不大于 2 的英国空军。"}
 {"id": "entrenched", "name": "深沟固垒", "text": "使 1 个友方守护单位获得 +3 攻击力、奋战和收缴。"}
-{"id": "oxford", "name": "牛津", "text": "友方守护单位部署或加入时，使其获得 +1+3。"}
+{"id": "oxford", "name": "牛津", "text": "友方守护单位部署或召集时，使其获得 +1+3。"}
 {"id": "vildebeest", "name": "牛羚", "text": "友方单位造成 1 点对战伤害时，对敌方总部造成 2 点伤害。"}
 {"id": "valentine_mk_ii", "name": "瓦伦丁 Mk II", "text": "协力,奋战部署：若上回合友方部署过英国步兵，获得闪击。"}
 {"id": "his_majestys_chosen", "name": "皇家旨意", "text": "从 3 张随机英国精英单位中选择1 张加入手牌。"}
@@ -395,7 +395,7 @@
 {"id": "5th_brigade", "name": "第 5 步兵旅", "text": "守护"}
 {"id": "6th_airlanding_brigade", "name": "第 6 空降旅", "text": "奋战友方单位造成 1 点对战伤害时，改为造成 3 点。"}
 {"id": "2nd_west_africa", "name": "第2西非旅", "text": "部署：抽取花费最低的指令。若是构筑之外的牌，重复此效果。"}
-{"id": "emergency_measures", "name": "紧急措施", "text": "选择并弃 1 张喷火，将 1 个“皇家空军地勤”加入支援阵线。"}
+{"id": "emergency_measures", "name": "紧急措施", "text": "选择并弃 1 张喷火，召集 1 个“皇家空军地勤”。"}
 {"id": "sdf", "name": "苏丹防卫军", "text": "每有 1 个友方守护单位，其他友方单位具有 +1 攻击力。"}
 {"id": "7th_scottish_borderers", "name": "苏格兰边民团第 7 营", "text": "烟幕,情报 3每溢出 1 情报，对敌方总部造成1 点伤害。"}
 {"id": "bpf", "name": "英国太平洋舰队", "text": "从“爆破”、“计划”和“生产”中开发1 张，开发 1 张英国海军牌。"}
@@ -403,15 +403,15 @@
 {"id": "lure", "name": "诱敌", "text": "敌方使用本回合的第二张指令时，将其反制。"}
 {"id": "bomber_run", "name": "轰炸航路", "text": "对 1 个单位造成 2 点伤害。若有攻击力不小于 5 的友方轰炸机，改为造成 5 点伤害。"}
 {"id": "enemy_contact", "name": "逢敌", "text": "压制 1 个单位。抽 1 张牌。"}
-{"id": "radar_alert", "name": "雷达警报", "text": "敌方单位部署时，随机将 1 个与其花费相近的英国空军加入战场。"}
+{"id": "radar_alert", "name": "雷达警报", "text": "敌方单位部署时，随机召集 1 个与其花费相近的英国空军。"}
 {"id": "albacore_mk_i", "name": "青花鱼 Mk I", "text": "部署：对 1 个敌方陆军造成 1 点伤害，将其压制。"}
 {"id": "ingenuity", "name": "革新", "text": "开发 1 张英国或美国轰炸机。"}
 {"id": "planned_attack", "name": "预定攻势", "text": "抉择：造成 2 点伤害并将 1 张“计划”加入手中 或 抽 1 张牌并将 1张“爆破”加入手中。"}
 {"id": "the_biscuit_boys", "name": "饼干男孩步兵团", "text": "守护友方使用中立牌时，使友方总部获得 +1 防御力。"}
 {"id": "shark_mk_iii", "name": "鲨鱼 Mk III", "text": "部署：对 1 个敌方目标造成等同于其他友方空军数的伤害。"}
-{"id": "qf_40mm_mk_iii", "name": "40 毫米高射炮 Mk III", "text": "闪击部署：若本回合友方对敌方总部造成过伤害，复制本单位。"}
+{"id": "qf_40mm_mk_iii", "name": "40 毫米高射炮 Mk III", "text": "闪击部署：若本回合友方对敌方总部造成过伤害，召集 1 个本单位的复制。"}
 {"id": "6_pounder", "name": "6 磅炮", "text": "对坦克造成双倍伤害。"}
-{"id": "hms_illustrious", "name": "HMS 光辉号", "text": "将 2 个“剑鱼 Mk I”加入支援阵线，使其获得闪击。"}
+{"id": "hms_illustrious", "name": "HMS 光辉号", "text": "召集 2 个“剑鱼 Mk I”，使其获得闪击。"}
 {"id": "convoy_hx_175", "name": "HX 175 护航队", "text": "抽 2 张牌。"}
 {"id": "p40_kittyhawk", "name": "P-40 小鹰", "text": "部署：对 1 个敌方陆军或总部造成 2 点伤害。"}
 {"id": "ultra", "name": "ULTRA", "text": "敌方使用指令时，将其反制，抽 1 张牌。"}
@@ -423,14 +423,14 @@
 {"id": "coldstream_guards", "name": "冷溪卫队", "text": "守护部署：将 1 张“海军支援”加入手牌。"}
 {"id": "crusader_mk_ii", "name": "十字军 Mk II", "text": "友方使用英国指令时，抽 1 张牌。"}
 {"id": "essex_regiment", "name": "埃塞克斯团", "text": "守护友方总部获得防御力后，使所有友方喷火获得 +1+1 和 -1 行动花费。"}
-{"id": "atlantic_convoy", "name": "大西洋护航队", "text": "分别随机将 1 个花费不大于 3 的美国单位加入支援阵线和手牌。"}
+{"id": "atlantic_convoy", "name": "大西洋护航队", "text": "随机召集 1 个花费不大于 3 的美国单位。随机将 1 张花费不大于 3 的美国单位加入手中。"}
 {"id": "ats", "name": "女子辅助军", "text": "使敌方总部获得：“每回合，累计受到的伤害不小于 3 时，抽 1 张牌。”"}
 {"id": "welch_regiment", "name": "威尔奇团", "text": "奋战"}
 {"id": "blenheim_mk_iv", "name": "布伦亨 Mk IV", "text": ""}
 {"id": "shadow_scheme", "name": "影子计划", "text": "召集 2 个“角斗士 Mk I”，使其获得：“亡计：将 1 张‘喷火 Mk Ia’加入手中。”"}
 {"id": "escort_group", "name": "护航船队", "text": "抉择：将 1 张“原料”或 1 张“军备”洗入卡组。"}
 {"id": "dawn_and_dusk", "name": "朝暮时分", "text": "敌方单位部署时，召集 1 个“喷火 Mk Ia”。使其与部署单位战斗。"}
-{"id": "desert_dust", "name": "沙尘满目", "text": "压制 1 个单位。将 2 个“卫戍”加入支援阵线。"}
+{"id": "desert_dust", "name": "沙尘满目", "text": "压制 1 个单位。召集 2 个“卫戍”。"}
 {"id": "the_rangers", "name": "游骑兵营", "text": "奋战友方单位造成的非对战、非攻击伤害 +1。"}
 {"id": "irish_guards", "name": "爱尔兰卫队", "text": "奋战,钳击钳击：+1 攻击力。"}
 {"id": "supply_shortage", "name": "物资短缺", "text": "使所有敌方单位获得：“本单位所有者回合开始时，对本单位造成1 点伤害。 ”"}
@@ -439,20 +439,20 @@
 {"id": "royal_research", "name": "皇家研发", "text": "抉择：将 1 张“雷达”或 1 张“扩展皇家研发”加入手牌。"}
 {"id": "raf_ground_crew", "name": "皇家空军地勤", "text": "友方喷火具有 -2 花费，其部署时获得 +1+1。"}
 {"id": "air_power", "name": "空军力量", "text": "抉择：消灭 1 个坦克 或 对 1 个敌方目标造成 2 点伤害。"}
-{"id": "airdrop", "name": "空降", "text": "使前线 1 个敌方单位撤退。然后若前线没有单位，将 2 个“第 2 伞兵旅”加入前线。"}
+{"id": "airdrop", "name": "空降", "text": "使前线 1 个敌方单位撤退。然后若前线没有单位，将 2 个“第 2 伞兵旅”召集至前线。"}
 {"id": "1st_airlanding_brigade", "name": "第 1 空降旅", "text": "部署：使前线 1 个单位撤退，然后若前线没有单位，获得闪击。"}
 {"id": "15th_recce", "name": "第 15 侦察团", "text": "部署：指向 1 个单位。目标单位造成伤害时，本单位获得 +1+1 和守护。"}
 {"id": "26_engineer_regiment", "name": "第 26 工兵团", "text": "部署：使其他友方单位获得 +2防御力。"}
 {"id": "no_3_commando", "name": "第 3 突击队", "text": "攻击力不小于 4 的单位无法攻击。"}
 {"id": "46th_indian_brigade", "name": "第 46 印度旅", "text": "部署：抽 1 张构筑之外的牌。若如此做，获得 +1+1 和闪击。"}
-{"id": "first_responders", "name": "第一响应", "text": "敌方回合结束时，将 1 个“第 5 步兵旅”加入支援阵线。若敌方单位数不小于 3，使其获得 +3+3。"}
+{"id": "first_responders", "name": "第一响应", "text": "敌方回合结束时，召集 1 个“第 5 步兵旅”。若敌方单位数不小于 3，使其获得 +3+3。"}
 {"id": "kings_african_rifles", "name": "英王非洲步枪兵团", "text": "部署：选择手中的 1 张单位。若其具有协力，使其获得 +3+3，否则，使其获得 +1+1 和协力。"}
 {"id": "the_pompadours", "name": "蓬帕杜团", "text": "守护若在手中，每次友方使用协力牌，使友方总部获得 +1 防御力。"}
 {"id": "tiger_moth", "name": "虎蛾", "text": "部署：使 1 个友方单位获得 +1 防御力，使其攻击力等同于其防御力。"}
 {"id": "frontier_force", "name": "边防团", "text": "奋战部署：将 1 张“卫戍”加入手中。"}
 {"id": "dowding_system", "name": "道丁系统", "text": "敌方使用花费不小于 4 的指令时，将其反制。"}
 {"id": "fortification", "name": "防御工事", "text": "使友方总部获得 +7 防御力。"}
-{"id": "argyllshire_highlanders", "name": "阿盖尔和萨瑟兰高地人团", "text": "友方守护单位部署或加入时，获得 +1+1。"}
+{"id": "argyllshire_highlanders", "name": "阿盖尔和萨瑟兰高地人团", "text": "友方守护单位部署或召集时，本单位获得 +1+1。"}
 {"id": "hurricane_mk_i", "name": "飓风 Mk I", "text": "闪击"}
 {"id": "hurricane_mk_iia", "name": "飓风 Mk IIa", "text": "奋战"}
 {"id": "hurricane_mk_iic_trop", "name": "飓风 Mk IIc 热带型", "text": "本单位对战并存活后，升为老兵。"}
@@ -474,14 +474,14 @@
 {"id": "hudson_mk_iii", "name": "哈德逊 Mk III", "text": "本单位消灭 1 个单位后，具有奋战，直到回合结束。"}
 {"id": "spitfire_mk_ii", "name": "喷火 Mk II", "text": "若被守护，具有 +2 攻击力。"}
 {"id": "spitfire_mk_iia", "name": "喷火 Mk IIa", "text": "部署：若有敌方空军，获得+2+2。 否则，获得奋战。"}
-{"id": "night_raid", "name": "夜袭", "text": "随机将敌方卡组中的 1 张指令的复制加入手中，将 1 个“第 10 突击队”加入支援阵线。"}
+{"id": "night_raid", "name": "夜袭", "text": "随机将敌方卡组中的 1 张指令的复制加入手中，召集 1 个“第 10 突击队”。"}
 {"id": "war_guarantees", "name": "安全保证", "text": "召集 1 个“中立卫兵”、1 个“中立部队”和 1 个“中立营”。"}
 {"id": "cruiser_mk_iii", "name": "巡航坦克 Mk III", "text": "钳击钳击：+2 攻击力。"}
 {"id": "baltimore_mk_iii", "name": "巴尔的摩 Mk III", "text": "部署：若上回合友方部署过英国步兵，对 1 个敌方单位造成 3 点伤害。"}
 {"id": "blenheim_mk_i", "name": "布伦亨 Mk I", "text": "若前线没有单位，造成双倍伤害。"}
 {"id": "the_empire_strikes", "name": "帝国进击", "text": "对所有敌方目标造成等同于友方轰炸机数 +1 的伤害。"}
 {"id": "fog_of_war", "name": "战争迷雾", "text": "移除 1 个单位。将 2 张复制置于所有者卡组顶。"}
-{"id": "strong_bond", "name": "戮力同心", "text": "使 1 个友方陆军获得守护，且：“友方回合开始时，将 1 个花费为3 的美国单位加入支援阵线。 ”"}
+{"id": "strong_bond", "name": "戮力同心", "text": "使 1 个友方陆军获得守护，且：“友方回合开始时，随机召集 1 个花费为 3 的美国单位。”"}
 {"id": "daylight_bombing", "name": "日间轰炸", "text": "对 1 个目标造成 2 点伤害，敌方失去 1 个指挥点槽。"}
 {"id": "sunderland_mk_v", "name": "桑德兰 Mk V", "text": "友方回合结束时，抽 1 张海军牌。"}
 {"id": "meteor", "name": "流星", "text": "闪击本单位攻击后，移除本单位。将 1 张具有双倍攻击力和防御力的复制加入卡组。"}
@@ -529,7 +529,7 @@
 {"id": "shelling", "name": "炮击", "text": "压制所有敌方单位，对其造成 1点伤害。敌方失去 1 个指挥点槽。"}
 {"id": "ox_and_bucks", "name": "牛津郡和白金汉郡轻步兵团", "text": "收缴部署：对 1 个敌方单位造成 2 点伤害。"}
 {"id": "royal_sussex_regiment", "name": "皇家萨塞克斯团", "text": "友方“爆破”造成的伤害 +1。\\r\\n友方“计划”抽取的卡牌数 +1。\\r\\n友方“生产”增加的指挥点数 +1。"}
-{"id": "slashers", "name": "砍杀者团", "text": "奋战,守护友方单位对战并存活后，将 1 个“卫戍”加入支援阵线。"}
+{"id": "slashers", "name": "砍杀者团", "text": "奋战,守护友方单位对战并存活后，召集 1 个“卫戍”。"}
 {"id": "no_43_commando", "name": "第 43 突击队", "text": "奋战,伏击友方使用指令后，随机对 1 个敌方目标造成 2 点伤害。"}
 {"id": "beaufighter_vi_f", "name": "英俊战士 Mk VI F", "text": "其他友方英国空军部署时，使其获得 +2+2。"}
 {"id": "long_range_desert_group", "name": "长距离沙漠群", "text": "使友方单位获得：“消灭受到本单位伤害的单位。 ”"}
@@ -537,21 +537,21 @@
 {"id": "black_watch", "name": "黑卫士兵团", "text": "奋战,守护敌方指令具有 +2 花费。"}
 {"id": "bl_4_5_medium_gun", "name": "4.5 英寸中型火炮", "text": "部署：压制 1 个敌方单位。"}
 {"id": "a34_comet", "name": "A34 彗星", "text": "重甲 1本单位对敌方总部造成伤害时，抽 1 张牌。"}
-{"id": "hms_hermes", "name": "HMS 竞技神号", "text": "将数个“剑鱼 Mk I”加入支援阵线，直到已满。"}
+{"id": "hms_hermes", "name": "HMS 竞技神号", "text": "召集数个“剑鱼 Mk I”，直到已满。"}
 {"id": "raf_mitchell", "name": "RAF 米切尔", "text": "若被守护，具有收缴。"}
-{"id": "area_bombardment", "name": "区域轰炸", "text": "将 1 个“兰开斯特 Mk I”加入支援阵线。回合结束时，将其洗入卡组。"}
+{"id": "area_bombardment", "name": "区域轰炸", "text": "召集 1 个“兰开斯特 Mk I”。回合结束时，将其洗入卡组。"}
 {"id": "combined_chiefs_of_staff", "name": "参谋长联席会议", "text": "使所有友方英国和美国单位获得 +2+3。"}
-{"id": "partnership", "name": "合作关系", "text": "随机将 1 个美国精英单位加入支援阵线。"}
+{"id": "partnership", "name": "合作关系", "text": "随机召集 1 个美国精英单位。"}
 {"id": "spitfire_mk_v", "name": "喷火 Mk V", "text": ""}
 {"id": "monsoon_rot", "name": "季风侵袭", "text": "使所有敌方单位的防御力为 1。"}
 {"id": "gordon_highlanders", "name": "戈登高地人团", "text": "守护部署：选择手中的 1 张指令。使其花费为 0 并将其返回卡组顶。"}
 {"id": "expanded_royal_research", "name": "扩展皇家研发（衍生物）", "text": "抉择：将 1 张“合成橡胶” 或 1 张“高级皇家研发”加入手牌。"}
 {"id": "grenadier_guards", "name": "掷弹兵卫队", "text": "守护"}
-{"id": "stirling_mk_i_s3", "name": "斯特林 Mk I S3", "text": "部署：将 1 个“角斗士护航机”加入支援阵线。"}
+{"id": "stirling_mk_i_s3", "name": "斯特林 Mk I S3", "text": "部署：召集 1 个“角斗士护航机”。"}
 {"id": "stirling_mk_iii", "name": "斯特林 Mk III", "text": "闪击部署：将 1 张“地毯式轰炸”洗入卡组。"}
 {"id": "whirlwind", "name": "旋风", "text": "敌方指向或攻击本单位时，对其总部造成 3 点伤害。"}
 {"id": "hampshire_regiment", "name": "汉普郡团", "text": "守护部署：从“HX 175 护航队”、“沙漠之鼠”和“防御工事”中开发 1 张。"}
-{"id": "commando_raid", "name": "突击队突击", "text": "造成 1 点伤害。将 2 个“第 10 突击队”加入支援阵线。"}
+{"id": "commando_raid", "name": "突击队突击", "text": "造成 1 点伤害。召集 2 个“第 10 突击队”。"}
 {"id": "sherwood_foresters", "name": "舍伍德森林人团", "text": "守护部署：将 1 个单位的复制返回其所有者卡组顶。"}
 {"id": "beaufighter_tf_mk_x", "name": "英俊战士 TF Mk X", "text": "其他单位攻击本单位时，先对其造成 3 点伤害。"}
 {"id": "mosquito_fb_mk_vi", "name": "蚊式 FB Mk VI", "text": "部署：对 1 个敌方单位造成 4 点伤害。"}
@@ -702,11 +702,11 @@
 {"id": "28cm_coastal_howitzer", "name": "280 毫米榴弹炮", "text": "无法攻击敌方总部。"}
 {"id": "nakajima_b5n2", "name": "B5N2 九七舰攻", "text": "烟幕友方使用情报牌时，获得+1+1。"}
 {"id": "c6n_saiun", "name": "C6N 彩云舰侦", "text": "在支援阵线时，无法被陆军攻击。双方反制无法触发。"}
-{"id": "aichi_d3a1", "name": "D3A1 九九舰爆", "text": "亡计：若是敌方回合，将1个“D3A2 九九舰爆”加入支援阵线。"}
+{"id": "aichi_d3a1", "name": "D3A1 九九舰爆", "text": "亡计：若是敌方回合，召集 1 个“D3A2 九九舰爆”。"}
 {"id": "aichi_d3a2", "name": "D3A2 九九舰爆", "text": "烟幕每有1个其他友方“D3A 九九舰爆”，具有+2攻击力。"}
 {"id": "d4y_suisei", "name": "D4Y 彗星舰爆", "text": "部署：压制1个敌方单位和其相邻单位。"}
 {"id": "e13a_jake", "name": "E13A 零式水侦", "text": "友方失去1个指挥点槽时，使所有友方单位获得+1+1。"}
-{"id": "yokosuka_e14y", "name": "E14Y 零式小型水侦", "text": "情报 2,闪击部署：预报。若指挥点数为 0，抽 1 张牌。"}
+{"id": "yokosuka_e14y", "name": "E14Y 零式小型水侦", "text": "情报 2,闪击部署：预报。"}
 {"id": "kawanishi_e7k", "name": "E7K 九四水侦", "text": "隐蔽揭示：若是友方回合，获得+2攻击力。"}
 {"id": "ijn_shinano", "name": "IJN 信浓号", "text": "造成等同于所有单位数的伤害，随机分配至所有敌方目标。"}
 {"id": "ki30_ann", "name": "Ki-30 九七轻爆", "text": "闪击本单位攻击时，对敌方总部造成2点伤害。"}
@@ -718,27 +718,27 @@
 {"id": "type_97_shinhoto", "name": "九七式改中战车", "text": "闪击"}
 {"id": "type_96_aa_gun", "name": "九六式高射炮", "text": "敌方空军进入战场时，使其防御力为1。亡计：抽1张牌。"}
 {"id": "kyoto_regiment", "name": "京都联队", "text": "守护,情报 1部署：移除1个敌方单位，直到本单位离开战场。"}
-{"id": "scouting_party", "name": "侦察队", "text": "情报 1将2个“搜索第三十三联队”加入支援阵线。"}
+{"id": "scouting_party", "name": "侦察队", "text": "情报 1召集 2 个“搜索第三十三联队”。"}
 {"id": "type_89_chiro", "name": "八九式中战车", "text": "总部获得防御力时，改为受到等量伤害。"}
 {"id": "outflank", "name": "包抄", "text": "消灭1个守护单位。"}
 {"id": "on_the_ascent", "name": "如日方升", "text": "消灭并收缴所有攻击力最低的单位。"}
 {"id": "final_attack", "name": "孤注一掷", "text": "召集 1 个“Ki-51 九九轻爆”和 1 个“A5M4 九六舰战”，使其获得闪击。"}
 {"id": "toyama_regiment", "name": "富山联队", "text": "伏击,守护"}
-{"id": "cruiser_scouts", "name": "巡洋舰侦察机", "text": "压制 1 个单位并预报。若指挥点数为 0，具有情报 3。"}
+{"id": "cruiser_scouts", "name": "巡洋舰侦察机", "text": "情报 3压制 1 个单位并预报。"}
 {"id": "kagoshima_regiment", "name": "布干维尔守备队", "text": "伏击双方总部无法获得防御力。"}
 {"id": "imperial_research", "name": "帝国研发", "text": "抉择：将1张“气球炸弹”或1张“扩展帝国研发”加入手中。"}
 {"id": "shoge_detachment", "name": "庄下支队", "text": "隐蔽亡计：抽1张牌。"}
 {"id": "hirosaki_brigade", "name": "弘前旅团", "text": "烟幕友方单位失去烟幕时，使其获得+1+1和-1行动花费。"}
 {"id": "kumamoto_regiment", "name": "所罗门守备队", "text": "闪击"}
 {"id": "command_failure", "name": "指挥不当", "text": "消灭1个攻击力小于防御力的单位。"}
-{"id": "audacity", "name": "无所畏惧", "text": "将1个“D3A2 九九舰爆”加入支援阵线。其随机对1个敌方单位造成等同于其攻击力的伤害。"}
+{"id": "audacity", "name": "无所畏惧", "text": "召集 1 个“D3A2 九九舰爆”。使其随机对 1 个敌方单位造成等同于其攻击力的伤害。"}
 {"id": "asahikawa_regiment", "name": "旭川联队", "text": "守护友方回合结束时，将友方总部防御力设为回合开始时的数值。"}
 {"id": "last_rites", "name": "最后的仪式", "text": "将8张“神风特攻队”洗入卡组。"}
 {"id": "sapporo_regiment", "name": "札幌联队", "text": "单位不因消灭离开战场时，本单位获得+1+1和1个随机对战词条。"}
 {"id": "matsumoto_regiment", "name": "松本联队", "text": "亡计效果触发时，对敌方总部造成1点伤害。"}
 {"id": "matsue_regiment", "name": "松江联队", "text": "守护部署：选择并弃1张牌，获得等同于其花费的攻击力。"}
 {"id": "under_fire", "name": "枪林弹雨", "text": "对1个敌方单位和其相邻目标造成1点伤害。压制受到此伤害的单位。"}
-{"id": "77th_regiment", "name": "步兵第七十七联队", "text": "闪击,冲击本单位消灭 1 个单位后，将 1 个“塞班混成守备队”加入支援阵线。"}
+{"id": "77th_regiment", "name": "步兵第七十七联队", "text": "闪击,冲击本单位消灭 1 个单位后，召集 1 个“塞班混成守备队”。"}
 {"id": "151st_infantry_regiment", "name": "步兵第百五十一联队", "text": "冲击部署：从“两栖进攻”、“扩张”和“为了繁荣”中开发1张。"}
 {"id": "144th_infantry_regiment", "name": "步兵第百四十四联队", "text": "亡计：对敌方总部造成等同于本局对战友方失去的指挥点槽数的伤害。"}
 {"id": "code_of_bushido", "name": "武士道准则", "text": "选择并弃1张空军，消灭1个攻击力不大于5的单位。"}
@@ -751,13 +751,13 @@
 {"id": "burning_sun", "name": "烈日", "text": "使所有友方空军具有+3攻击力，直到回合结束。"}
 {"id": "special_attack", "name": "特攻", "text": "失去1个指挥点槽。使所有友方单位获得：“亡计：对敌方总部造成1点伤害。获得1个指挥点槽。”"}
 {"id": "174th_independent", "name": "独立步兵第百七十四大队", "text": "奋战,隐蔽本单位攻击敌方总部后，获得+1+1，抽1张牌。"}
-{"id": "38th_independent", "name": "独立混成第三十八旅团", "text": "无法攻击或移动。若友方本单位复制数不小于4，抑制本单位。友方失去1个指挥点槽时，复制本单位。"}
+{"id": "38th_independent", "name": "独立混成第三十八旅团", "text": "无法攻击或移动。友方本单位复制数不小于 4 时，抑制本单位。友方失去 1 个指挥点槽时，召集 1 个本单位的复制。"}
 {"id": "honor", "name": "玉碎", "text": "使1个友方单位获得+4+4。回合结束时，将其消灭。"}
 {"id": "divine_wind", "name": "神风行动", "text": "消灭1个单位，随机弃1张牌。"}
 {"id": "23rd_infantry_brigade", "name": "第二十三步兵团", "text": "部署：抽 2 张牌。若友方总部防御力大于 10，回合结束时，将其弃掉。"}
 {"id": "2nd_raiding_brigade", "name": "第二挺进团", "text": "闪击部署：消灭1个攻击力不大于2的敌方单位。"}
 {"id": "flight_to_oblivion", "name": "终焉之行", "text": "移除卡组顶的1张空军。造成等同于其攻击力的伤害，随机分配至所有敌方目标。"}
-{"id": "3rd_maizuru_snlf", "name": "舞镇第三特别陆战队", "text": "山地友方山地加入或部署时，随机对1个敌方目标造成1点伤害并压制。"}
+{"id": "3rd_maizuru_snlf", "name": "舞镇第三特别陆战队", "text": "山地友方山地单位部署或召集时，随机对 1 个敌方目标造成 1 点伤害并压制。"}
 {"id": "carrier_battle", "name": "航母战", "text": "造成3点伤害。将“航母战”加入敌方手牌，使其所有数值+1。"}
 {"id": "9th_guards_regiment", "name": "近卫步兵第九联队", "text": "协力,守护亡计：对敌方总部造成2点伤害，使友方总部获得+2防御力。"}
 {"id": "drive_into_the_sea", "name": "驱敌入海", "text": "移除 1 个单位。下个友方回合开始时，将其返回手牌。"}
@@ -801,7 +801,7 @@
 {"id": "gunboat_raid", "name": "炮艇突袭", "text": "对前线1个敌方单位造成3点伤害。将1张“炮艇命中”加入手牌。"}
 {"id": "fukuoka_regiment", "name": "福冈联队", "text": "闪击,奋战亡计：敌方额外获得1个指挥点槽。"}
 {"id": "seek_and_destroy", "name": "穷追猛打", "text": "使所有友方单位获得：“本单位攻击敌方总部后，抽1张牌。”"}
-{"id": "exhaust_all_options", "name": "竭尽全力", "text": "压制1个单位和其相邻单位。压制下回合部署或加入的敌方单位。"}
+{"id": "exhaust_all_options", "name": "竭尽全力", "text": "压制 1 个单位和其相邻单位。压制下回合部署或召集的敌方单位。"}
 {"id": "one_roof", "name": "虚妄之梦", "text": "抽2张牌。若本局对战友方失去的指挥点槽数不小于2，获得4个指挥点。"}
 {"id": "bombing_raid", "name": "轰炸突袭", "text": "对1个敌方目标造成3点伤害，对其相邻目标造成2点伤害。"}
 {"id": "greater_purpose", "name": "远大目标", "text": "使所有友方单位获得：“亡计：抽1张牌。”"}
@@ -821,7 +821,7 @@
 {"id": "type_3_chinu", "name": "三式中战车", "text": "在支援阵线时，具有伏击和守护。"}
 {"id": "giretsu_kuteitai", "name": "义烈空挺队", "text": "冲击部署：消灭 1 个敌方单位。对友方总部造成等同于其攻击力的伤害。"}
 {"id": "type_92_105mm_field_gun", "name": "九二式野战炮", "text": "所有友方步兵具有+1攻击力。"}
-{"id": "kokuras_sword", "name": "剑兵团", "text": "亡计：若是敌方回合，随机将1个日本陆军加入支援阵线，使其获得此效果。"}
+{"id": "kokuras_sword", "name": "剑兵团", "text": "亡计：若是敌方回合，随机召集 1 个日本陆军，使其获得此效果。"}
 {"id": "osaka_regiment", "name": "大阪联队", "text": "守护"}
 {"id": "utsunomiya_regiment", "name": "宇都宫联队", "text": "敌方使用指令时，对其总部造成2点伤害。"}
 {"id": "costly_victory", "name": "惨胜", "text": "消灭1个单位，从卡组顶移除等同于其攻击力的卡牌。"}
@@ -848,7 +848,7 @@
 {"id": "kawanishi_h6k", "name": "H6K 九七大艇", "text": "友方指令造成的伤害+2。"}
 {"id": "kikka", "name": "试制橘花", "text": "闪击亡计：将4张“神风特攻队”洗入卡组。"}
 {"id": "storm_division", "name": "岚兵团", "text": "闪击,奋战其他友方日本单位具有 +2 攻击力。"}
-{"id": "home_defense", "name": "本土决战", "text": "友方总部防御力不大于10时，花费为4。将“三式中战车”和“D3A2九九舰爆”加入支援阵线。"}
+{"id": "home_defense", "name": "本土决战", "text": "友方总部防御力不大于 10 时，花费为 4。召集 1 个“三式中战车”和 1 个“D3A2 九九舰爆”。"}
 {"id": "sneak_attack", "name": "潜行突击", "text": "消灭1个单位，从其所有者的手牌和卡组中移除所有复制。"}
 {"id": "ki49_storm_dragon", "name": "Ki-49 百式重爆 吞龙", "text": "闪击亡计：消灭所有单位。"}
 {"id": "empire_of_the_sun", "name": "太阳帝国", "text": "消灭1个敌方单位。抽取等同于其攻击力的卡牌。"}
@@ -860,20 +860,20 @@
 {"id": "aerosani", "name": "气动雪橇（衍生物）", "text": "对 1 个敌方陆军或总部造成 2 点伤害，对其相邻目标造成 2 点伤害。"}
 {"id": "panfilovs_division", "name": "潘菲洛夫师", "text": "闪击友方回合结束时，对友方总部造成 1 点伤害。"}
 {"id": "no_retreat", "name": "背水一战", "text": "使 1 个单位获得：“无法撤退或被抑制。”"}
-{"id": "iosef_stalin_ii", "name": "IS-2", "text": "重甲 2本单位被返回手中时，将 1 个复制加入支援阵线。"}
-{"id": "is_ii_1944_early", "name": "IS-2 1944 早期型", "text": "协力,冲击,重甲 2亡计：加入 2 个“步兵第 42 团”。使其中 1 个获得守护，另 1 个获得冲击。"}
+{"id": "iosef_stalin_ii", "name": "IS-2", "text": "重甲 2被返回手中时，召集 1 个复制。"}
+{"id": "is_ii_1944_early", "name": "IS-2 1944 早期型", "text": "重甲 2,冲击,协力亡计：召集 2 个“步兵第 42 团”。使其中 1 个获得守护，另 1 个获得冲击。"}
 {"id": "minority_recruits", "name": "小国成员", "text": "控制 1 个敌方单位。"}
 {"id": "37_mm_antiaircraft_gun", "name": "37 毫米高射炮", "text": "烟幕所有敌方空军具有 +2 行动花费。"}
 {"id": "juggernaut", "name": "主宰者", "text": "使 1 个友方坦克或步兵获得+2+1。回合结束时，若其当回合没有攻击，将其消灭。"}
 {"id": "winter_warfare", "name": "冬季战争", "text": "对所有目标造成 1 点伤害。"}
-{"id": "stand_together", "name": "同仇敌忾", "text": "消灭 1 个友方步兵。随机将 1 个花费相同的苏联坦克加入同一阵线。使其获得闪击。"}
+{"id": "stand_together", "name": "同仇敌忾", "text": "消灭 1 个友方步兵。随机召集 1 个花费相同的苏联坦克。使其获得闪击。"}
 {"id": "tamanskaya", "name": "塔曼斯卡亚！", "text": "完全修复所有友方陆军。"}
 {"id": "reactivation", "name": "复编", "text": "上个友方回合结束后，每有 1 个友方单位被消灭，召集 1 个“溃军”。"}
 {"id": "claim_the_skies", "name": "夺取制空", "text": "随机使 1 个攻击力最高的友方空军获得 +1+1，然后与 1 个敌方单位战斗。"}
 {"id": "aid_to_the_front", "name": "如虎添翼", "text": "使 1 个对战词条数不小于 2 的单位获得 +2+2。"}
 {"id": "329th_engineer_battalion", "name": "工兵第 329 营", "text": "烟幕其他友方单位被消灭时，使友方总部获得 +2 防御力。"}
 {"id": "rush", "name": "强袭", "text": "对 1 个友方单位造成 1 点伤害。随机对 1 个敌方单位造成 4 点伤害。"}
-{"id": "hasty_reinforcements", "name": "急速增援", "text": "本回合，友方单位部署或加入时，随机使其获得 +1+1、闪击或伏击。"}
+{"id": "hasty_reinforcements", "name": "急速增援", "text": "本回合，友方单位部署或召集时，随机使其从 +1+1、闪击和伏击中获得一项。"}
 {"id": "out_with_the_old", "name": "推陈出新", "text": "指向 1 个受伤的苏联空军。触发其亡计，将其转换为“雅克-9”。"}
 {"id": "exposed", "name": "暴露无遗", "text": "若有友方美国单位，具有 -1 花费。对 1 个没有对战词条的单位造成 5 点伤害。"}
 {"id": "snowstorm", "name": "暴风雪", "text": "使所有单位的行动花费为 4，直到下个友方回合开始。"}
@@ -882,8 +882,8 @@
 {"id": "road_to_berlin", "name": "柏林之路", "text": "使敌方总部获得：“每回合，累计受到的伤害不小于 3 时，使友方总部获得 +3 防御力。”"}
 {"id": "128th_rifles", "name": "步兵第 128 团", "text": "钳击钳击：伏击。"}
 {"id": "146th_infantry_regiment", "name": "步兵第 146 团", "text": "部署：若友方单位数不小于 3，获得 +1+2。"}
-{"id": "16th_rifles", "name": "步兵第 16 团", "text": "烟幕友方回合开始时，获得 +1+1。"}
-{"id": "321st_rifle_regiment", "name": "步兵第 321 团", "text": "闪击亡计：将 1 个“轻步兵”加入支援阵线。"}
+{"id": "16th_rifles", "name": "步兵第 16 团", "text": "烟幕,冲击友方回合开始时，获得 +1+1。"}
+{"id": "321st_rifle_regiment", "name": "步兵第 321 团", "text": "闪击亡计：召集 1 个“轻步兵”。"}
 {"id": "51st_rifle_brigade", "name": "步兵第 51 旅", "text": "守护友方转换卡牌时，获得 +1+2。"}
 {"id": "89th_infantry_regiment", "name": "步兵第 89 团", "text": "守护"}
 {"id": "97th_rifles", "name": "步兵第 97 团", "text": "守护亡计：将 1 张“步兵第 414 团”洗入卡组，抽 1 张牌。"}
@@ -915,9 +915,9 @@
 {"id": "t70_b", "name": "T-70（衍生物）", "text": "守护下个友方回合结束时，消灭本单位。"}
 {"id": "t80", "name": "T-80", "text": "亡计：对友方总部造成 1 点伤害。"}
 {"id": "orders_from_above", "name": "上级指令", "text": "指向 1 个坦克或步兵。若是友方，每有 1 个受伤单位，使其获得一次 +1+1。若是敌方，对其造成 3 点伤害。"}
-{"id": "ural_factories", "name": "乌拉尔工厂", "text": "消灭 1 个友方单位。随机将 1 个花费高 1 点的相同国家单位加入同一阵线。"}
+{"id": "ural_factories", "name": "乌拉尔工厂", "text": "消灭 1 个友方单位。随机召集 1 个花费高 1 点的相同国家单位。"}
 {"id": "line_of_engagement", "name": "交战线", "text": "将 2 张“轻步兵”加入战场，若可能，将其中 1 张加入前线。"}
-{"id": "i15_chaika", "name": "伊-15 海鸥", "text": "亡计：将 1 个“伊-16 毛驴”加入支援阵线。"}
+{"id": "i15_chaika", "name": "伊-15 海鸥", "text": "亡计：召集 1 个“伊-16 毛驴”。"}
 {"id": "i16_ishak", "name": "伊-16 毛驴", "text": ""}
 {"id": "186th_recon_company", "name": "侦察第 186 连", "text": "友方隐蔽单位被揭示时，使所有友方单位获得 +1+1。"}
 {"id": "spearhead", "name": "先锋", "text": "消灭 1 个友方单位和其相邻单位。使友方单位获得等同于被消灭单位数的攻击力和防御力。"}
@@ -939,11 +939,11 @@
 {"id": "upgrade", "name": "改装", "text": "消灭 1 个友方坦克，随机将 1 个花费高 3 点的相同国家坦克加入同一阵线。"}
 {"id": "strike_at_the_rear", "name": "敌后打击", "text": "抉择：对 1 个 或 2 个单位造成 2 点伤害。"}
 {"id": "workers_unite", "name": "无产者，联合起来！", "text": "弃掉所有“轻步兵”。每弃 1 张，获得 1 个指挥点并抽 1 张牌。"}
-{"id": "mobile_defense", "name": "机动防御", "text": "将 2 个“T-70”加入支援阵线。下个友方回合结束时，将其消灭。"}
+{"id": "mobile_defense", "name": "机动防御", "text": "召集 2 个“T-70”。下个友方回合结束时，将其消灭。"}
 {"id": "lesser_of_two_evils", "name": "权衡", "text": "抽 2 张牌，选择并弃 1 张牌。"}
 {"id": "frontal_assault", "name": "正面突击", "text": "使所有友方“轻步兵”获得 +1+2。若没有友方“轻步兵”，将 2 张“轻步兵”加入手牌。"}
 {"id": "13th_rifle_regiment", "name": "步兵第 13 团", "text": "亡计：随机将 1 张苏联步兵加入手牌。"}
-{"id": "199th_rifle_regiment", "name": "步兵第 199 团", "text": "协力,烟幕,冲击友方英国或美国单位部署或加入时，本单位获得 +1+1。"}
+{"id": "199th_rifle_regiment", "name": "步兵第 199 团", "text": "烟幕,冲击,协力友方英国或美国单位部署或召集时，本单位获得 +1+1。"}
 {"id": "414th_rifles", "name": "步兵第 414 团（衍生物）", "text": "亡计：将 1 张“步兵第 97 团”洗入卡组。抽 3 张牌，对友方总部造成 3 点伤害。"}
 {"id": "456th_rifle_regiment", "name": "步兵第 456 团", "text": "友方总部受到伤害时，获得+1+1 和守护。"}
 {"id": "511th_regiment", "name": "步兵第 511 团", "text": "防御力无法降为 1 以下。受到伤害后，升为老兵。"}
@@ -963,16 +963,16 @@
 {"id": "close_combat", "name": "短兵相接", "text": "使所有友方步兵具有 +3 攻击力，直到回合结束。"}
 {"id": "shock_tactics", "name": "突击战术", "text": "抉择：使 1 个陆军获得闪击或冲击。若有攻击力不小于 4 的友方单位，两项都触发。"}
 {"id": "order_227", "name": "第227号命令", "text": "使所有友方受伤苏联单位获得+2 攻击力，将其完全修复。"}
-{"id": "red_banner", "name": "红色旗帜", "text": "消灭 1 个友方单位。随机将 1 个花费高 2 点的相同国家单位加入同一阵线。"}
+{"id": "red_banner", "name": "红色旗帜", "text": "消灭 1 个友方单位。随机召集 1 个花费高 2 点的相同国家单位。"}
 {"id": "surazh_gate", "name": "苏拉日之门", "text": "压制 1 个单位，对其相邻单位造成 2 点伤害。"}
 {"id": "heroes_of_the_soviet_union", "name": "苏联英雄", "text": "从 3 张随机苏联精英单位中选择1 张加入手牌。"}
 {"id": "honorifics", "name": "荣誉称号", "text": "将 1 个友方单位转换为上 1 个被消灭的友方单位。"}
 {"id": "blood_red_sky", "name": "血洒长空", "text": "使所有友方苏联空军获得+2+2。"}
-{"id": "siberian_transfer", "name": "西伯利亚转移", "text": "将 1 个“T-34 1942”加入支援阵线，友方回合结束时，将其消灭。"}
+{"id": "siberian_transfer", "name": "西伯利亚转移", "text": "召集 1 个“T-34 1942”，友方回合结束时，将其消灭。"}
 {"id": "planned_offensive", "name": "谋定攻势", "text": "使 2 个友方单位获得 +2 攻击力，使其他友方单位获得 +1 攻击力。"}
 {"id": "hull_down", "name": "车体隐蔽", "text": "选择手中 1 张坦克。使其部署时获得 +1+2 并随机与 1 个敌方单位战斗。"}
 {"id": "turning_point", "name": "转折点", "text": "本回合，使所有友方 T-34 的行动花费为 0，其攻击造成的溢出伤害转移到敌方总部。"}
-{"id": "178th_guard_rifles", "name": "近卫步兵第 178 团", "text": "守护亡计：将 1 个“步兵第 89 团”加入支援阵线。"}
+{"id": "178th_guard_rifles", "name": "近卫步兵第 178 团", "text": "守护亡计：召集 1 个“步兵第 89 团”。"}
 {"id": "190th_guard_rifles", "name": "近卫步兵第 190 团", "text": "无法攻击或移动。友方消灭至少4 个敌方单位时，升为老兵。"}
 {"id": "190th_guard_rifles_vet", "name": "近卫步兵第 190 团（老兵）", "text": "守护友方回合开始时，获得冲击。"}
 {"id": "3rd_guards_regiment", "name": "近卫步兵第 3 团", "text": "伏击"}
@@ -995,7 +995,7 @@
 {"id": "su76m", "name": "SU-76M", "text": "部署：对友方总部造成 2 点伤害。"}
 {"id": "t28", "name": "T-28", "text": "闪击,烟幕,钳击钳击：本单位被消灭时，返回所有者卡组顶。"}
 {"id": "at_all_cost", "name": "不惜代价", "text": "消灭 1 个友方单位。对所有目标造成 2 点伤害。"}
-{"id": "ilyushin_il10", "name": "伊尔-10", "text": "亡计：将上 1 个被消灭的友方陆军加入支援阵线。"}
+{"id": "ilyushin_il10", "name": "伊尔-10", "text": "亡计：召集上 1 个被消灭的友方陆军。"}
 {"id": "petlyakov_pe2", "name": "佩-2", "text": ""}
 {"id": "petlyakov_pe2ft", "name": "佩-2 FT", "text": "双方部署无法触发。"}
 {"id": "beriev_be4", "name": "别-4", "text": "友方单位具有 -2 花费。友方部署单位时，本单位撤退。"}
@@ -1026,8 +1026,8 @@
 {"id": "35th_rifle_regiment", "name": "步兵第 35 团", "text": "若有友方单位被消灭，部署花费为 0，直到回合结束。"}
 {"id": "42nd_rifles", "name": "步兵第 42 团", "text": "伏击友方回合开始时，完全修复本单位。"}
 {"id": "55th_rifles", "name": "步兵第 55 团", "text": "守护亡计：下个友方回合开始时，获得 3 个指挥点。"}
-{"id": "57th_rifles", "name": "步兵第 57 旅", "text": "友方 T-34 部署或加入时，使其随机与 1 个敌方单位战斗。"}
-{"id": "573rd_rifles", "name": "步兵第 573 团", "text": "闪击,协力亡计：将 2 个“步兵第 16 团”加入支援阵线。"}
+{"id": "57th_rifles", "name": "步兵第 57 旅", "text": "友方 T-34 部署或召集时，使其随机与 1 个敌方单位战斗。"}
+{"id": "573rd_rifles", "name": "步兵第 573 团", "text": "闪击,协力亡计：召集 2 个“步兵第 16 团”。"}
 {"id": "641st_rifles", "name": "步兵第 641 团", "text": "闪击,守护友方回合开始时，若已受伤，升为老兵。"}
 {"id": "641st_rifles_vet", "name": "步兵第 641 团（老兵）", "text": "伏击,守护亡计：若本回合本单位消灭过敌方单位，抽 1 张牌。"}
 {"id": "84th_infantry_regiment", "name": "步兵第 84 团", "text": "守护"}
@@ -1040,7 +1040,7 @@
 {"id": "10th_guards_regiment", "name": "近卫步兵第 10 团", "text": "守护无法撤退或被抑制。"}
 {"id": "216th_guards", "name": "近卫步兵第 216 团", "text": "友方回合开始时，对友方总部造成 2 点伤害，抽 1 张牌。第二次后，升为老兵。"}
 {"id": "216th_guards_vet", "name": "近卫步兵第 216 团（老兵）", "text": "守护升为老兵时，使其他友方单位和友方总部获得 +3 防御力。"}
-{"id": "38th_guard_rifles", "name": "近卫步兵第 38 团", "text": "隐蔽揭示：若处于隐蔽的回合不小于 3，将 1 个“T-34 1942”加入支援阵线。"}
+{"id": "38th_guard_rifles", "name": "近卫步兵第 38 团", "text": "隐蔽揭示：若处于隐蔽的回合不小于 3，召集 1 个“T-34 1942”。"}
 {"id": "the_hammer", "name": "铁锤", "text": "对 1 个陆军造成 6 点伤害。"}
 {"id": "parade", "name": "阅兵", "text": "抽 1 张单位，将 1 张复制加入手牌。"}
 {"id": "yak_3", "name": "雅克-3", "text": "部署：若有友方非苏联单位，获得 +1 攻击力和伏击。"}
@@ -1074,30 +1074,30 @@
 {"id": "220th_rifles", "name": "步兵第 220 团", "text": "伏击,闪击每有 1 个受伤单位，具有 +2 攻击力。"}
 {"id": "392nd_rifles", "name": "步兵第 392 团", "text": "其他友方单位部署时，使其获得 +2 攻击力，对其造成 1 点伤害。本单位累计造成的伤害不小于 4 时，升为老兵。"}
 {"id": "392nd_rifles_vet", "name": "步兵第 392 团（老兵）", "text": "所有友方受伤单位具有 +2 攻击力。"}
-{"id": "654th_rifles", "name": "步兵第 654 团", "text": "冲击部署：将 1 个“T-70”加入支援阵线。使其获得冲击。"}
+{"id": "654th_rifles", "name": "步兵第 654 团", "text": "冲击部署：召集 1 个“T-70”。使其获得冲击。"}
 {"id": "mig_3", "name": "米格-3", "text": "触发敌方反制时，若在手牌中，获得 -2 花费。"}
 {"id": "red_october", "name": "红色十月", "text": "使 1 个苏联坦克或步兵获得+3+3。"}
 {"id": "critical_hit", "name": "致命一击", "text": "消灭 1 个受伤单位。"}
-{"id": "312th_novgorod", "name": "诺夫哥罗德第 312 团", "text": "守护友方转换卡牌时，将 1 个“摩托化步兵第 6 团”加入支援阵线。"}
-{"id": "1st_rifles", "name": "近卫步兵第 1 团", "text": "守护亡计：将 1 个“摩托化步兵第 2师”加入支援阵线。"}
+{"id": "312th_novgorod", "name": "诺夫哥罗德第 312 团", "text": "守护友方转换卡牌时，召集 1 个“摩托化步兵第 6 团”。"}
+{"id": "1st_rifles", "name": "近卫步兵第 1 团", "text": "守护亡计：召集 1 个“摩托化步兵第 2 师”。"}
 {"id": "14th_guard_rifles", "name": "近卫步兵第 14 团", "text": "在场上的第三回合开始时，升为老兵。"}
 {"id": "14th_guard_rifles_vet", "name": "近卫步兵第 14 团（老兵）", "text": "守护"}
 {"id": "204th_guards", "name": "近卫步兵第 204 团", "text": "守护,冲击本单位对战并消灭 1 个单位后，获得冲击。"}
 {"id": "77th_guards", "name": "近卫步兵第 77 团", "text": "闪击,守护其他友方单位部署或加入时，使其获得 1 个随机对战词条。"}
-{"id": "336th_guards_naval", "name": "近卫海军步兵第 336 旅", "text": "部署：选择手中的 1 张花费不大于 3 的单位。将 1 个复制加入支援阵线。"}
+{"id": "336th_guards_naval", "name": "近卫海军步兵第 336 旅", "text": "部署：选择手中 1 张花费不大于 3 的单位。召集 1 个复制。"}
 {"id": "214th_amur", "name": "阿穆尔第 214 团", "text": "使所有友方 T-34 具有 +1 重甲和-1 行动花费。"}
 {"id": "b4_203mm_howitzer", "name": "203 毫米榴弹炮", "text": "奋战使受到本单位伤害的单位具有 -3攻击力，直到回合结束。"}
-{"id": "bp43_armored_train", "name": "BP-43 装甲列车", "text": "守护,重甲 1无法攻击。友方回合结束时，将1 个“轻步兵”加入同一阵线。"}
+{"id": "bp43_armored_train", "name": "BP-43 装甲列车", "text": "守护,重甲 1无法攻击。友方回合结束时，将 1 个“轻步兵”召集至同一阵线。"}
 {"id": "kv1s", "name": "KV-1S", "text": "守护,重甲 1其他友方单位每有 1 个对战词条，其具有 +1 攻击力。"}
 {"id": "t34_1942", "name": "T-34 1942", "text": "闪击"}
 {"id": "t34_1942_b", "name": "T-34 1942（衍生物）", "text": "闪击回合结束时，消灭本单位。"}
 {"id": "t3485", "name": "T-34-85", "text": "重甲 1被敌方指令指向时，抽 1 张牌。"}
-{"id": "depths_of_winter", "name": "严冬", "text": "移除所有单位。将等量“轻步兵”加入同一阵线。"}
+{"id": "depths_of_winter", "name": "严冬", "text": "移除所有单位。将等量“轻步兵”召集至同一阵线。"}
 {"id": "five_year_plan", "name": "五年计划", "text": "抽 5 张牌，对友方总部造成 5 点伤害。"}
 {"id": "ilyushin_il2", "name": "伊尔-2", "text": "重甲 1部署：选择手中的 1 张花费不大于 3 的单位。将其加入战场。"}
 {"id": "machines_of_war", "name": "全民参战", "text": "将卡组顶的 1 张苏联步兵加入支援阵线。"}
-{"id": "no_surrender", "name": "决不投降", "text": "将数个“轻步兵”加入支援阵线，直到已满，使其获得闪击。"}
-{"id": "gambit", "name": "博弈", "text": "将双方手牌中花费最高的单位加入各自支援阵线。"}
+{"id": "no_surrender", "name": "决不投降", "text": "召集数个“轻步兵”，直到已满，使其获得闪击。"}
+{"id": "gambit", "name": "博弈", "text": "将双方手中花费最高的单位加入各自支援阵线。"}
 {"id": "71st_zhytomyr", "name": "日托米尔第 71 团", "text": "伏击友方伏击单位造成的对战伤害翻倍。"}
 {"id": "1271st_rifles", "name": "步兵第 1271 团", "text": "部署：将 1 张“预备役”加入手牌。"}
 {"id": "1357th_rifles", "name": "步兵第 1357 团", "text": "本单位受到伤害或被完全修复时，获得 +2 攻击力。"}
@@ -1105,22 +1105,22 @@
 {"id": "39th_rifle_regiment", "name": "步兵第 39 团", "text": "部署：控制 1 个花费不大于 2 的敌方单位。"}
 {"id": "461st_rifles", "name": "步兵第 461 团", "text": "伏击本单位受到伤害时，使友方总部获得等量的防御力。"}
 {"id": "740th_rifle_regiment", "name": "步兵第 740 团", "text": "伏击部署：从“北极护航队”、“燃烧的天空”和“铁锤”中开发 1 张。"}
-{"id": "tupolev_tb3", "name": "特勃-3", "text": "部署：将 2 个“伊-16 毛驴”加入本单位相邻处。"}
+{"id": "tupolev_tb3", "name": "特勃-3", "text": "部署：将 2 个“伊-16 毛驴”召集至本单位相邻处。"}
 {"id": "iron_victory", "name": "百炼成钢", "text": "弃掉全部手牌。每弃 1 张，将 1张“T-34 1942”加入手牌，使其行动花费为 1。"}
-{"id": "covert_operation", "name": "秘密行动", "text": "将卡组顶的 1 张隐蔽单位和 1 个复制加入支援阵线。"}
+{"id": "covert_operation", "name": "秘密行动", "text": "将卡组顶的 1 张隐蔽单位加入支援阵线，召集 1 个复制。"}
 {"id": "909th_roslavl", "name": "罗斯拉夫尔第 909 团", "text": "守护友方步兵具有闪击。"}
 {"id": "yak_9", "name": "雅克-9", "text": "亡计：抽 1 张苏联牌。"}
 {"id": "85mm_d44_field_gun", "name": "85 毫米野战炮", "text": "压制被本单位伤害的单位和其相邻单位。"}
 {"id": "kv1_1939", "name": "KV-1 1939", "text": "守护,重甲 1"}
 {"id": "kv1_1941", "name": "KV-1 1941", "text": "重甲 1敌方每抽 1 张牌，对其总部造成2 点伤害。"}
 {"id": "t3485_1945", "name": "T-34-85 1945", "text": "闪击,冲击,重甲 1无法被抑制或失去冲击。"}
-{"id": "the_peoples_army", "name": "人民军", "text": "将数张“轻步兵”加入手牌和支援阵线，直到已满。使其获得闪击。"}
+{"id": "the_peoples_army", "name": "人民军", "text": "将数张“轻步兵”加入手牌并召集至支援阵线，直到已满。使其获得闪击。"}
 {"id": "great_patriotic_war", "name": "伟大的卫国战争", "text": "使双方总部的防御力为 12。"}
 {"id": "ancestral_call", "name": "卫国英烈", "text": "使所有友方单位获得等同于同一阵线其他单位数量的攻击力。"}
 {"id": "expanded_soviet_research", "name": "扩展苏联研发（衍生物）", "text": "抉择：将 1 张“标准弹药” 或 1 张“高级苏联研发”加入手中。"}
 {"id": "tupolev_sb2", "name": "斯勃-2", "text": "钳击钳击：敌方指向或攻击本单位时，+2 花费。"}
 {"id": "17th_rifle_regiment", "name": "步兵第 17 团", "text": "闪击,烟幕友方回合开始时，完全修复本单位，获得 +1+1。"}
-{"id": "75th_rifle_regiment", "name": "步兵第 75 团", "text": "守护被敌方效果指向时，将 1 个复制加入友方总部相邻处。"}
+{"id": "75th_rifle_regiment", "name": "步兵第 75 团", "text": "守护被敌方效果指向时，将 1 个复制召集至友方总部相邻处。"}
 {"id": "83rd_naval_brigade", "name": "海军步兵第 83 旅", "text": "伏击,守护部署：消灭 1 个受伤的敌方单位。"}
 {"id": "partisans", "name": "游击队", "text": "控制 1 个敌方单位。友方回合结束时，将其返回所有者手牌。"}
 {"id": "raging_battle", "name": "激战", "text": "消灭所有受伤的单位。"}
@@ -1128,7 +1128,7 @@
 {"id": "266th_guard_rifles", "name": "近卫步兵第 266 团", "text": "友方回合开始时，若没有敌方老兵单位，升为老兵。"}
 {"id": "266th_guard_rifles_vet", "name": "近卫步兵第 266 团（老兵）", "text": "友方部署单位时，若可能，使其升为老兵。"}
 {"id": "6th_airborne", "name": "近卫空降第 6 团", "text": "部署：将 1 个“T-34 1942”加入支援阵线，友方回合结束时，将其消灭。"}
-{"id": "36th_cavalry", "name": "骑兵第 36 师", "text": "部署：获得 +3+3 和闪击。\\r\\n亡计：将 2 个被抑制的复制加入支援阵线。"}
+{"id": "36th_cavalry", "name": "骑兵第 36 师", "text": "部署：获得 +3+3 和闪击。\\r\\n亡计：召集 2 个被抑制的复制。"}
 {"id": "kv2", "name": "KV-2", "text": "重甲 2友方单位的重甲也降低指令伤害。"}
 {"id": "51st_voroshilov", "name": "伏罗希洛夫第 51 师", "text": "闪击,冲击部署：交换 2 个友方单位的属性值。"}
 {"id": "winter_offensive", "name": "冬季攻势", "text": "对所有目标造成 4 点伤害。"}
@@ -1138,11 +1138,11 @@
 {"id": "34th_guards", "name": "近卫步兵第 34 团", "text": "若在手中，每次友方总部受到友方伤害时，获得 -2 花费。"}
 {"id": "t3485_1944", "name": "T-34-85 1944", "text": "重甲 1若友方单位数不小于 3，具有闪击和守护。"}
 {"id": "monastyr", "name": "修道院行动", "text": "消灭所有对战词条数不大于 1 的单位。"}
-{"id": "tractor_factories", "name": "拖拉机厂", "text": "将 2 个“T-34 1942”加入支援阵线。"}
-{"id": "25th_infantry_regiment", "name": "步兵第 25 团", "text": "守护友方回合结束时，将 1 个“轻步兵”加入同一阵线。"}
-{"id": "272nd_guards", "name": "近卫步兵第 272 团", "text": "守护亡计：将 1 个“IS-2”加入支援阵线。"}
+{"id": "tractor_factories", "name": "拖拉机厂", "text": "召集 2 个“T-34 1942”。"}
+{"id": "25th_infantry_regiment", "name": "步兵第 25 团", "text": "守护友方回合结束时，将 1 个“轻步兵”召集至同一阵线。"}
+{"id": "272nd_guards", "name": "近卫步兵第 272 团", "text": "守护亡计：召集 1 个“IS-2”。"}
 {"id": "isu152", "name": "ISU-152", "text": "重甲 2部署：消灭所有其他受伤的单位。"}
-{"id": "front_formation", "name": "方面军", "text": "使友方总部获得：“友方回合开始时，受到 1 点伤害，将 1 个‘T-34 1942’加入支援阵线。回合结束时，将其消灭。”"}
+{"id": "front_formation", "name": "方面军", "text": "使友方总部获得：“友方回合开始时，受到 1 点伤害，召集 1 个‘T-34 1942’。回合结束时，将其消灭。”"}
 {"id": "222nd_guard_rifles", "name": "近卫步兵第 222 团", "text": "守护,钳击钳击：友方回合结束时，完全修复本单位。"}
 {"id": "4th_guards_rifles", "name": "近卫步兵第 4 团", "text": "守护若在手中，敌方每抽 1 张牌，获得 -1 花费。"}
 {"id": "advanced_soviet_research", "name": "高级苏联研发（衍生物）", "text": "抉择：将 1 张“倾斜装甲” 或 3 张“斯大林管风琴”加入手中。"}
@@ -1154,13 +1154,13 @@
 {"id": "penicillin", "name": "青霉素（衍生物）", "text": "使所有友方单位和总部获得 +6 防御力，抽 4 张牌。"}
 {"id": "b17f", "name": "B-17F", "text": "闪击,重甲 1无法被敌方指令指向。"}
 {"id": "m26_pershing", "name": "M26 潘兴", "text": "闪击,重甲 2本单位在前线时，友方总部的防御力无法降为 1 以下。"}
-{"id": "mass_deployment", "name": "大规模部署", "text": "随机将总花费等同于指挥点槽数的 3 个美国单位加入支援阵线。"}
+{"id": "mass_deployment", "name": "大规模部署", "text": "随机召集 3 个总花费等同于指挥点槽数的美国单位。"}
 {"id": "strategic_planning", "name": "战略规划", "text": "将所有友方单位的攻击力和防御力翻倍。"}
 {"id": "b29_superfortress", "name": "B-29超级堡垒", "text": "闪击,重甲 2部署：造成 6 点伤害，随机分配至所有敌方目标。"}
 {"id": "retribution_i", "name": "惩戒（衍生物）", "text": "造成 3 点伤害。抽 3 张牌。额外获得 3 个指挥点槽。使所有友方单位获得 +3+3。"}
 {"id": "brewster_f2a", "name": "F2A 水牛（衍生物）", "text": "在前线时，具有 +1 攻击力。"}
 {"id": "brotherhood_of_the_fbi", "name": "FBI 兄弟会", "text": "使 1 个战斗机获得 +1+2。若可能，花费 1 点指挥点，使 1 个轰炸机获得 +2+2。"}
-{"id": "duck", "name": "J2F 鸭式", "text": "友方回合中，移至前线时，获得 +1+1，预报。"}
+{"id": "duck", "name": "J2F 鸭式", "text": "友方回合中，进军时，获得 +1+1，预报。"}
 {"id": "m20_scout_car", "name": "M20 侦察车", "text": "闪击部署：指定 1 个单位。亡计：使其获得 +1+1。"}
 {"id": "m8_greyhound", "name": "M8 灰狗", "text": "闪击本单位在前线时，使友方支援阵线所有单位具有 +1 攻击力。"}
 {"id": "for_freedom", "name": "为了自由", "text": "使 1 个单位获得 +1+1，抽 1 张牌。"}
@@ -1186,7 +1186,7 @@
 {"id": "direct_hit", "name": "直接命中", "text": "对 1 个单位造成 1 点伤害。若其行动花费为 0，改为将其消灭。"}
 {"id": "1st_defense_battalion", "name": "第 1 防卫营", "text": "闪击,协力部署：若前线有友方美国单位，获得 +1 攻击力。"}
 {"id": "10th_engineers_battalion", "name": "第 10 工兵营", "text": "相邻陆军具有 +2 攻击力。"}
-{"id": "109th_combat_engineers", "name": "第 109 战斗工兵营", "text": "烟幕其他友方单位移至前线时，使其获得 +1 攻击力。"}
+{"id": "109th_combat_engineers", "name": "第 109 战斗工兵营", "text": "烟幕其他友方单位进军时，使其获得 +1 攻击力。"}
 {"id": "112th_infantry_regiment", "name": "第 112 步兵团", "text": "每有 1 个相邻单位，具有 +2 攻击力。"}
 {"id": "164th_infantry_regiment", "name": "第 164 步兵团", "text": "闪击亡计：随机使 1 个友方单位获得+1+1。"}
 {"id": "32nd_infantry_regiment", "name": "第 32 步兵团", "text": "部署：抽 1 张“第 32 步兵团”。"}
@@ -1195,17 +1195,17 @@
 {"id": "506th_airborne", "name": "第 506 空降步兵团", "text": ""}
 {"id": "511th_airborne", "name": "第 511 空降步兵团", "text": "闪击,冲击本单位冲击后，获得 -3 行动花费。"}
 {"id": "593rd_jasco", "name": "第 593 联合通信连", "text": "烟幕友方总部受到的伤害 -1。"}
-{"id": "bocage_warfare", "name": "篱墙之战", "text": "使支援阵线 1 个友方单位获得：“移至前线时，获得 +2+2。”"}
+{"id": "bocage_warfare", "name": "篱墙之战", "text": "使支援阵线 1 个友方单位获得：“进军时，获得 +2+2。”"}
 {"id": "red_devils", "name": "红魔空降步兵团", "text": "闪击敌方指向或攻击本单位时，+1 花费。"}
 {"id": "land_of_the_free", "name": "自由之地", "text": "使 1 个单位的行动花费为 0。"}
-{"id": "carrier_cover", "name": "航母掩护", "text": "抉择：使所有友方战斗机获得+1+1 或 移至前线。"}
+{"id": "carrier_cover", "name": "航母掩护", "text": "抉择：使所有友方战斗机获得 +1+1 或 进军。"}
 {"id": "air_corps_ferrying", "name": "航空兵团运输", "text": "使 1 个友方单位获得 +1+1。若剩余指挥点数不小于 5，改为使所有友方单位获得 +1+1。"}
 {"id": "supply_priorities", "name": "补给优先", "text": "抉择：对所有单位造成 1 点伤害或 完全修复所有单位。"}
 {"id": "alamo_scouts", "name": "阿拉莫侦察队", "text": "对 1 个单位和其相邻单位造成 1 点伤害。若可能，花费 4 点指挥点，改为造成 3 点伤害。"}
 {"id": "magic", "name": "魔法", "text": "抉择：完全修复 1 个单位 或 使 1个单位失去守护、伏击和烟幕。"}
 {"id": "merrils_marauders", "name": "麦瑞尔突击队", "text": "闪击部署：若可能，花费 4 点指挥点，获得 +4+4。"}
 {"id": "f4f3_wildcat", "name": "F4F-3 野猫", "text": ""}
-{"id": "f4f4_wildcat", "name": "F4F-4 野猫", "text": "闪击移至前线时，将 1 个“F2A 水牛”加入相邻处。"}
+{"id": "f4f4_wildcat", "name": "F4F-4 野猫", "text": "闪击进军时，将 1 个“F2A 水牛”召集至相邻处。"}
 {"id": "f6f3_hellcat", "name": "F6F-3 地狱猫", "text": "本单位攻击时，获得 +1+1。"}
 {"id": "l4_grasshopper", "name": "L-4 蚱蜢", "text": "友方谢尔曼具有 -1 花费和闪击。"}
 {"id": "m10_wolverine", "name": "M10 狼獾", "text": "消灭受到本单位伤害的敌方坦克。"}
@@ -1222,7 +1222,7 @@
 {"id": "unity_is_strength", "name": "团结就是力量", "text": "每有 1 个友方步兵，使 1 个友方步兵获得一次 +1+1。"}
 {"id": "a_few_good_men", "name": "好人寥寥", "text": "从 3 张随机美国精英单位中选择1 张加入手牌。"}
 {"id": "patrol", "name": "巡逻队", "text": "使 1 个敌方单位失去守护、烟幕和亡计，对其造成 2 点伤害。"}
-{"id": "industrial_might", "name": "工业力量", "text": "本回合，此前友方每部署或加入过 1 个单位，抽 1 张牌。"}
+{"id": "industrial_might", "name": "工业力量", "text": "本回合，此前友方每部署或召集过 1 个单位，抽 1 张牌。"}
 {"id": "swift_response", "name": "快速响应", "text": "友方单位被消灭时，使所有友方单位获得 +1+1 和冲击。"}
 {"id": "ruffians", "name": "恶汉团", "text": "闪击部署：每有 1 个其他友方步兵，获得一次 +1+1。"}
 {"id": "retribution_d", "name": "惩戒（衍生物-zU）", "text": "使 1 个友方单位获得 +2+2 和闪击。"}
@@ -1245,7 +1245,7 @@
 {"id": "17th_infantry_regiment", "name": "第 17 步兵团", "text": "部署：使 1 个友方单位获得+1+1。"}
 {"id": "22nd_marines", "name": "第 22 陆战团", "text": "闪击使用海军牌时，升为老兵，抽 1张牌。"}
 {"id": "22nd_marines_vet", "name": "第 22 陆战团（老兵）", "text": "闪击若卡组顶是海军牌，造成双倍伤害。"}
-{"id": "5th_infantry_regiment", "name": "第 5 步兵团", "text": "移至前线时，获得 +1+1。"}
+{"id": "5th_infantry_regiment", "name": "第 5 步兵团", "text": "进军时，获得 +1+1。"}
 {"id": "25_marines", "name": "第 5 陆战团 2 营", "text": "烟幕对前线单位造成双倍伤害。"}
 {"id": "507th_pir", "name": "第 507 空降步兵团", "text": "烟幕友方回合结束时，随机使 1 个友方步兵获得 +2 攻击力。"}
 {"id": "magnificent_seventh", "name": "第 7 陆战团", "text": "闪击,协力本单位攻击时，使卡组顶的单位获得 +1+1。"}
@@ -1264,14 +1264,14 @@
 {"id": "night_patrol", "name": "黑夜巡视", "text": "抽 2 张牌。 选择 1 张手牌并将其返回卡组顶。"}
 {"id": "37mm_m1_aa_gun", "name": "37 毫米 M1 高射炮", "text": "闪击本单位攻击时，重置被攻击单位的攻击力。"}
 {"id": "75mm_pack_howitzer", "name": "75 毫米驮载榴弹炮", "text": ""}
-{"id": "c47_skytrain", "name": "C-47 空中列车", "text": "友方回合结束时，随机将 1 个花费为 1 的美国步兵加入支援阵线。"}
+{"id": "c47_skytrain", "name": "C-47 空中列车", "text": "友方回合结束时，随机召集 1 个花费为 1 的美国步兵。"}
 {"id": "f6f5_hellcat", "name": "F6F-5 地狱猫", "text": "协力,奋战本单位攻击时，使本单位 和卡组顶的单位获得 +1+1。"}
 {"id": "grumman_goose", "name": "G-21 鹅式", "text": "隐蔽揭示：本回合，敌方总部被攻击时，抽 1 张牌。"}
 {"id": "m10a1", "name": "M10A1", "text": "部署：抑制 1 个敌方单位。"}
 {"id": "m16_halftrack", "name": "M16 半履带防空车", "text": "部署：使 1 个敌方空军或步兵撤退。"}
 {"id": "m18_hellcat", "name": "M18 地狱猫", "text": "闪击对坦克造成双倍伤害。"}
 {"id": "m24_chaffee", "name": "M24 霞飞", "text": "闪击部署：若前线有友方单位，召集 1 个复制。"}
-{"id": "m3_lee", "name": "M3 李", "text": "伏击,协力,烟幕移至前线时，使卡组中的所有单位获得 +1 攻击力。"}
+{"id": "m3_lee", "name": "M3 李", "text": "伏击,烟幕,协力进军时，使卡组中的所有单位获得 +1 攻击力。"}
 {"id": "m4a3r3_zippo", "name": "M4A3R3 打火机", "text": "对抗步兵和总部时，具有 +4 攻击力。"}
 {"id": "m5_stuart", "name": "M5 斯图亚特", "text": "对抗步兵时，具有 +4 攻击力。"}
 {"id": "m7_priest", "name": "M7 牧师", "text": "部署：若前线有友方单位，获得 +1+1。"}
@@ -1293,12 +1293,12 @@
 {"id": "30th_regiment", "name": "旧金山属团", "text": ""}
 {"id": "the_regulars", "name": "正规军装甲步兵团", "text": "被完全修复时，升为老兵。"}
 {"id": "the_regulars_vet", "name": "正规军装甲步兵团（老兵）", "text": "升为老兵时，将 1 张“团结就是力量”加入手牌。"}
-{"id": "1st_infantry_regiment", "name": "永先者团", "text": "闪击友方步兵部署或加入后，本回合其行动花费为 0。"}
+{"id": "1st_infantry_regiment", "name": "永先者团", "text": "闪击友方步兵部署或召集后，本回合使其行动花费为 0。"}
 {"id": "vicious_salvo", "name": "激烈齐射", "text": "对 1 个单位造成 3 点伤害。 抑制其相邻单位。"}
-{"id": "wolfhounds", "name": "猎狼犬团", "text": "友方部署或加入步兵时，获得+1+1，然后若攻击力不小于 6，升为老兵。"}
-{"id": "wolfhounds_vet", "name": "猎狼犬团（老兵）", "text": "一回合一次，友方部署或加入步兵后，使所有友方步兵获得 +1+2。"}
-{"id": "air_cover", "name": "空中掩护", "text": "将 2 个“F2A 水牛”加入战场，若可能，加入前线。"}
-{"id": "1st_marines", "name": "第 1 陆战团", "text": "闪击移至前线时，使友方总部具有烟幕，直到下个友方回合开始。"}
+{"id": "wolfhounds", "name": "猎狼犬团", "text": "友方部署或召集步兵时，获得 +1+1，然后若攻击力不小于 6，升为老兵。"}
+{"id": "wolfhounds_vet", "name": "猎狼犬团（老兵）", "text": "一回合一次，友方部署或召集步兵后，使所有友方步兵获得 +1+2。"}
+{"id": "air_cover", "name": "空中掩护", "text": "召集 2 个“F2A 水牛”，若可能，召集至前线。"}
+{"id": "1st_marines", "name": "第 1 陆战团", "text": "闪击进军时，使友方总部具有烟幕，直到下个友方回合开始。"}
 {"id": "103rd_cavalry_recon", "name": "第 103 骑兵侦察小队", "text": "隐蔽揭示：若处于隐蔽的回合数不小于2，使所有友方单位获得 +1+1。"}
 {"id": "11th_infantry_regiment", "name": "第 11 流浪者步兵团", "text": "部署：完全修复 1 个友方单位，使其获得 +1+1。"}
 {"id": "123s", "name": "第 123 步兵团", "text": "友方单位部署时，将本单位转换为此单位并使其获得此效果。"}
@@ -1331,10 +1331,10 @@
 {"id": "p38d_lightning", "name": "P-38D 闪电", "text": "所有友方轰炸机具有 +2 攻击力。"}
 {"id": "p39_airacobra", "name": "P-39 飞蛇", "text": "对抗陆军时，受到的对战伤害-2。"}
 {"id": "p40_n5", "name": "P-40 N-5", "text": "敌方单位部署时，使其获得 +2行动花费。"}
-{"id": "pb2y_coronado", "name": "PB2Y 科罗纳多", "text": "抽取：将 1 个“F2A 水牛”加入支援阵线。\\r\\n友方战斗机具有 +1 攻击力。"}
+{"id": "pb2y_coronado", "name": "PB2Y 科罗纳多", "text": "抽取：召集 1 个“F2A 水牛”。\\r\\n友方战斗机具有 +1 攻击力。"}
 {"id": "pby_catalina", "name": "PBY 卡特琳娜", "text": "友方回合开始时，抽 2 张牌，将1 张手牌放回卡组顶。"}
-{"id": "parachute_assault", "name": "伞降突袭", "text": "将数个“第 506 空降步兵团”加入支援阵线，直到已满。 使其获得闪击和冲击。"}
-{"id": "hell_on_wheels", "name": "地狱之轮", "text": "复制 1 个友方坦克，使其获得 -2行动花费。 若是谢尔曼，使其攻击力翻倍。"}
+{"id": "parachute_assault", "name": "伞降突袭", "text": "召集数个“第 506 空降步兵团”，直到已满。使其获得闪击和冲击。"}
+{"id": "hell_on_wheels", "name": "地狱之轮", "text": "召集 1 个友方坦克的复制，使其获得 -2 行动花费。若是谢尔曼，使其攻击力翻倍。"}
 {"id": "shore_bombardment", "name": "对岸轰炸", "text": "抉择：对 1 个单位造成 3 点伤害或 使 1 个单位获得 +2+3。"}
 {"id": "uncle_sam", "name": "山姆大叔", "text": "随机复制手牌中的 1 张单位。"}
 {"id": "in_hour_of_need", "name": "战争需要", "text": "额外获得 2 个指挥点槽。"}
@@ -1356,9 +1356,9 @@
 {"id": "48th_armored_infantry", "name": "第 48 装甲步兵团", "text": "烟幕每有 1 个相邻单位，受到的伤害-2。"}
 {"id": "5th_medical_battalion", "name": "第 5 医疗营", "text": "其他友方单位具有 +1 攻击力，友方回合结束时，将其完全修复。"}
 {"id": "5th_rangers", "name": "第 5 游骑兵营", "text": "闪击部署：抉择：使本单位的行动花费为 0 或 获得 +4+4。"}
-{"id": "60th_infantry_regiment", "name": "第 60 步兵团", "text": "被完全修复时，将 1 个复制加入支援阵线。"}
+{"id": "60th_infantry_regiment", "name": "第 60 步兵团", "text": "被完全修复时，召集 1 个复制。"}
 {"id": "62nd_armored_infantry", "name": "第 62 装甲步兵团", "text": "部署：使所有友方谢尔曼获得+2+2。 若没有，将 1 张“M4 谢尔曼”加入手牌。"}
-{"id": "7th_regiment", "name": "第 7 步兵团", "text": "移至前线时，抽 1 张牌。"}
+{"id": "7th_regiment", "name": "第 7 步兵团", "text": "进军时，抽 1 张牌。"}
 {"id": "8th_marines", "name": "第 8 陆战团", "text": "部署：对相邻单位造成 1 点伤害，使其获得 +2 攻击力。"}
 {"id": "8th_cavalry_regiment", "name": "第 8 骑兵团", "text": "友方回合中，友方总部具有免疫。"}
 {"id": "the_american_guard", "name": "美国人卫队", "text": "部署：选择 1 张手牌。 将卡组顶的牌转换为此牌。"}
@@ -1372,16 +1372,16 @@
 {"id": "b25_h", "name": "B-25 H", "text": "部署：将 1 张“炮艇任务”加入手牌。"}
 {"id": "corsair_f4u1c", "name": "F4U-1C 海盗", "text": ""}
 {"id": "m36_jackson", "name": "M36 杰克逊", "text": "因敌方弃掉时，改为加入战场。"}
-{"id": "m4a2", "name": "M4A2", "text": "部署：将 1 个“M4A2”加入支援阵线。"}
+{"id": "m4a2", "name": "M4A2", "text": "部署：召集 1 个“M4A2”。"}
 {"id": "m8_howitzer", "name": "M8 榴弹炮", "text": "部署：造成 3 点伤害，随机分配至所有敌方目标。"}
 {"id": "p38h_lightning", "name": "P-38H 闪电", "text": "亡计：使卡组顶的单位获得 +3攻击力和闪击。"}
 {"id": "p47d_thunderbolt", "name": "P-47D 雷电", "text": "本单位消灭敌方单位时，抽 1 张牌。"}
 {"id": "p61_black_widow", "name": "P-61 黑寡妇", "text": "友方回合开始时，随机使 1 个友方空军具有免疫，直到回合结束。"}
 {"id": "pb4y2_privateer", "name": "PB4Y-2 私掠船", "text": "重甲 1敌方指向或攻击本单位时，+2 花费。"}
 {"id": "uss_archerfish", "name": "USS 射水鱼号", "text": "随机消灭 1 个敌方单位。 若卡组顶是海军牌，重复一次。"}
-{"id": "uss_yorktown", "name": "USS 约克城号", "text": "将 4 个“F2A 水牛”加入战场，若可能，加入前线。"}
+{"id": "uss_yorktown", "name": "USS 约克城号", "text": "召集 4 个“F2A 水牛”，若可能，召集至前线。"}
 {"id": "the_big_three", "name": "三巨头", "text": "使所有友方单位每有 1 个不同国家的友方单位，获得一次 +1+1。"}
-{"id": "manpower", "name": "人力", "text": "完全修复 1 个受伤的友方单位。将 1 个复制加入支援阵线。"}
+{"id": "manpower", "name": "人力", "text": "完全修复 1 个受伤的友方单位。召集 1 个复制。"}
 {"id": "supply_front", "name": "前线补给", "text": "完全修复前线所有单位，使其获得 +1+2。"}
 {"id": "2nd_california", "name": "加州第 2 步兵团", "text": "闪击本单位受到的对战伤害至多为1。"}
 {"id": "overwhelming_force", "name": "势不可挡", "text": "选择并弃 1 张单位。 使 1 个友方步兵或坦克获得其攻击力和防御力。"}
@@ -1394,7 +1394,7 @@
 {"id": "stars_stripes", "name": "星条旗", "text": "对敌方支援阵线所有单位造成等同于该阵线单位数的伤害。"}
 {"id": "tropic_lightning", "name": "热带闪电师", "text": "友方第一次额外获得指挥点槽时，抽1 张牌。 第二次时，使所有友方单位获得 +2+2。 第三次时，升为老兵。"}
 {"id": "tropic_lightning_vet", "name": "热带闪电师（老兵）", "text": "友方回合开始时，从“好人寥寥”、“胁迫”和“为了自由”中开发 1 张。"}
-{"id": "surprise_engagement", "name": "突发交战", "text": "若本回合使用过降雨牌，具有 -2 花费。随机消灭 1 个敌方单位。抽 1 张卡组顶的单位。"}
+{"id": "surprise_engagement", "name": "突发交战", "text": "若本回合使用过降雨牌，具有 -3 花费。随机消灭 1 个敌方单位。抽 1 张卡组顶的单位。"}
 {"id": "1st_florida", "name": "第 1 佛罗里达州步兵团", "text": "亡计：随机使 1 个友方单位获得等同于本单位攻击力的攻击力与防御力。"}
 {"id": "116th_infantry_regiment", "name": "第 116 步兵团", "text": "部署：使 1 个友方步兵和手中及卡组中所有同名单位获得 +5+5。"}
 {"id": "121st_infantry_regiment", "name": "第 121 步兵团", "text": "闪击亡计：将 1 张“激怒”加入手牌。"}
@@ -1402,14 +1402,14 @@
 {"id": "158th_bushmasters", "name": "第 158 蝮蛇步兵团", "text": "单位被完全修复时，造成等同于修复数值的伤害，随机分配至所有敌方目标。"}
 {"id": "75th_rangers", "name": "第 75 游骑兵团", "text": "部署：使 1 个单位的行动花费为0。"}
 {"id": "victory_march", "name": "胜利进军", "text": "使所有友方单位的行动花费为0。 使友方总部获得等同于降低的行动花费总和的防御力。"}
-{"id": "sykes_regulars", "name": "赛克斯正规军", "text": "移至前线时，抽 3 张牌。"}
+{"id": "sykes_regulars", "name": "赛克斯正规军", "text": "进军时，抽 3 张牌。"}
 {"id": "long_tom", "name": "长腿汤姆", "text": "本单位攻击时，造成 3 点伤害，随机分配至所有敌方目标。"}
 {"id": "aztec_eagles", "name": "阿兹特克雄鹰", "text": "消灭 1 个防御力不小于 4 的单位。若可能，花费 3 点指挥点，改为消灭所有此类单位。"}
 {"id": "a24_banshee", "name": "A-24 女妖", "text": "重甲 1部署：对 1 个敌方单位造成等同于友方剩余指挥点数的伤害。"}
 {"id": "a36_apache", "name": "A-36 阿帕齐", "text": "本单位攻击时，使所有友方陆军获得 +1+1。"}
 {"id": "b25_mitchell", "name": "B-25 米切尔", "text": "部署：随机对 1 个敌方单位造成3 点伤害。"}
 {"id": "corsair_f4u1d", "name": "F4U-1D 海盗", "text": "亡计：随机消灭 1 个敌方单位。"}
-{"id": "tigercat", "name": "F7F 虎猫", "text": "友方回合结束时，将 1 个“SBD 3无畏”加入支援阵线。"}
+{"id": "tigercat", "name": "F7F 虎猫", "text": "友方回合结束时，召集 1 个“SBD 3 无畏”。"}
 {"id": "p47d25re", "name": "P-47D-25-RE", "text": "部署：随机消灭前线 1 个敌方单位。"}
 {"id": "p51_mustang", "name": "P-51 野马", "text": "部署：随机对 1 个敌方空军造成5 点伤害。"}
 {"id": "usaaf_spitfire_mk_v", "name": "USAAF 喷火 Mk V", "text": "防御力不小于 3 的友方空军具有闪击。"}
@@ -1430,34 +1430,34 @@
 {"id": "usaaf_spitfire_ix", "name": "USAAF 喷火 IX", "text": "部署：抽 1 张空军。"}
 {"id": "the_professionals", "name": "专家步兵团", "text": "闪击,协力,烟幕亡计：使卡组中的所有单位获得+2+3 和 1 个随机对战词条。"}
 {"id": "asw_patrol", "name": "反潜巡逻", "text": "额外获得 3 个指挥点槽。 若美国是盟国，随机消灭 1 个敌方单位。"}
-{"id": "screening_force", "name": "掩护部队", "text": "每有 1 个友方“F2A 水牛”，具有 -1花费。 将 2 个“SBD 3 无畏”加入支援阵线，使其获得闪击。"}
+{"id": "screening_force", "name": "掩护部队", "text": "每有 1 个友方“F2A 水牛”，具有 -1 花费。召集 2 个“SBD 3 无畏”，使其获得闪击。"}
 {"id": "yank", "name": "洋基周刊", "text": "使友方总部获得：“每回合，友方首次开发时，再开发 1 张“惩戒”。”"}
 {"id": "naval_battle", "name": "海战", "text": "抉择：消灭所有奇数花费 或 所有偶数花费的单位。"}
 {"id": "patriotic_zeal", "name": "爱国热忱", "text": "将 1 个友方单位的攻击力和防御力翻倍。"}
-{"id": "179th_tomahawks", "name": "第 179 战斧步兵团", "text": "亡计：将 1 个本单位的复制加入支援阵线。 使其升为老兵。"}
+{"id": "179th_tomahawks", "name": "第 179 战斧步兵团", "text": "亡计：召集 1 个复制。使其升为老兵。"}
 {"id": "179th_tomahawks_vet", "name": "第 179 战斧步兵团（老兵）", "text": "友方回合开始时，随机消灭 1 个敌方单位。"}
 {"id": "b17_flying_fortress", "name": "B-17 飞行堡垒", "text": "重甲 1部署：随机消灭 1 个敌方单位。"}
 {"id": "tbf1_avenger", "name": "TBF-1 复仇者", "text": "部署：随机消灭 1 个防御力不小于 5 的敌方单位。"}
 {"id": "napalm", "name": "凝固汽油", "text": "对所有敌方单位造成 4 点伤害。若可能，花费 8 点指挥点，改为对所有敌方目标造成 12 点伤害。"}
 {"id": "big_red_one", "name": "大红一师", "text": "友方手牌花费为 4。"}
 {"id": "code_talkers", "name": "密码通信兵", "text": "选择 1 个友方单位和 1 个敌方单位。交换其控制权。"}
-{"id": "seaborne_invasion", "name": "海上入侵", "text": "使前线所有敌方单位撤退，随机将 2 个攻击力之和为 6 的美国步兵加入前线。"}
+{"id": "seaborne_invasion", "name": "海上入侵", "text": "使前线所有敌方单位撤退，随机将 2 个攻击力之和为 6 的美国步兵召集至前线。"}
 {"id": "47th_infantry_regiment", "name": "第 47 步兵团", "text": "友方回合开始时，若指挥点槽数不小于 13，升为老兵。"}
-{"id": "47th_infantry_regiment_vet", "name": "第 47 步兵团（老兵）", "text": "闪击移至前线时，将 1 个本单位的复制加入相邻处。"}
+{"id": "47th_infantry_regiment_vet", "name": "第 47 步兵团（老兵）", "text": "闪击进军时，将 1 个复制召集至相邻处。"}
 {"id": "high_altitude_bombing", "name": "高空轰炸", "text": "随机消灭 2 个敌方单位。"}
 {"id": "advanced_us_research", "name": "高级美国研发（衍生物）", "text": "抉择：将 1 张“青霉素” 或 2 张“曼哈顿计划”加入手牌。"}
 {"id": "sally", "name": "出动", "text": "指向 1 个单位。若是坦克，将其压制；若是步兵，将其抑制；若是炮兵，将其消灭；若是空军，使其撤退。"}
 {"id": "resistance_b", "name": "抵抗（衍生物）", "text": "抽取：使用。失去 1 个指挥点。对友方总部造成 1 点伤害。压制 1 个友方单位。抽 1 张牌。"}
-{"id": "chasing_shadows", "name": "捕风捉影", "text": "指向 1 个单位，使其移至前线。"}
+{"id": "chasing_shadows", "name": "捕风捉影", "text": "使 1 个单位进军。"}
 {"id": "13e_dragons", "name": "第 13 龙骑兵团", "text": "闪击若本回合部署过单位，无法被部署。"}
 {"id": "defend_the_nation", "name": "保家卫国", "text": "抽取卡组顶的非法国牌，洗切卡组。"}
 {"id": "resistance_council", "name": "全国抵抗委员会", "text": "压制 1 个单位。对敌方总部造成1 点伤害。将 1 张“抵抗”加入敌方卡组。"}
 {"id": "sortie", "name": "出击", "text": "抉择：使 1 个友方单位获得动员或将 1 张“攻击”加入手牌。"}
 {"id": "fortified_position", "name": "加固阵地", "text": "压制 1 个敌方单位。若在前线，使其撤退。"}
-{"id": "escaut_plan", "name": "埃斯科计划", "text": "指向 1 个单位，使其移至前线。若是本回合使用的第一张指令，使其获得伏击。"}
+{"id": "escaut_plan", "name": "埃斯科计划", "text": "使 1 个单位进军。若是本回合使用的第一张指令，使其获得伏击。"}
 {"id": "13e_dble", "name": "外籍兵团第 13 半旅", "text": "动员所有友方中立单位具有 +1 攻击力和 -1 行动花费。"}
 {"id": "frappe", "name": "攻击（衍生物）", "text": "若有友方动员单位，消灭 1 个防御力不大于 3 的单位。"}
-{"id": "provence_landing", "name": "普罗旺斯登陆", "text": "本回合，友方单位部署时，移至前线。"}
+{"id": "provence_landing", "name": "普罗旺斯登陆", "text": "本回合，友方单位部署时，使其进军。"}
 {"id": "152e_rgiment", "name": "第 152 团", "text": "守护若友方指挥点槽数小于 6，无法部署。"}
 {"id": "73e_rgiment_dinfanterie", "name": "第 73 团", "text": "动员友方总部获得防御力时，获得 +1+1。"}
 {"id": "honor_and_loyalty", "name": "荣誉与忠诚", "text": "将 1 个友方单位洗入卡组，抽 2张牌。"}
@@ -1467,7 +1467,7 @@
 {"id": "vive_la_resistance", "name": "抵抗万岁！", "text": "将 2 张“抵抗”加入敌方卡组。抽1 张牌。"}
 {"id": "farman_f_222", "name": "法尔芒 F.222", "text": "本单位对敌方总部造成伤害时，抽 1 张牌。"}
 {"id": "110e_rgiment_motoris", "name": "第 110 摩托化步兵团", "text": "闪击每回合，友方首次洗切友方卡组时，使其他友方单位获得 +1+1。"}
-{"id": "2e_zouaves", "name": "第 2 佐阿夫团", "text": "守护被移至前线时，获得 +2+2。"}
+{"id": "2e_zouaves", "name": "第 2 佐阿夫团", "text": "守护进军时，获得 +2+2。"}
 {"id": "48e_rgiment_dinfanterie", "name": "第 48 团", "text": "动员本单位不具有动员时，具有守护。"}
 {"id": "5e_cuirassiers", "name": "第 5 胸甲骑兵团", "text": "闪击部署：若是本回合部署的第一个单位，将 1 张“第 18 团”加入手牌。"}
 {"id": "free_french_navy", "name": "自由法国海军", "text": "抽取卡组顶行动花费为 3 的单位。使友方总部获得 +3 防御力。"}
@@ -1497,7 +1497,7 @@
 {"id": "compromise", "name": "妥协", "text": "抉择：抽 1 张牌，使总部获得+3 防御力 或 双方进行两次。"}
 {"id": "empire_defense_council", "name": "帝国国防委员会", "text": "召集 2 个“中立部队”，使其获得动员。"}
 {"id": "arming_the_resistance", "name": "武装抵抗", "text": "对 1 个单位造成 5 点伤害。将等同于溢出伤害的“抵抗”加入敌方卡组。"}
-{"id": "potez_63_11", "name": "波泰 63.11", "text": "友方动员单位加入或部署时，抽1 张牌，使友方总部获得 +2 防御力。"}
+{"id": "potez_63_11", "name": "波泰 63.11", "text": "友方动员单位部署或召集时，抽 1 张牌，使友方总部获得 +2 防御力。"}
 {"id": "2e_brigade", "name": "第 2 旅", "text": "动员,守护友方回合开始时，若具有动员，获得 +1+1。"}
 {"id": "27e_dia", "name": "阿尔卑斯第 27 师", "text": "山地,守护敌方抽取“抵抗”时，对敌方总部造成 2 点伤害。"}
 {"id": "char_b1_bis", "name": "B1 重型坦克 II 型", "text": "冲击,重甲 2部署：若是本回合部署的第一个单位，获得闪击。"}
@@ -1506,7 +1506,7 @@
 {"id": "1er_rgiment_tranger", "name": "外籍第 1 步兵团", "text": "部署：抉择：获得闪击并抽 1 张牌 或 获得守护并使友方总部获得+4 防御力。"}
 {"id": "1re_bfl", "name": "第 1 旅", "text": "部署：对敌方总部造成等同于友方非法国单位数的伤害。"}
 {"id": "2e_rima", "name": "第 2 陆战团", "text": "守护友方回合结束时，使相邻单位获得动员。"}
-{"id": "5e_chasseurs", "name": "第 5 猎兵营", "text": "闪击部署：指向 1 个单位，使其移至前线。"}
+{"id": "5e_chasseurs", "name": "第 5 猎兵营", "text": "闪击部署：使 1 个单位进军。"}
 {"id": "155_c_modle_1917", "name": "155 毫米榴弹炮 1917", "text": "部署：每有 1 个友方动员单位，获得一次 +2 攻击力。"}
 {"id": "43e_rgiment_motoris", "name": "第 43 摩托化步兵团", "text": "动员,守护本单位失去动员时，完全修复所有友方单位。"}
 {"id": "saar_offensive", "name": "萨尔攻势", "text": "对 1 个单位造成 7 点伤害。若是本回合使用的第一张指令，将 1张“洛林十字”加入手牌。"}
@@ -1526,7 +1526,7 @@
 {"id": "savoia_cavalleria", "name": "萨沃亚骑兵团", "text": "闪击也算作是坦克。"}
 {"id": "air_strips", "name": "跑道", "text": "将 1 张“布雷达 Ba.65”加入手中，将 1 张“RM 罗马号”置于卡组顶。"}
 {"id": "vanguard", "name": "先锋", "text": "使 1 个友方山地单位获得闪击，且：“本单位造成伤害时，使友方总部获得同等防御力。”"}
-{"id": "regia_marina", "name": "意大利皇家海军", "text": "抽取花费最高的卡牌。若是构筑之外的牌，重复此效果。"}
+{"id": "regia_marina", "name": "意大利皇家海军", "text": "抽取花费最高的卡牌。若是构筑之外的牌，重复一次。"}
 {"id": "wolves_of_tuscany", "name": "托斯卡纳之狼步兵师", "text": "闪击本单位在前线时，所有友方空军具有 +2 攻击力。"}
 {"id": "betasom", "name": "波尔多潜艇指挥部", "text": "开发 1 张海军牌。使卡组顶的牌算作是海军，直到下个友方回合结束。"}
 {"id": "air_escort", "name": "空中护航", "text": "触发所有友方单位的非指向部署。"}
@@ -1543,10 +1543,10 @@
 {"id": "semovente_da_7518", "name": "75／18 式自走炮", "text": "闪击,重甲 1对坦克造成双倍伤害。"}
 {"id": "m1340", "name": "M13／40", "text": "部署：若有友方步兵，获得闪击。"}
 {"id": "eastern_front_bound", "name": "东线边界", "text": "使所有友方山地单位获得+1+1，抽 1 张山地单位。"}
-{"id": "decisive_defense", "name": "关键防御", "text": "单位攻击友方总部时，将 1 个“第 6 山地团”加入总部相邻处，使其成为攻击目标。"}
+{"id": "decisive_defense", "name": "关键防御", "text": "单位攻击友方总部时，将 1 个“第 6 山地团”召集至总部相邻处，使其成为攻击目标。"}
 {"id": "the_dagger_strikes", "name": "单刀直入", "text": "压制 1 个单位，若其具有唯一最高的攻击力，将其消灭。"}
 {"id": "39th_bologna_regiment", "name": "博洛尼亚第 39 团", "text": "守护若在手牌中，友方单位被消灭时，获得 +1 花费。"}
-{"id": "caproni_ca_133", "name": "卡普罗尼 Ca.133", "text": "友方单位部署或加入时，使友方总部获得 +2 防御力。"}
+{"id": "caproni_ca_133", "name": "卡普罗尼 Ca.133", "text": "友方单位部署或召集时，使友方总部获得 +2 防御力。"}
 {"id": "1st_san_marco", "name": "圣马可第 1 团", "text": "部署：若卡组顶是海军牌，获得 +2+2 和闪击。"}
 {"id": "mediterranean_raid", "name": "地中海突袭", "text": "对 1 个单位造成 2 点伤害。若友方单位数大于敌方单位，改为造成 4 点伤害。"}
 {"id": "93rd_messina", "name": "墨西拿第 93 团", "text": "守护构筑之外的友方单位具有 -2 花费。"}
@@ -1562,7 +1562,7 @@
 {"id": "4th_alpini_regiment", "name": "第 4 山地团", "text": "山地,闪击部署：友方卡组每有 10 张牌，将1 张“第 4 山地团”加入卡组。"}
 {"id": "5th_bersaglieri", "name": "第 5 神射手团", "text": "协力,守护亡计：将 1 张“第 18 神射手团”洗入卡组。"}
 {"id": "6th_alpini_regiment", "name": "第 6 山地团", "text": "山地,守护"}
-{"id": "fiat_br_20", "name": "菲亚特 BR.20", "text": "部署：将 2 个“第 3 山地团”加入支援阵线。"}
+{"id": "fiat_br_20", "name": "菲亚特 BR.20", "text": "部署：召集 2 个“第 3 山地团”。"}
 {"id": "fiat_g_55", "name": "菲亚特 G.55", "text": "部署：若友方总部比敌方总部防御力高 5 点或以上，获得 +2+2。"}
 {"id": "savoiamarchetti_sm_79", "name": "萨沃亚-马尔凯蒂 SM.79", "text": "部署：触发 1 个友方单位的非指向部署。"}
 {"id": "attack_in_the_colonies", "name": "进攻殖民地", "text": "对 1 个敌方目标造成 3 点伤害。使友方总部获得 +5 防御力。"}
@@ -1582,9 +1582,9 @@
 {"id": "4tp", "name": "4TP", "text": "本单位攻击敌方总部后，消灭本单位。"}
 {"id": "orp_orze", "name": "ORP 鹰号", "text": "情报 1使 1 张敌方明牌获得 +2 花费。"}
 {"id": "pzl_p_11", "name": "PZL P.11", "text": "使手牌中所有流亡牌获得 -1 花费。"}
-{"id": "pzl_p_7", "name": "PZL P.7", "text": "闪击敌方单位移至前线时，本单位撤退。"}
+{"id": "pzl_p_7", "name": "PZL P.7", "text": "闪击敌方单位进军时，本单位撤退。"}
 {"id": "tks", "name": "TKS", "text": "伏击,情报 3"}
-{"id": "hold_the_line", "name": "坚守阵线", "text": "敌方单位移至前线时，压制前线所有单位并对他们造成 1 点伤害。"}
+{"id": "hold_the_line", "name": "坚守阵线", "text": "敌方单位进军时，压制前线所有单位并对他们造成 1 点伤害。"}
 {"id": "anders_army", "name": "安德斯军团", "text": "抽 2 张牌。对友方总部造成 2 点伤害。"}
 {"id": "frontal_defense", "name": "正面防御", "text": "使 1 个友方单位获得：“友方回合结束时，对所有单位造成 1 点伤害。”"}
 {"id": "12th_uan", "name": "第 12 乌兰骑兵团", "text": "闪击,奋战"}
@@ -1593,7 +1593,7 @@
 {"id": "7tp", "name": "7TP", "text": "每回合，友方单位首次对战并存活时，抽 1 张牌。"}
 {"id": "punish", "name": "严惩", "text": "情报 1敌方随机弃 1 张牌。若是明牌，友方抽 1 张牌。"}
 {"id": "legions", "name": "军团（衍生物）", "text": "守护友方使用情报牌时，获得 +1+1。"}
-{"id": "first_to_fight", "name": "冲锋在前", "text": "使 1 个友方单位获得：“本单位交战并存活后，将 1 个“军团”加入支援阵线。”"}
+{"id": "first_to_fight", "name": "冲锋在前", "text": "使 1 个友方单位获得：“本单位对战并存活后，召集 1 个‘军团’。”"}
 {"id": "battle_mk_i_pl", "name": "巴特尔 Mk I PL", "text": "其他友方流亡单位部署时，使其获得 +1+1。"}
 {"id": "stretch_the_line", "name": "延长战线", "text": "将 1 个“军团”加入支援阵线，触发等同于友方“军团”数量的情报。"}
 {"id": "pilot_escape", "name": "异乡之翼", "text": "开发 1 张主国空军。使其获得-1 花费和 -1 行动花费。"}
@@ -1604,35 +1604,35 @@
 {"id": "romanian_bridgehead", "name": "罗马尼亚桥头堡", "text": "使 1 个单位获得 +2+2 和闪击。两回合后，将其消灭。"}
 {"id": "lysander_pl", "name": "莱桑德 PL", "text": "情报 2敌方使用明牌时，对其总部造成 1 点伤害。"}
 {"id": "westerplatte", "name": "西盘半岛", "text": "敌方单位进军后，召集 1 个“第 35 步兵团”。"}
-{"id": "74th_silesian_regiment", "name": "西里西亚第 74 步兵团", "text": "敌方单位移至前线时，将其压制。"}
-{"id": "rapid_response", "name": "迅速响应", "text": "前线每有 1 个敌方单位，将 1 个“军团”加入支援阵线。"}
+{"id": "74th_silesian_regiment", "name": "西里西亚第 74 步兵团", "text": "敌方单位进军时，将其压制。"}
+{"id": "rapid_response", "name": "迅速响应", "text": "前线每有 1 个敌方单位，召集 1 个“军团”。"}
 {"id": "agency_africa", "name": "非洲情报局", "text": "情报 3随机将 1 张敌方明牌的复制加入手牌。"}
 {"id": "m3a1_stuart_pl", "name": "M3A1 斯图亚特 PL", "text": "守护卡牌使用后，对其控制者总部造成等同于其花费的伤害。"}
 {"id": "orp_byskawica", "name": "ORP 闪电号", "text": "情报 2随机复制敌方卡组中的 1 张指令，使友方总部获得等同于其花费的防御力。"}
 {"id": "pzl_23_karas", "name": "PZL.23 卡拉斯", "text": "情报 2友方回合结束时，将 1 张“总参二局”加入手牌。"}
 {"id": "pzl_37_o", "name": "PZL.37 麋鹿", "text": "友方波兰空军被消灭时，随机将 1 张波兰流亡牌加入手牌。"}
-{"id": "37mm_bofors_gun", "name": "博福斯 37 毫米炮", "text": "敌方单位移至前线时，对其造成 1 点伤害。"}
+{"id": "37mm_bofors_gun", "name": "博福斯 37 毫米炮", "text": "敌方单位进军时，对其造成 1 点伤害。"}
 {"id": "lublin_rxiii", "name": "卢布林 R-XIII", "text": "友方使用的卡牌具有情报 1。\\r\\n部署：揭示 1 个隐蔽单位。"}
 {"id": "24th_uan", "name": "第 24 乌兰骑兵团", "text": "闪击友方回合结束时，若本回合没有单位被消灭，对本单位造成 1 点伤害。"}
-{"id": "35th_infantry_regiment", "name": "第 35 步兵团", "text": "守护敌方单位移至前线时，使所有友方单位获得 +1+1。"}
+{"id": "35th_infantry_regiment", "name": "第 35 步兵团", "text": "守护敌方单位进军时，使所有友方单位获得 +1+1。"}
 {"id": "6th_infantry_brigade", "name": "第 6 步兵旅", "text": "闪击,守护部署：本回合行动花费为 0。"}
 {"id": "78th_steel_regiment", "name": "第 78 钢铁步兵团", "text": "奋战部署：前线每有 1 个敌方单位，获得一次 +2+2。"}
-{"id": "plan_west", "name": "西线计划", "text": "将 2 个“军团”加入支援阵线。"}
-{"id": "danuta", "name": "达努塔装甲列车", "text": "守护,重甲 1友方回合开始时，将 1 个具有闪击的“4TP”加入支援阵线。回合结束时，将其消灭。"}
+{"id": "plan_west", "name": "西线计划", "text": "召集 2 个“军团”。"}
+{"id": "danuta", "name": "达努塔装甲列车", "text": "守护,重甲 1友方回合开始时，召集 1 个“4TP”，使其获得闪击。回合结束时，将其消灭。"}
 {"id": "hurricane_pl", "name": "飓风 PL", "text": "部署：使 1 个流亡单位获得 +1+1 和 -1 行动花费。"}
 {"id": "m4_sherman_pl", "name": "M4 谢尔曼 PL", "text": "本回合，若友方使用过流亡牌，具有闪击且行动花费减为 0。"}
 {"id": "t34_76_pl", "name": "T-34-76 PL", "text": "闪击,重甲 1"}
 {"id": "il2m_pl", "name": "伊尔-2M PL", "text": "重甲 1友方重甲单位交战并存活后，使其获得 +1+1。"}
-{"id": "3rd_carpathian", "name": "喀尔巴阡第 3 步兵营", "text": "守护部署：将 1 个友方单位转换为“第 24 乌兰骑兵团”。"}
-{"id": "underground_state", "name": "地下国", "text": "情报 2使 1 个敌方单位撤退。将 1 个“军团”加入支援阵线。"}
-{"id": "16th_tarnow_regiment", "name": "塔尔努夫第 16 步兵团", "text": "友方使用情报牌时，将 1 个“军团”加入支援阵线，抽 1 张牌。"}
+{"id": "3rd_carpathian", "name": "喀尔巴阡第 3 步兵营", "text": "守护部署：将 1 个友方单位转换为“钢铁师”。"}
+{"id": "underground_state", "name": "地下国", "text": "情报 2使 1 个敌方单位撤退。召集 1 个“军团”。"}
+{"id": "16th_tarnow_regiment", "name": "塔尔努夫第 16 步兵团", "text": "友方使用情报牌时，召集 1 个“军团”，抽 1 张牌。"}
 {"id": "zaza_division", "name": "扎扎师", "text": "闪击,奋战本单位受到伤害时，抽 1 张牌。"}
-{"id": "hammer_home", "name": "捷报传乡", "text": "将 1 个友方流亡单位的复制加入同一阵线，使两者获得 +1+1 和 -1行动花费。"}
+{"id": "hammer_home", "name": "捷报传乡", "text": "召集 1 个友方流亡单位的复制，使两者获得 +1+1 和 -1 行动花费。"}
 {"id": "2nd_infantry_regiment", "name": "步兵第 2 团", "text": "部署：获得 1 个单位的所有对战词条。"}
 {"id": "daring_strike", "name": "英勇一击", "text": "每有 1 个友方流亡单位，具有 -2花费。对 1 个目标造成 2 点伤害。"}
 {"id": "yak_9_pl", "name": "雅克-9 PL", "text": "闪击使友方流亡单位具有闪击。"}
 {"id": "m4_firefly_pl", "name": "M4 萤火虫 PL", "text": "友方单位被攻击时，使其在伤害造成前获得 +1+1。"}
-{"id": "exiled_forces", "name": "流亡部队", "text": "将 1 个单位的复制加入友方支援阵线。三回合后，将其消灭。"}
+{"id": "exiled_forces", "name": "流亡部队", "text": "召集 1 个单位的复制。三回合后，将其消灭。"}
 {"id": "15th_wolves_regiment", "name": "第 15 狼步兵团", "text": "部署：将 1 个单位转换为“溃军”。若是友方，抽 2 张牌。"}
 {"id": "uprising", "name": "起义", "text": "对所有单位造成等同于本局对战此前被消灭的波兰单位数的伤害。"}
 {"id": "iron_division", "name": "钢铁师", "text": "守护友方回合开始时，抽 1 张牌。第三次后，消灭本单位。"}
@@ -1642,31 +1642,31 @@
 {"id": "act_on_the_intel", "name": "见机行事", "text": "情报 3对 1 个敌方目标造成等同于敌方明牌数量的伤害。"}
 {"id": "orp_general_haller", "name": "ORP 哈勒将军号", "text": "情报 1将 1 个单位和其相邻单位转换为“溃军”。"}
 {"id": "t26_fi", "name": "T-26 FI", "text": "对抗攻击力更高的单位时，具有 +2 攻击力。"}
-{"id": "strike_from_the_woods", "name": "林间袭击", "text": "压制 1 个单位。将 1 个“游击队员”加入支援阵线。"}
+{"id": "strike_from_the_woods", "name": "林间袭击", "text": "压制 1 个单位。召集 1 个“游击队员”。"}
 {"id": "sissi", "name": "游击队员（衍生物）", "text": "消灭受到本单位对战伤害的单位。"}
-{"id": "ski_troops", "name": "滑雪部队", "text": "敌方单位部署时，将其抑制，然后将 1 个“游击队员”加入支援阵线。"}
+{"id": "ski_troops", "name": "滑雪部队", "text": "敌方单位部署时，将其抑制，然后召集 1 个“游击队员”。"}
 {"id": "light_detachment_15", "name": "第 15 轻步兵支队", "text": "守护攻击力更高的单位部署时，本单位获得 +1 攻击力。"}
-{"id": "heartland_defense", "name": "腹地防御", "text": "友方总部受到伤害时，将 1 个“游击队员”加入支援阵线。使其获得同等的攻击力和防御力。"}
+{"id": "heartland_defense", "name": "腹地防御", "text": "友方总部受到伤害时，召集 1 个“游击队员”。使其获得同等的攻击力和防御力。"}
 {"id": "scrap_metal", "name": "金属废料", "text": "选择并弃 1 张单位以抽 1 张牌。若是被收缴单位，获得 4 个指挥点。"}
-{"id": "dark_deeds", "name": "阴谋", "text": "将 1 个“游击队员”加入支援阵线。抽 1 张牌。下个友方回合结束时，将其弃掉。"}
+{"id": "dark_deeds", "name": "阴谋", "text": "召集 1 个“游击队员”。抽 1 张牌。下个友方回合结束时，将其弃掉。"}
 {"id": "pak_36_fi", "name": "Pak 36 反坦克炮 FI", "text": "本单位攻击时，随机对 1 个敌方目标造成 1 点伤害。"}
 {"id": "breaking_point", "name": "临界点", "text": "消灭 1 个被抑制或被压制的单位。"}
 {"id": "go_time", "name": "出击时刻", "text": "使 2 个单位获得 +1+1 和 -1 行动花费。回合结束时，若在手中，加入卡组并抽 1 张牌。"}
-{"id": "cold_trap", "name": "极寒陷阱", "text": "敌方单位攻击时，加入 1 张“游击队员”，使其成为攻击目标。"}
+{"id": "cold_trap", "name": "极寒陷阱", "text": "敌方单位攻击时，召集 1 个“游击队员”，使其成为攻击目标。"}
 {"id": "through_the_ice", "name": "步履薄冰", "text": "对 1 个单位和其他同名单位造成2 点伤害。"}
 {"id": "lotta_svrd", "name": "洛塔组织", "text": "使所有友方单位获得 +1 防御力和 -1 行动花费。"}
 {"id": "fokker_d_xxi", "name": "福克 D.XXI", "text": "部署：抑制 1 个敌方单位。"}
 {"id": "i_stridsgruppen", "name": "第 1 战斗群", "text": "收缴对抗攻击力更高的单位时，具有+2 攻击力。"}
-{"id": "sissiosasto_5_d", "name": "第 5 师独立游击支队", "text": "守护敌方单位加入、部署或被消灭时，获得 +1+1。"}
+{"id": "sissiosasto_5_d", "name": "第 5 师独立游击支队", "text": "守护敌方单位部署、召集或被消灭时，获得 +1+1。"}
 {"id": "molotov_cocktail", "name": "莫洛托夫鸡尾酒", "text": "造成 2 点伤害。敌方随机弃 1 张牌。友方回合结束时，弃掉此牌。"}
 {"id": "fiat_g_50_fi", "name": "菲亚特 G.50 FI", "text": "对抗攻击力更高的单位时，具有 +3 攻击力。"}
-{"id": "salpa_line", "name": "萨尔帕防线", "text": "将 1 个“游击队员”加入支援阵线，使所有友方“游击队员”获得+3 防御力。"}
+{"id": "salpa_line", "name": "萨尔帕防线", "text": "召集 1 个“游击队员”，使所有友方“游击队员”获得 +3 防御力。"}
 {"id": "friendly_fire", "name": "误伤", "text": "敌方单位攻击时，随机将攻击伤害转移至 1 个其他敌方目标。"}
 {"id": "me_bf_109_g_fi", "name": "Bf 109 G FI", "text": "本单位攻击敌方总部时，从敌方卡组抽 1 张牌。回合结束时，将其弃掉。"}
 {"id": "sturmi", "name": "三号突击炮 FI", "text": "冲击敌方指向或攻击本单位时，+2 花费。"}
-{"id": "order_of_the_day", "name": "动员令", "text": "将 2 个“游击队员”加入支援阵线。使所有友方“游击队员”获得：“敌方指向或攻击本单位时，+1 花费。”"}
+{"id": "order_of_the_day", "name": "动员令", "text": "召集 2 个“游击队员”。使所有友方“游击队员”获得：“敌方指向或攻击本单位时，+1 花费。”"}
 {"id": "blenheim_mk_iv_fi", "name": "布伦亨 Mk IV FI", "text": "闪击友方芬兰单位攻击时，抽 1 张牌。回合结束时，将其弃掉。"}
-{"id": "uusimaa_regiment", "name": "新地团", "text": "友方“游击队员”对总部造成的伤害 +4。友方回合结束时，将 1 个“游击队员”加入同一阵线。"}
+{"id": "uusimaa_regiment", "name": "新地团", "text": "友方“游击队员”对总部造成的伤害 +4。友方回合结束时，将 1 个“游击队员”召集至同一阵线。"}
 {"id": "infantry_regiment_11", "name": "第 11 步兵团", "text": "收缴"}
 {"id": "infantry_regiment_23", "name": "第 23 步兵团", "text": "守护,冲击攻击攻击力更高的单位时，获得 3 个指挥点。"}
 {"id": "infantry_regiment_25", "name": "第 25 步兵团", "text": "守护,冲击对战词条数不小于 2 的友方单位攻击时，使友方总部获得 +2 防御力。"}
@@ -1676,16 +1676,16 @@
 {"id": "sisu", "name": "西苏精神", "text": "友方总部受到伤害时，改为由敌方总部承受。"}
 {"id": "decoy_tactics", "name": "诱饵战术", "text": "使 1 个单位获得伏击和冲击，且：“被敌方指向或攻击时，敌方随机弃 1 张牌。”"}
 {"id": "depot_raid", "name": "劫营", "text": "将 1 个敌方单位返回手牌。将 1张被收缴的复制加入友方手牌。"}
-{"id": "frozen_assets", "name": "强制冻结", "text": "将 1 个“游击队员”加入 1 个友方单位相邻处。使其具有闪击和收缴。"}
+{"id": "frozen_assets", "name": "强制冻结", "text": "将 1 个“游击队员”召集至 1 个友方单位相邻处。使其获得闪击和收缴。"}
 {"id": "white_guard", "name": "白卫队", "text": "闪击,守护消灭受到本单位对战伤害的单位。"}
-{"id": "the_white_death", "name": "白色死神", "text": "抑制所有敌方单位。将 1 个具有闪击的“游击队员”加入支援阵线。"}
-{"id": "jger_battalion_2", "name": "第 2 猎兵营", "text": "伏击,守护部署：将 1 张“游击队员”加入支援阵线。"}
+{"id": "the_white_death", "name": "白色死神", "text": "抑制所有敌方单位。召集 1 个“游击队员”，使其获得闪击。"}
+{"id": "jger_battalion_2", "name": "第 2 猎兵营", "text": "伏击,守护部署：召集 1 个“游击队员”。"}
 {"id": "detached_battalion_4", "name": "第 4 独立大队", "text": "烟幕,收缴部署：消灭 1 个花费不大于 2 的敌方单位。"}
 {"id": "infantry_regiment_61", "name": "第 61 步兵团", "text": "收缴友方被收缴单位部署时，使其获得 +3+3。"}
 {"id": "coastal_battalion_7", "name": "第 7 海岸步兵营", "text": "伏击,闪击友方单位部署时，其每具有 1 个对战词条，使其获得一次 +1+1。"}
 {"id": "infantry_regiment_13", "name": "第 13 步兵团", "text": "守护部署：每有 1 个敌方单位，获得一次 +1+1。"}
 {"id": "infantry_regiment_2", "name": "第 2 步兵团", "text": "守护,收缴友方被收缴单位消灭受到其伤害的单位。"}
-{"id": "infantry_regiment_56", "name": "第 56 步兵团", "text": "闪击,冲击部署：将 1 个“游击队员”加入支援阵线，使友方“游击队员”获得 +3+3。"}
+{"id": "infantry_regiment_56", "name": "第 56 步兵团", "text": "闪击,冲击部署：召集 1 个“游击队员”，使友方“游击队员”获得 +3+3。"}
 {"id": "prolonged_siege", "name": "长久围困", "text": "抽 4 张牌。下个友方回合结束时，将其弃掉。"}
 {"id": "motti_tactic", "name": "柴堆战术", "text": "消灭 1 个单位。将 1 张此单位的复制加入手中。"}
 {"id": "hmas_warramunga", "name": "HMAS 瓦拉孟加号", "text": "选择 1 张手牌。将其移至最左侧。若是澳新军团牌，使其获得-1 花费。"}

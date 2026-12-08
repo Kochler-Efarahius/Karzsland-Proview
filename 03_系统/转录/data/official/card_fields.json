@@ -153,7 +153,7 @@
   "importCode": "jK",
   "pool": "活跃",
   "english": "KING TIGER",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -175,7 +175,12 @@
    "友方单位",
    "自身"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 12,
+  "rarity": "金卡",
+  "act": 4,
+  "atk": 10,
+  "defense": 10
  },
  "12k_血与铁_德国_金卡_坦克_单位_鼠式坦克_重甲3_部署_12-4-12-10.jpg": {
   "officialId": "maus",
@@ -456,7 +461,7 @@
   "importCode": "qi",
   "pool": "预备",
   "english": "PANZER I DAK",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -477,7 +482,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 1,
+  "rarity": "铁卡",
+  "act": 1,
+  "atk": 2,
+  "defense": 1
  },
  "1k_军团_德国_铁卡_指令_乘虚而入.jpg": {
   "officialId": "through_the_breach",
@@ -1020,7 +1030,7 @@
   "importCode": "wM",
   "pool": "活跃",
   "english": "TACTICAL RETREAT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -1033,17 +1043,17 @@
   "relationSource": "",
   "cardName": "暂避锋芒",
   "triggers": [
-   "攻击",
-   "被攻击"
+   "其他"
   ],
   "effects": [
-   "伤害",
    "移动"
   ],
   "targets": [
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 1,
+  "rarity": "铁卡"
  },
  "1k_战友_德国_铁卡_指令_溃敌.jpg": {
   "officialId": "rout",
@@ -1232,7 +1242,7 @@
   "importCode": "xq",
   "pool": "活跃",
   "english": "18. INFANTRY REGIMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -1253,7 +1263,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 1,
+  "rarity": "铁卡",
+  "act": 1,
+  "atk": 2,
+  "defense": 2
  },
  "1k_军团_德国_铜卡_步兵_单位_第 28 猎兵团_烟幕_1131.jpg": {
   "officialId": "28_jger_regiment",
@@ -1261,7 +1276,7 @@
   "importCode": "i9",
   "pool": "预备",
   "english": "28. JÄGER REGIMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -1282,7 +1297,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 1,
+  "rarity": "铜卡",
+  "act": 1,
+  "atk": 3,
+  "defense": 1
  },
  "1k_基础_德国_铁卡_步兵_单位_第 30 步兵团_闪击_1444.jpg": {
   "officialId": "30_infantry_regiment",
@@ -1559,7 +1579,7 @@
   "importCode": "fR",
   "pool": "预备",
   "english": "Pz. BEFEHLSWAGEN 35t",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -1581,7 +1601,12 @@
    "友方单位",
    "自身"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "银卡",
+  "act": 1,
+  "atk": 2,
+  "defense": 2
  },
  "2k_军团_德国_金卡_轰炸机_单位_He 115_闪击_2112.jpg": {
   "officialId": "heinkel_he_115",
@@ -1887,7 +1912,7 @@
   "importCode": "36",
   "pool": "预备",
   "english": "MISSING",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -1908,7 +1933,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "银卡"
  },
  "2k_澳新风暴_德国_银卡_指令_夺取目标.jpg": {
   "officialId": "claim_objective",
@@ -2359,7 +2386,7 @@
   "importCode": "xy",
   "pool": "活跃",
   "english": "36. KRADSCHÜTZEN",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -2381,7 +2408,12 @@
   "targets": [
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "银卡",
+  "act": 1,
+  "atk": 1,
+  "defense": 4
  },
  "2k_战友_德国_铁卡_步兵_单位_第 50 步兵团_无_2132.jpg": {
   "officialId": "50_infantry_regiment",
@@ -2389,7 +2421,7 @@
   "importCode": "lV",
   "pool": "活跃",
   "english": "50. INFANTRY REGIMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -2412,7 +2444,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "铁卡",
+  "act": 1,
+  "atk": 3,
+  "defense": 2
  },
  "2k_基础_德国_铁卡_步兵_单位_第 59 装甲掷弹兵团_无_2133.jpg": {
   "officialId": "59_panzergrenadier",
@@ -3377,7 +3414,7 @@
   "importCode": "2Y",
   "pool": "活跃",
   "english": "ENCIRCLEMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -3398,7 +3435,9 @@
   "targets": [
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "银卡"
  },
  "3k_澳新风暴_德国_金卡_指令_反击.jpg": {
   "officialId": "counterattack",
@@ -3437,7 +3476,7 @@
   "importCode": "jg",
   "pool": "活跃",
   "english": "ENVELOP",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -3458,7 +3497,9 @@
   "targets": [
    "全体"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "金卡"
  },
  "3k_忠诚_德国_铜卡_坦克_单位_喷火坦克_部署_3243.jpg": {
   "officialId": "flammpanzer",
@@ -3894,7 +3935,7 @@
   "importCode": "nx",
   "pool": "预备",
   "english": "13. GEBIRGSJÄGER",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -3915,7 +3956,12 @@
   "targets": [
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "铁卡",
+  "act": 1,
+  "atk": 2,
+  "defense": 3
  },
  "3k_军团_德国_铁卡_步兵_单位_第 136 山地猎兵团_山地_3143.jpg": {
   "officialId": "136_gebirgsjger",
@@ -3952,7 +3998,7 @@
   "importCode": "za",
   "pool": "活跃",
   "english": "3. PANZERGRENADIER",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -3974,7 +4020,12 @@
    "友方单位",
    "自身"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "铜卡",
+  "act": 1,
+  "atk": 3,
+  "defense": 3
  },
  "3k_血与铁_德国_铁卡_步兵_单位_第 304 装甲掷弹兵团_闪击_部署_3133.jpg": {
   "officialId": "304_panzergrenadier",
@@ -4041,7 +4092,7 @@
   "importCode": "oV",
   "pool": "预备",
   "english": "342. FÜSILIERS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -4062,7 +4113,12 @@
   "targets": [
    "全体"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "铁卡",
+  "act": 1,
+  "atk": 3,
+  "defense": 4
  },
  "3k_战友_德国_铜卡_步兵_单位_第 39 装甲掷弹兵团_部署_3143.jpg": {
   "officialId": "39_panzergrenadier",
@@ -5270,7 +5326,7 @@
   "importCode": "lM",
   "pool": "预备",
   "english": "MOMENTUM",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -5293,7 +5349,9 @@
   "targets": [
    "敌方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "铁卡"
  },
  "4k_基础_德国_铜卡_指令_空中男爵.jpg": {
   "officialId": "sky_barons",
@@ -5362,7 +5420,7 @@
   "importCode": "ny",
   "pool": "预备",
   "english": "139. GEBIRGSJÄGER",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -5385,7 +5443,12 @@
    "敌方单位",
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "银卡",
+  "act": 1,
+  "atk": 3,
+  "defense": 4
  },
  "4k_澳新风暴_德国_金卡_步兵_单位_第 182 国土防卫团_无_4146.jpg": {
   "officialId": "182_landwehr",
@@ -5453,7 +5516,7 @@
   "importCode": "3R",
   "pool": "预备",
   "english": "25. PANZERGRENADIER",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -5474,7 +5537,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "铁卡",
+  "act": 1,
+  "atk": 4,
+  "defense": 6
  },
  "4k_国土阵线_德国_银卡_步兵_单位_第 40 装甲掷弹兵团_闪击_协力_部署_4133.jpg": {
   "officialId": "40_panzergrenadier",
@@ -5602,7 +5670,7 @@
   "importCode": "wB",
   "pool": "活跃",
   "english": "SECOND FRONT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -5623,7 +5691,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "铁卡"
  },
  "4k_海战_德国_铜卡_指令_美好时光.jpg": {
   "officialId": "happy_time",
@@ -6233,7 +6303,7 @@
   "importCode": "4m",
   "pool": "活跃",
   "english": "PANTHER A",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -6254,7 +6324,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 5,
+  "rarity": "银卡",
+  "act": 2,
+  "atk": 5,
+  "defense": 5
  },
  "5k_基础_德国_银卡_坦克_单位_豹式坦克 G 型_重甲1_5365.jpg": {
   "officialId": "panther_g",
@@ -6320,7 +6395,7 @@
   "importCode": "oO",
   "pool": "预备",
   "english": "A BRIDGE TOO FAR",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -6344,7 +6419,9 @@
    "全体",
    "敌方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 5,
+  "rarity": "银卡"
  },
  "5k_忠诚_德国_铜卡_火炮_单位_野蜂式自行火炮_部署_5224.jpg": {
   "officialId": "hummel",
@@ -6651,7 +6728,7 @@
   "importCode": "nA",
   "pool": "预备",
   "english": "MOUNTAIN OFFENSIVE",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -6672,7 +6749,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 6,
+  "rarity": "银卡"
  },
  "6k_战区_德国_金卡_指令_扩大优势.jpg": {
   "officialId": "exploit_the_gap",
@@ -6772,7 +6851,7 @@
   "importCode": "tv",
   "pool": "活跃",
   "english": "108. PANZERGRENADIER",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -6795,7 +6874,12 @@
   "targets": [
    "敌方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 7,
+  "rarity": "铜卡",
+  "act": 1,
+  "atk": 5,
+  "defense": 6
  },
  "6k_冬季战争_德国_铁卡_指令_集中攻击.jpg": {
   "officialId": "focused_attack",
@@ -7221,7 +7305,7 @@
   "importCode": "4o",
   "pool": "预备",
   "english": "PANZERZUG 61 BP42",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -7244,7 +7328,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 9,
+  "rarity": "金卡",
+  "act": 5,
+  "atk": 5,
+  "defense": 9
  },
  "9k_基础_德国_金卡_战斗机_单位_Me 262 A 飞燕_部署_9375.jpg": {
   "officialId": "me_262a_schwalbe",
@@ -7343,7 +7432,7 @@
   "importCode": "0C",
   "pool": "预备",
   "english": "UNEXPECTED RESISTANCE",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -7365,7 +7454,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 0,
+  "rarity": "铁卡"
  },
  "0k_突破_英国_铁卡_反制_规避动作.jpg": {
   "officialId": "evasive_action",
@@ -8747,7 +8838,7 @@
   "importCode": "pN",
   "pool": "预备",
   "english": "ENTANGLEMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -8772,7 +8863,9 @@
   "targets": [
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 1,
+  "rarity": "铁卡"
  },
  "2k_基础_英国_铁卡_火炮_单位_2 磅炮_无_2012.jpg": {
   "officialId": "2_pounder",
@@ -9308,7 +9401,7 @@
   "importCode": "pP",
   "pool": "预备",
   "english": "ECHELON",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -9332,7 +9425,9 @@
    "友方单位",
    "自身"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "铜卡"
  },
  "2k_军团_英国_铁卡_指令_横扫千军.jpg": {
   "officialId": "overrun",
@@ -9518,7 +9613,7 @@
   "importCode": "ld",
   "pool": "活跃",
   "english": "OXFORD",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -9539,7 +9634,12 @@
   "targets": [
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "金卡",
+  "act": 1,
+  "atk": 1,
+  "defense": 3
  },
  "2k_战友_英国_银卡_轰炸机_单位_牛羚_无_2112.jpg": {
   "officialId": "vildebeest",
@@ -9907,7 +10007,7 @@
   "importCode": "hQ",
   "pool": "预备",
   "english": "EMERGENCY MEASURES",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -9928,7 +10028,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "铁卡"
  },
  "2k_冬季战争_英国_银卡_步兵_单位_苏丹防卫军_无_2114.jpg": {
   "officialId": "sdf",
@@ -10144,7 +10246,7 @@
   "importCode": "0r",
   "pool": "活跃",
   "english": "RADAR ALERT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -10165,7 +10267,9 @@
   "targets": [
    "敌方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "银卡"
  },
  "2k_基础_英国_银卡_轰炸机_单位_青花鱼 Mk I_部署_压制_2112.jpg": {
   "officialId": "albacore_mk_i",
@@ -10323,7 +10427,7 @@
   "importCode": "1E",
   "pool": "预备",
   "english": "QF 40mm Mk III",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -10347,7 +10451,12 @@
    "友方单位",
    "自身"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "铁卡",
+  "act": 1,
+  "atk": 1,
+  "defense": 2
  },
  "3k_基础_英国_铁卡_火炮_单位_6 磅炮_无_3121.jpg": {
   "officialId": "6_pounder",
@@ -10384,7 +10493,7 @@
   "importCode": "0h",
   "pool": "活跃",
   "english": "HMS ILLUSTRIOUS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -10407,7 +10516,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "金卡"
  },
  "3k_基础_英国_铁卡_指令_HX 175 护航队.jpg": {
   "officialId": "convoy_hx_175",
@@ -10714,7 +10825,7 @@
   "importCode": "04",
   "pool": "活跃",
   "english": "ATLANTIC CONVOY",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -10733,9 +10844,11 @@
    "其他"
   ],
   "targets": [
-   "手牌"
+   "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "银卡"
  },
  "3k_冬季战争_英国_铁卡_步兵_单位_威尔奇团_奋战_3134.jpg": {
   "officialId": "welch_regiment",
@@ -10833,7 +10946,7 @@
   "importCode": "pO",
   "pool": "预备",
   "english": "DESERT DUST",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -10856,7 +10969,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "金卡"
  },
  "3k_血与铁_英国_金卡_步兵_单位_游骑兵营_奋战_3125.jpg": {
   "officialId": "the_rangers",
@@ -11110,7 +11225,7 @@
   "importCode": "gp",
   "pool": "预备",
   "english": "AIRDROP",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -11133,7 +11248,9 @@
   "targets": [
    "敌方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "铁卡"
  },
  "3k_秘密行动_英国_铜卡_步兵_单位_第 15 侦察团_部署_守护_3133.jpg": {
   "officialId": "15th_recce",
@@ -11259,7 +11376,7 @@
   "importCode": "ot",
   "pool": "活跃",
   "english": "FIRST RESPONDERS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -11282,7 +11399,9 @@
   "targets": [
    "敌方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "铁卡"
  },
  "3k_国土阵线_英国_银卡_步兵_单位_英王非洲步枪兵团_部署_协力_3144.jpg": {
   "officialId": "kings_african_rifles",
@@ -11468,7 +11587,7 @@
   "importCode": "1b",
   "pool": "活跃",
   "english": "ARGYLLSHIRE HIGHLANDERS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -11487,9 +11606,15 @@
    "增益"
   ],
   "targets": [
-   "友方单位"
+   "友方单位",
+   "自身"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "铜卡",
+  "act": 1,
+  "atk": 1,
+  "defense": 6
  },
  "3k_基础_英国_铁卡_战斗机_单位_飓风 Mk I_闪击_3232.jpg": {
   "officialId": "hurricane_mk_i",
@@ -12004,7 +12129,7 @@
   "importCode": "0q",
   "pool": "活跃",
   "english": "NIGHT RAID",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -12027,7 +12152,9 @@
   "targets": [
    "牌堆"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "银卡"
  },
  "4k_突破_英国_铜卡_坦克_单位_巡航坦克 Mk III_钳击_4125.jpg": {
   "officialId": "cruiser_mk_iii",
@@ -12153,7 +12280,7 @@
   "importCode": "lp",
   "pool": "预备",
   "english": "STRONG BOND",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -12174,7 +12301,9 @@
   "targets": [
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "铁卡"
  },
  "4k_基础_英国_银卡_指令_日间轰炸.jpg": {
   "officialId": "daylight_bombing",
@@ -13352,7 +13481,7 @@
   "importCode": "rd",
   "pool": "预备",
   "english": "SLASHERS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -13375,7 +13504,12 @@
   "targets": [
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 5,
+  "rarity": "银卡",
+  "act": 1,
+  "atk": 2,
+  "defense": 7
  },
  "5k_忠诚_英国_金卡_步兵_单位_第 43 突击队_伏击_奋战_5233.jpg": {
   "officialId": "no_43_commando",
@@ -13591,7 +13725,7 @@
   "importCode": "lt",
   "pool": "预备",
   "english": "HMS HERMES",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -13614,7 +13748,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 6,
+  "rarity": "铜卡"
  },
  "6k_冬季战争_英国_铜卡_轰炸机_单位_RAF 米切尔_守护_收缴_6364.jpg": {
   "officialId": "raf_mitchell",
@@ -13651,7 +13787,7 @@
   "importCode": "yP",
   "pool": "活跃",
   "english": "AREA BOMBARDMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -13674,7 +13810,9 @@
   "targets": [
    "牌堆"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 6,
+  "rarity": "铁卡"
  },
  "6k_国土阵线_英国_铁卡_指令_参谋长联席会议.jpg": {
   "officialId": "combined_chiefs_of_staff",
@@ -13829,7 +13967,7 @@
   "importCode": "1N",
   "pool": "预备",
   "english": "STIRLING Mk I S3",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -13852,7 +13990,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 6,
+  "rarity": "银卡",
+  "act": 2,
+  "atk": 6,
+  "defense": 4
  },
  "6k_澳新风暴_英国_银卡_轰炸机_单位_斯特林 Mk III_闪击_部署_6255.jpg": {
   "officialId": "stirling_mk_iii",
@@ -13954,7 +14097,7 @@
   "importCode": "ov",
   "pool": "预备",
   "english": "COMMANDO RAID",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -13977,7 +14120,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 6,
+  "rarity": "铜卡"
  },
  "6k_海战_英国_铁卡_步兵_单位_舍伍德森林人团_守护_部署_6156.jpg": {
   "officialId": "sherwood_foresters",
@@ -17771,7 +17916,7 @@
   "importCode": "7c",
   "pool": "预备",
   "english": "AICHI D3A-1",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -17794,7 +17939,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "银卡",
+  "act": 1,
+  "atk": 2,
+  "defense": 2
  },
  "3k_基础_日本_铜卡_轰炸机_单位_D3A2 九九舰爆_烟幕_3232.jpg": {
   "officialId": "aichi_d3a2",
@@ -17894,7 +18044,7 @@
   "importCode": "tK",
   "pool": "活跃",
   "english": "YOKOSUKA E14Y",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -17914,13 +18064,17 @@
    "部署"
   ],
   "effects": [
-   "抽牌",
-   "资源"
+   "其他"
   ],
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "铜卡",
+  "act": 1,
+  "atk": 2,
+  "defense": 2
  },
  "3k_秘密行动_日本_铁卡_战斗机_单位_E7K 九四水侦_隐蔽_揭示_3012.jpg": {
   "officialId": "kawanishi_e7k",
@@ -18254,7 +18408,7 @@
   "importCode": "66",
   "pool": "活跃",
   "english": "SCOUTING PARTY",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -18277,7 +18431,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "银卡"
  },
  "3k_基础_日本_铜卡_坦克_单位_八九式中战车_无_3132.jpg": {
   "officialId": "type_89_chiro",
@@ -18401,7 +18557,7 @@
   "importCode": "zm",
   "pool": "活跃",
   "english": "CRUISER SCOUTS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -18421,13 +18577,14 @@
    "其他"
   ],
   "effects": [
-   "压制",
-   "资源"
+   "压制"
   ],
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "铁卡"
  },
  "3k_忠诚_日本_银卡_步兵_单位_布干维尔守备队_伏击_3153.jpg": {
   "officialId": "kagoshima_regiment",
@@ -18619,7 +18776,7 @@
   "importCode": "lf",
   "pool": "预备",
   "english": "AUDACITY",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -18640,7 +18797,9 @@
   "targets": [
    "敌方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "金卡"
  },
  "3k_基础_日本_金卡_指令_最后的仪式.jpg": {
   "officialId": "last_rites",
@@ -18797,7 +18956,7 @@
   "importCode": "qD",
   "pool": "预备",
   "english": "77th REGIMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -18820,7 +18979,12 @@
   "targets": [
    "自身"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "银卡",
+  "act": 1,
+  "atk": 3,
+  "defense": 4
  },
  "3k_国土阵线_日本_铜卡_步兵_单位_步兵第百五十一联队_冲击_部署_3122.jpg": {
   "officialId": "151st_infantry_regiment",
@@ -19165,7 +19329,7 @@
   "importCode": "zt",
   "pool": "活跃",
   "english": "38th INDEPENDENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -19189,7 +19353,12 @@
    "友方单位",
    "自身"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "铁卡",
+  "act": 0,
+  "atk": 3,
+  "defense": 4
  },
  "3k_基础_日本_铁卡_指令_玉碎.jpg": {
   "officialId": "honor",
@@ -19315,7 +19484,7 @@
   "importCode": "nK",
   "pool": "预备",
   "english": "3rd MAIZURU SNLF",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -19335,9 +19504,15 @@
    "压制"
   ],
   "targets": [
-   "其他"
+   "敌方单位",
+   "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "铜卡",
+  "act": 1,
+  "atk": 2,
+  "defense": 3
  },
  "3k_秘密行动_日本_金卡_指令_航母战.jpg": {
   "officialId": "carrier_battle",
@@ -20545,7 +20720,7 @@
   "importCode": "qt",
   "pool": "预备",
   "english": "EXHAUST ALL OPTIONS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -20566,7 +20741,9 @@
   "targets": [
    "敌方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "金卡"
  },
  "4k_秘密行动_日本_铜卡_指令_虚妄之梦.jpg": {
   "officialId": "one_roof",
@@ -21051,7 +21228,7 @@
   "importCode": "7h",
   "pool": "活跃",
   "english": "TYPE 3 Chi-Nu",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -21074,7 +21251,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 5,
+  "rarity": "铜卡",
+  "act": 2,
+  "atk": 5,
+  "defense": 5
  },
  "5k_突破_日本_铜卡_火炮_单位_九二式野战炮_无_5133.jpg": {
   "officialId": "type_92_105mm_field_gun",
@@ -21111,7 +21293,7 @@
   "importCode": "mc",
   "pool": "预备",
   "english": "KOKURA'S SWORD",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -21132,7 +21314,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 5,
+  "rarity": "金卡",
+  "act": 2,
+  "atk": 6,
+  "defense": 6
  },
  "5k_忠诚_日本_铁卡_步兵_单位_大阪联队_守护_5147.jpg": {
   "officialId": "osaka_regiment",
@@ -21738,7 +21925,7 @@
   "importCode": "5M",
   "pool": "活跃",
   "english": "HOME DEFENSE",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -21762,7 +21949,9 @@
   "targets": [
    "友方总部"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 8,
+  "rarity": "金卡"
  },
  "8k_突破_日本_银卡_指令_潜行突击.jpg": {
   "officialId": "sneak_attack",
@@ -21948,7 +22137,7 @@
   "importCode": "96",
   "pool": "活跃",
   "english": "IOSEF STALIN II",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -21970,9 +22159,14 @@
    "移动"
   ],
   "targets": [
-   "自身"
+   "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 10,
+  "rarity": "金卡",
+  "act": 1,
+  "atk": 8,
+  "defense": 8
  },
  "10k_国土阵线_苏联_金卡_坦克_单位_IS-2 1944 早期型_协力_冲击_重甲2_亡计_守护_10-1-7-7.jpg": {
   "officialId": "is_ii_1944_early",
@@ -21980,7 +22174,7 @@
   "importCode": "ws",
   "pool": "活跃",
   "english": "IS II 1944 EARLY",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -22003,7 +22197,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 10,
+  "rarity": "金卡",
+  "act": 1,
+  "atk": 7,
+  "defense": 7
  },
  "10k_突破_苏联_金卡_指令_小国成员.jpg": {
   "officialId": "minority_recruits",
@@ -22129,7 +22328,7 @@
   "importCode": "mo",
   "pool": "预备",
   "english": "STAND TOGETHER",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -22150,7 +22349,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 1,
+  "rarity": "铁卡"
  },
  "1k_基础_苏联_铁卡_指令_塔曼斯卡亚！.jpg": {
   "officialId": "tamanskaya",
@@ -22307,7 +22508,7 @@
   "importCode": "kK",
   "pool": "预备",
   "english": "HASTY REINFORCEMENTS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -22328,7 +22529,9 @@
   "targets": [
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 1,
+  "rarity": "铁卡"
  },
  "1k_海战_苏联_铜卡_指令_推陈出新.jpg": {
   "officialId": "out_with_the_old",
@@ -22575,7 +22778,7 @@
   "importCode": "8F",
   "pool": "活跃",
   "english": "16th RIFLES",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -22598,7 +22801,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 1,
+  "rarity": "银卡",
+  "act": 1,
+  "atk": 0,
+  "defense": 1
  },
  "1k_基础_苏联_铁卡_步兵_单位_步兵第 321 团_闪击_亡计_1112.jpg": {
   "officialId": "321st_rifle_regiment",
@@ -22606,7 +22814,7 @@
   "importCode": "8H",
   "pool": "预备",
   "english": "321st RIFLE REGIMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -22629,7 +22837,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 1,
+  "rarity": "铁卡",
+  "act": 1,
+  "atk": 1,
+  "defense": 2
  },
  "1k_海战_苏联_铁卡_步兵_单位_步兵第 51 旅_守护_1102.jpg": {
   "officialId": "51st_rifle_brigade",
@@ -23411,7 +23624,7 @@
   "importCode": "89",
   "pool": "活跃",
   "english": "URAL FACTORIES",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -23432,7 +23645,9 @@
   "targets": [
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "铁卡"
  },
  "2k_冬季战争_苏联_铁卡_指令_交战线.jpg": {
   "officialId": "line_of_engagement",
@@ -23440,7 +23655,7 @@
   "importCode": "o1",
   "pool": "活跃",
   "english": "LINE OF ENGAGEMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -23449,7 +23664,9 @@
   "baseCard": "",
   "language": "zh-Hans",
   "fromRelations": [],
-  "toRelations": [],
+  "toRelations": [
+   "轻步兵（衍生物）|light_infantry|衍生物"
+  ],
   "relationSource": "",
   "cardName": "交战线",
   "triggers": [
@@ -23461,7 +23678,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "铁卡"
  },
  "2k_基础_苏联_银卡_战斗机_单位_伊-15 海鸥_亡计_2112.jpg": {
   "officialId": "i15_chaika",
@@ -23469,7 +23688,7 @@
   "importCode": "97",
   "pool": "活跃",
   "english": "I-15 CHAIKA",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -23492,7 +23711,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "银卡",
+  "act": 1,
+  "atk": 1,
+  "defense": 2
  },
  "2k_基础_苏联_铁卡_战斗机_单位_伊-16 毛驴_无_2122.jpg": {
   "officialId": "i16_ishak",
@@ -23951,7 +24175,7 @@
   "importCode": "js",
   "pool": "预备",
   "english": "UPGRADE",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -23972,7 +24196,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "金卡"
  },
  "2k_基础_苏联_银卡_指令_无产者，联合起来！.jpg": {
   "officialId": "workers_unite",
@@ -24010,7 +24236,7 @@
   "importCode": "7S",
   "pool": "活跃",
   "english": "MOBILE DEFENSE",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -24033,7 +24259,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "铜卡"
  },
  "2k_突破_苏联_铜卡_指令_权衡.jpg": {
   "officialId": "lesser_of_two_evils",
@@ -24131,7 +24359,7 @@
   "importCode": "wp",
   "pool": "活跃",
   "english": "199th RIFLE REGIMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -24153,7 +24381,12 @@
    "友方单位",
    "自身"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "铜卡",
+  "act": 1,
+  "atk": 2,
+  "defense": 2
  },
  "2k_突破_苏联_铁卡_步兵_单位_步兵第 456 团_无_2113.jpg": {
   "officialId": "456th_rifle_regiment",
@@ -24639,7 +24872,7 @@
   "importCode": "82",
   "pool": "活跃",
   "english": "RED BANNER",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -24660,7 +24893,9 @@
   "targets": [
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "金卡"
  },
  "2k_世纪大战_苏联_铁卡_指令_苏拉日之门.jpg": {
   "officialId": "surazh_gate",
@@ -24785,7 +25020,7 @@
   "importCode": "86",
   "pool": "预备",
   "english": "SIBERIAN TRANSFER",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -24808,7 +25043,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "金卡"
  },
  "2k_血与铁_苏联_铁卡_指令_车体隐蔽.jpg": {
   "officialId": "hull_down",
@@ -24876,7 +25113,7 @@
   "importCode": "wo",
   "pool": "活跃",
   "english": "178th GUARD RIFLES",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -24899,7 +25136,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "铁卡",
+  "act": 1,
+  "atk": 1,
+  "defense": 4
  },
  "2k_血与铁_苏联_铜卡_步兵_单位_近卫步兵第 190 团_无_2166.jpg": {
   "officialId": "190th_guard_rifles",
@@ -25388,7 +25630,7 @@
   "importCode": "9j",
   "pool": "活跃",
   "english": "P-40B TOMAHAWK",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -25409,7 +25651,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "金卡",
+  "act": 2,
+  "atk": 2,
+  "defense": 3
  },
  "3k_基础_苏联_银卡_火炮_单位_STZ-5 喀秋莎_闪击_3012.jpg": {
   "officialId": "stz5_katyusha",
@@ -25543,7 +25790,7 @@
   "importCode": "ve",
   "pool": "活跃",
   "english": "ILYUSHIN IL-10",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -25565,7 +25812,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "金卡",
+  "act": 1,
+  "atk": 4,
+  "defense": 3
  },
  "3k_基础_苏联_银卡_轰炸机_单位_佩-2_无_3344.jpg": {
   "officialId": "petlyakov_pe2",
@@ -26334,7 +26586,7 @@
   "importCode": "qS",
   "pool": "预备",
   "english": "57th RIFLES",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -26356,7 +26608,12 @@
    "敌方单位",
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "银卡",
+  "act": 1,
+  "atk": 3,
+  "defense": 5
  },
  "3k_国土阵线_苏联_铁卡_步兵_单位_步兵第 573 团_闪击_协力_亡计_3123.jpg": {
   "officialId": "573rd_rifles",
@@ -26364,7 +26621,7 @@
   "importCode": "wr",
   "pool": "活跃",
   "english": "573rd RIFLES",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -26387,7 +26644,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "铁卡",
+  "act": 1,
+  "atk": 2,
+  "defense": 3
  },
  "3k_澳新风暴_苏联_金卡_步兵_单位_步兵第 641 团_闪击_守护_3118.jpg": {
   "officialId": "641st_rifles",
@@ -26702,7 +26964,7 @@
   "importCode": "ps",
   "pool": "预备",
   "english": "38th GUARD RIFLES",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -26712,7 +26974,8 @@
   "language": "zh-Hans",
   "fromRelations": [],
   "toRelations": [
-   "T-34 1942|t34_1942|衍生"
+   "T-34 1942|t34_1942|衍生",
+   "T-34 1942（衍生物）|t34_1942_b|衍生物"
   ],
   "relationSource": "karsenal canCreate/VeteranOf + 人工",
   "cardName": "近卫步兵第 38 团",
@@ -26725,7 +26988,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "铜卡",
+  "act": 1,
+  "atk": 3,
+  "defense": 4
  },
  "3k_基础_苏联_铜卡_指令_铁锤.jpg": {
   "officialId": "the_hammer",
@@ -27547,7 +27815,7 @@
   "importCode": "rh",
   "pool": "活跃",
   "english": "654th RIFLES",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -27557,7 +27825,8 @@
   "language": "zh-Hans",
   "fromRelations": [],
   "toRelations": [
-   "T-70|t70|衍生"
+   "T-70|t70|衍生",
+   "T-70（衍生物）|t70_b|衍生物"
   ],
   "relationSource": "karsenal canCreate/VeteranOf + 人工",
   "cardName": "步兵第 654 团",
@@ -27570,7 +27839,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "铁卡",
+  "act": 1,
+  "atk": 2,
+  "defense": 4
  },
  "4k_忠诚_苏联_铜卡_战斗机_单位_米格-3_无_4244.jpg": {
   "officialId": "mig_3",
@@ -27666,7 +27940,7 @@
   "importCode": "t5",
   "pool": "活跃",
   "english": "312th NOVGOROD",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -27689,7 +27963,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "银卡",
+  "act": 1,
+  "atk": 2,
+  "defense": 7
  },
  "4k_基础_苏联_金卡_步兵_单位_近卫步兵第 1 团_守护_亡计_4135.jpg": {
   "officialId": "1st_rifles",
@@ -27697,7 +27976,7 @@
   "importCode": "8Y",
   "pool": "预备",
   "english": "1st RIFLES",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -27720,7 +27999,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "金卡",
+  "act": 1,
+  "atk": 3,
+  "defense": 5
  },
  "4k_战友_苏联_铁卡_步兵_单位_近卫步兵第 14 团_无_4155.jpg": {
   "officialId": "14th_guard_rifles",
@@ -27788,7 +28072,7 @@
   "importCode": "wz",
   "pool": "活跃",
   "english": "77th GUARDS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -27809,7 +28093,12 @@
   "targets": [
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "铁卡",
+  "act": 1,
+  "atk": 2,
+  "defense": 5
  },
  "4k_海战_苏联_金卡_步兵_单位_近卫海军步兵第 336 旅_部署_4134.jpg": {
   "officialId": "336th_guards_naval",
@@ -27817,7 +28106,7 @@
   "importCode": "t3",
   "pool": "活跃",
   "english": "336th GUARDS NAVAL",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -27838,7 +28127,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "金卡",
+  "act": 1,
+  "atk": 3,
+  "defense": 4
  },
  "4k_军团_苏联_铜卡_步兵_单位_阿穆尔第 214 团_无_4236.jpg": {
   "officialId": "214th_amur",
@@ -27905,7 +28199,7 @@
   "importCode": "91",
   "pool": "活跃",
   "english": "BP-43 ARMORED TRAIN",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -27928,7 +28222,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 5,
+  "rarity": "金卡",
+  "act": 5,
+  "atk": 3,
+  "defense": 7
  },
  "5k_国土阵线_苏联_铜卡_坦克_单位_KV-1S_守护_重甲1_5245.jpg": {
   "officialId": "kv1s",
@@ -28028,7 +28327,7 @@
   "importCode": "o5",
   "pool": "预备",
   "english": "DEPTHS OF WINTER",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -28037,7 +28336,9 @@
   "baseCard": "",
   "language": "zh-Hans",
   "fromRelations": [],
-  "toRelations": [],
+  "toRelations": [
+   "轻步兵（衍生物）|light_infantry|衍生物"
+  ],
   "relationSource": "",
   "cardName": "严冬",
   "triggers": [
@@ -28049,7 +28350,9 @@
   "targets": [
    "全体"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 5,
+  "rarity": "金卡"
  },
  "5k_军团_苏联_银卡_指令_五年计划.jpg": {
   "officialId": "five_year_plan",
@@ -28145,7 +28448,7 @@
   "importCode": "7X",
   "pool": "预备",
   "english": "NO SURRENDER",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -28168,7 +28471,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 5,
+  "rarity": "铜卡"
  },
  "5k_战友_苏联_金卡_指令_博弈.jpg": {
   "officialId": "gambit",
@@ -28176,7 +28481,7 @@
   "importCode": "mq",
   "pool": "预备",
   "english": "GAMBIT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -28195,9 +28500,11 @@
    "其他"
   ],
   "targets": [
-   "手牌"
+   "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 5,
+  "rarity": "金卡"
  },
  "5k_突破_苏联_银卡_步兵_单位_日托米尔第 71 团_伏击_5135.jpg": {
   "officialId": "71st_zhytomyr",
@@ -28388,7 +28695,7 @@
   "importCode": "xn",
   "pool": "活跃",
   "english": "TUPOLEV TB-3",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -28411,7 +28718,12 @@
   "targets": [
    "自身"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 5,
+  "rarity": "银卡",
+  "act": 2,
+  "atk": 3,
+  "defense": 4
  },
  "5k_血与铁_苏联_铜卡_指令_百炼成钢.jpg": {
   "officialId": "iron_victory",
@@ -28450,7 +28762,7 @@
   "importCode": "pn",
   "pool": "预备",
   "english": "COVERT OPERATION",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -28471,7 +28783,9 @@
   "targets": [
    "牌堆"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 5,
+  "rarity": "铁卡"
  },
  "5k_澳新风暴_苏联_金卡_步兵_单位_罗斯拉夫尔第 909 团_守护_5138.jpg": {
   "officialId": "909th_roslavl",
@@ -28657,7 +28971,7 @@
   "importCode": "xk",
   "pool": "活跃",
   "english": "THE PEOPLE'S ARMY",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -28680,7 +28994,9 @@
   "targets": [
    "手牌"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 6,
+  "rarity": "金卡"
  },
  "6k_基础_苏联_金卡_指令_伟大的卫国战争.jpg": {
   "officialId": "great_patriotic_war",
@@ -28807,7 +29123,7 @@
   "importCode": "DZ",
   "pool": "活跃",
   "english": "75th RIFLE REGIMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -28828,7 +29144,12 @@
   "targets": [
    "友方总部"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 6,
+  "rarity": "金卡",
+  "act": 2,
+  "atk": 6,
+  "defense": 7
  },
  "6k_忠诚_苏联_金卡_步兵_单位_海军步兵第 83 旅_伏击_守护_部署_6144.jpg": {
   "officialId": "83rd_naval_brigade",
@@ -28958,7 +29279,7 @@
   "importCode": "8O",
   "pool": "预备",
   "english": "6th AIRBORNE",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -28982,7 +29303,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 6,
+  "rarity": "金卡",
+  "act": 1,
+  "atk": 6,
+  "defense": 8
  },
  "6k_秘密行动_苏联_铜卡_步兵_单位_骑兵第 36 师_部署_闪击_亡计_6133.jpg": {
   "officialId": "36th_cavalry",
@@ -28990,7 +29316,7 @@
   "importCode": "pq",
   "pool": "活跃",
   "english": "36th CAVALRY",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -29013,7 +29339,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 6,
+  "rarity": "铜卡",
+  "act": 1,
+  "atk": 3,
+  "defense": 3
  },
  "7k_忠诚_苏联_银卡_坦克_单位_KV-2_重甲2_7275.jpg": {
   "officialId": "kv2",
@@ -29259,7 +29590,7 @@
   "importCode": "8i",
   "pool": "预备",
   "english": "TRACTOR FACTORIES",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -29269,7 +29600,8 @@
   "language": "zh-Hans",
   "fromRelations": [],
   "toRelations": [
-   "T-34 1942|t34_1942|衍生"
+   "T-34 1942|t34_1942|衍生",
+   "T-34 1942（衍生物）|t34_1942_b|衍生物"
   ],
   "relationSource": "karsenal canCreate/VeteranOf + 人工",
   "cardName": "拖拉机厂",
@@ -29282,7 +29614,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 8,
+  "rarity": "金卡"
  },
  "8k_突破_苏联_铁卡_步兵_单位_步兵第 25 团_守护_8267.jpg": {
   "officialId": "25th_infantry_regiment",
@@ -29290,7 +29624,7 @@
   "importCode": "g9",
   "pool": "活跃",
   "english": "25th INFANTRY REGIMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -29313,7 +29647,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 8,
+  "rarity": "铁卡",
+  "act": 2,
+  "atk": 6,
+  "defense": 7
  },
  "8k_军团_苏联_金卡_步兵_单位_近卫步兵第 272 团_守护_亡计_8266.jpg": {
   "officialId": "272nd_guards",
@@ -29321,7 +29660,7 @@
   "importCode": "iW",
   "pool": "预备",
   "english": "272nd GUARDS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -29344,7 +29683,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 8,
+  "rarity": "金卡",
+  "act": 2,
+  "atk": 6,
+  "defense": 6
  },
  "9k_基础_苏联_金卡_坦克_单位_ISU-152_重甲2_部署_9364.jpg": {
   "officialId": "isu152",
@@ -29381,7 +29725,7 @@
   "importCode": "qL",
   "pool": "预备",
   "english": "FRONT FORMATION",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -29406,7 +29750,9 @@
   "targets": [
    "友方总部"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 9,
+  "rarity": "金卡"
  },
  "9k_突破_苏联_银卡_步兵_单位_近卫步兵第 222 团_守护_钳击_9277.jpg": {
   "officialId": "222nd_guard_rifles",
@@ -29594,7 +29940,7 @@
   "importCode": "jv",
   "pool": "预备",
   "english": "MASS DEPLOYMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -29615,7 +29961,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 10,
+  "rarity": "金卡"
  },
  "15k_忠诚_美国_金卡_轰炸机_单位_B-29超级堡垒_闪击_重甲2_15-4-9-9.jpg": {
   "officialId": "b29_superfortress",
@@ -29655,7 +30003,7 @@
   "importCode": "yt",
   "pool": "活跃",
   "english": "DUCK",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -29680,7 +30028,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 1,
+  "rarity": "铁卡",
+  "act": 1,
+  "atk": 1,
+  "defense": 2
  },
  "1k_秘密行动_美国_铜卡_坦克_单位_M20 侦察车_闪击_部署_亡计_1113.jpg": {
   "officialId": "m20_scout_car",
@@ -30020,7 +30373,7 @@
   "importCode": "pF",
   "pool": "预备",
   "english": "THE DEUCE",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -30041,7 +30394,12 @@
   "targets": [
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 1,
+  "rarity": "铜卡",
+  "act": 2,
+  "atk": 2,
+  "defense": 2
  },
  "1k_海战_美国_银卡_指令_永远忠诚.jpg": {
   "officialId": "semper_fi",
@@ -30325,7 +30683,7 @@
   "importCode": "cr",
   "pool": "活跃",
   "english": "109th COMBAT ENGINEERS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -30346,7 +30704,12 @@
   "targets": [
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 1,
+  "rarity": "银卡",
+  "act": 1,
+  "atk": 1,
+  "defense": 2
  },
  "1k_世纪大战_美国_铁卡_步兵_单位_第 112 步兵团_无_1112.jpg": {
   "officialId": "112th_infantry_regiment",
@@ -30592,7 +30955,7 @@
   "importCode": "qZ",
   "pool": "预备",
   "english": "BOCAGE WARFARE",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -30613,7 +30976,9 @@
   "targets": [
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 1,
+  "rarity": "银卡"
  },
  "1k_军团_美国_银卡_步兵_单位_红魔空降步兵团_闪击_1113.jpg": {
   "officialId": "red_devils",
@@ -30680,7 +31045,7 @@
   "importCode": "bl",
   "pool": "活跃",
   "english": "CARRIER COVER",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -30701,7 +31066,9 @@
   "targets": [
    "全体"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 1,
+  "rarity": "铜卡"
  },
  "1k_血与铁_美国_铁卡_指令_航空兵团运输.jpg": {
   "officialId": "air_corps_ferrying",
@@ -30827,7 +31194,7 @@
   "importCode": "cT",
   "pool": "活跃",
   "english": "F4F-4 WILDCAT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -30850,7 +31217,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "铁卡",
+  "act": 2,
+  "atk": 2,
+  "defense": 3
  },
  "2k_基础_美国_金卡_战斗机_单位_F6F-3 地狱猫_无_2112.jpg": {
   "officialId": "f6f3_hellcat",
@@ -31274,7 +31646,7 @@
   "importCode": "bs",
   "pool": "预备",
   "english": "INDUSTRIAL MIGHT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -31295,7 +31667,9 @@
   "targets": [
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "银卡"
  },
  "2k_国土阵线_美国_铜卡_反制_快速响应.jpg": {
   "officialId": "swift_response",
@@ -31786,7 +32160,7 @@
   "importCode": "da",
   "pool": "活跃",
   "english": "5th INFANTRY REGIMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -31807,7 +32181,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "铁卡",
+  "act": 1,
+  "atk": 2,
+  "defense": 3
  },
  "2k_战区_美国_铜卡_步兵_单位_第 5 陆战团 2 营_烟幕_2132.jpg": {
   "officialId": "25_marines",
@@ -32300,7 +32679,7 @@
   "importCode": "fL",
   "pool": "活跃",
   "english": "C-47 SKYTRAIN",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -32321,7 +32700,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "金卡",
+  "act": 2,
+  "atk": 0,
+  "defense": 4
  },
  "3k_国土阵线_美国_铜卡_战斗机_单位_F6F-5 地狱猫_协力_奋战_3213.jpg": {
   "officialId": "f6f5_hellcat",
@@ -32477,7 +32861,7 @@
   "importCode": "vW",
   "pool": "活跃",
   "english": "M3 LEE",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -32499,7 +32883,12 @@
    "全体",
    "牌堆"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "银卡",
+  "act": 2,
+  "atk": 4,
+  "defense": 4
  },
  "3k_基础_美国_铜卡_坦克_单位_M4A3R3 打火机_无_3224.jpg": {
   "officialId": "m4a3r3_zippo",
@@ -33050,7 +33439,7 @@
   "importCode": "DO",
   "pool": "活跃",
   "english": "1st INFANTRY REGIMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -33071,7 +33460,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "铜卡",
+  "act": 3,
+  "atk": 3,
+  "defense": 4
  },
  "3k_冬季战争_美国_银卡_指令_激烈齐射.jpg": {
   "officialId": "vicious_salvo",
@@ -33109,7 +33503,7 @@
   "importCode": "yD",
   "pool": "活跃",
   "english": "WOLFHOUNDS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -33132,7 +33526,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "银卡",
+  "act": 1,
+  "atk": 2,
+  "defense": 3
  },
  "3k_海战_美国_铁卡_指令_空中掩护.jpg": {
   "officialId": "air_cover",
@@ -33140,7 +33539,7 @@
   "importCode": "sG",
   "pool": "活跃",
   "english": "AIR COVER",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -33163,7 +33562,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "铁卡"
  },
  "3k_忠诚_美国_铜卡_步兵_单位_第 1 陆战团_闪击_烟幕_3134.jpg": {
   "officialId": "1st_marines",
@@ -33171,7 +33572,7 @@
   "importCode": "cx",
   "pool": "活跃",
   "english": "1st MARINES",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -33192,7 +33593,12 @@
   "targets": [
    "友方总部"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "铜卡",
+  "act": 1,
+  "atk": 3,
+  "defense": 4
  },
  "3k_秘密行动_美国_铁卡_步兵_单位_第 103 骑兵侦察小队_隐蔽_揭示_3134.jpg": {
   "officialId": "103rd_cavalry_recon",
@@ -34101,7 +34507,7 @@
   "importCode": "u6",
   "pool": "活跃",
   "english": "PB2Y CORONADO",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -34125,7 +34531,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "铜卡",
+  "act": 2,
+  "atk": 2,
+  "defense": 4
  },
  "4k_突破_美国_金卡_轰炸机_单位_PBY 卡特琳娜_无_4234.jpg": {
   "officialId": "pby_catalina",
@@ -34163,7 +34574,7 @@
   "importCode": "DM",
   "pool": "活跃",
   "english": "PARACHUTE ASSAULT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -34186,7 +34597,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "铁卡"
  },
  "4k_血与铁_美国_金卡_指令_地狱之轮.jpg": {
   "officialId": "hell_on_wheels",
@@ -34194,7 +34607,7 @@
   "importCode": "rn",
   "pool": "预备",
   "english": "HELL ON WHEELS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -34216,7 +34629,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "金卡"
  },
  "4k_突破_美国_铁卡_指令_对岸轰炸.jpg": {
   "officialId": "shore_bombardment",
@@ -34762,7 +35177,7 @@
   "importCode": "lg",
   "pool": "活跃",
   "english": "5th RANGERS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -34785,7 +35200,12 @@
   "targets": [
    "自身"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "铜卡",
+  "act": 4,
+  "atk": 4,
+  "defense": 4
  },
  "4k_突破_美国_铜卡_步兵_单位_第 60 步兵团_无_4135.jpg": {
   "officialId": "60th_infantry_regiment",
@@ -34793,7 +35213,7 @@
   "importCode": "h8",
   "pool": "活跃",
   "english": "60th INFANTRY REGIMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -34814,7 +35234,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "铜卡",
+  "act": 1,
+  "atk": 3,
+  "defense": 5
  },
  "4k_血与铁_美国_铜卡_步兵_单位_第 62 装甲步兵团_部署_4144.jpg": {
   "officialId": "62nd_armored_infantry",
@@ -34854,7 +35279,7 @@
   "importCode": "cD",
   "pool": "活跃",
   "english": "7th REGIMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -34875,7 +35300,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "铁卡",
+  "act": 1,
+  "atk": 3,
+  "defense": 6
  },
  "4k_战友_美国_铜卡_步兵_单位_第 8 陆战团_部署_4264.jpg": {
   "officialId": "8th_marines",
@@ -35211,7 +35641,7 @@
   "importCode": "k5",
   "pool": "活跃",
   "english": "M4A2",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -35236,7 +35666,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 5,
+  "rarity": "铜卡",
+  "act": 2,
+  "atk": 4,
+  "defense": 4
  },
  "5k_忠诚_美国_铁卡_火炮_单位_M8 榴弹炮_部署_5223.jpg": {
   "officialId": "m8_howitzer",
@@ -35393,7 +35828,7 @@
   "importCode": "u8",
   "pool": "活跃",
   "english": "USS YORKTOWN",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -35416,7 +35851,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 5,
+  "rarity": "银卡"
  },
  "5k_国土阵线_美国_银卡_指令_三巨头.jpg": {
   "officialId": "the_big_three",
@@ -35454,7 +35891,7 @@
   "importCode": "mD",
   "pool": "预备",
   "english": "MANPOWER",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -35475,7 +35912,9 @@
   "targets": [
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 5,
+  "rarity": "铁卡"
  },
  "5k_忠诚_美国_铁卡_指令_前线补给.jpg": {
   "officialId": "supply_front",
@@ -35940,7 +36379,7 @@
   "importCode": "sx",
   "pool": "活跃",
   "english": "SYKES REGULARS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -35961,7 +36400,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 5,
+  "rarity": "金卡",
+  "act": 1,
+  "atk": 7,
+  "defense": 5
  },
  "5k_基础_美国_金卡_火炮_单位_长腿汤姆_无_5224.jpg": {
   "officialId": "long_tom",
@@ -36091,7 +36535,7 @@
   "importCode": "v6",
   "pool": "活跃",
   "english": "TIGERCAT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -36114,7 +36558,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 6,
+  "rarity": "金卡",
+  "act": 2,
+  "atk": 5,
+  "defense": 5
  },
  "6k_世纪大战_美国_铜卡_战斗机_单位_P-47D-25-RE_部署_6235.jpg": {
   "officialId": "p47d25re",
@@ -36481,7 +36930,7 @@
   "importCode": "v5",
   "pool": "活跃",
   "english": "SCREENING FORCE",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -36491,6 +36940,7 @@
   "language": "zh-Hans",
   "fromRelations": [],
   "toRelations": [
+   "F2A 水牛（衍生物）|brewster_f2a|衍生物",
    "SBD 3 无畏|sbd_3_dauntless|衍生"
   ],
   "relationSource": "karsenal canCreate/VeteranOf + 人工",
@@ -36504,7 +36954,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 7,
+  "rarity": "铜卡"
  },
  "7k_秘密行动_美国_金卡_指令_洋基周刊.jpg": {
   "officialId": "yank",
@@ -36612,7 +37064,7 @@
   "importCode": "mQ",
   "pool": "预备",
   "english": "179th TOMAHAWKS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -36633,9 +37085,14 @@
    "其他"
   ],
   "targets": [
-   "自身"
+   "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 7,
+  "rarity": "银卡",
+  "act": 1,
+  "atk": 4,
+  "defense": 3
  },
  "8k_基础_美国_银卡_轰炸机_单位_B-17 飞行堡垒_重甲1_部署_8355.jpg": {
   "officialId": "b17_flying_fortress",
@@ -36730,7 +37187,7 @@
   "importCode": "bC",
   "pool": "活跃",
   "english": "SEABORNE INVASION",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -36752,7 +37209,9 @@
    "全体",
    "敌方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 8,
+  "rarity": "金卡"
  },
  "8k_突破_美国_铜卡_步兵_单位_第 47 步兵团_无_8244.jpg": {
   "officialId": "47th_infantry_regiment",
@@ -36852,7 +37311,7 @@
   "importCode": "k7",
   "pool": "预备",
   "english": "CHASING SHADOWS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -36873,7 +37332,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 0,
+  "rarity": "铜卡"
  },
  "0k_血与铁_法国_铁卡_步兵_单位_第 13 龙骑兵团_闪击_0012.jpg": {
   "officialId": "13e_dragons",
@@ -37035,7 +37496,7 @@
   "importCode": "rR",
   "pool": "预备",
   "english": "ESCAUT PLAN",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -37056,7 +37517,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 1,
+  "rarity": "铁卡"
  },
  "1k_澳新风暴_法国_银卡_指令_普罗旺斯登陆.jpg": {
   "officialId": "provence_landing",
@@ -37064,7 +37527,7 @@
   "importCode": "yT",
   "pool": "活跃",
   "english": "PROVENCE LANDING",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -37085,7 +37548,9 @@
   "targets": [
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 1,
+  "rarity": "银卡"
  },
  "1k_血与铁_法国_铁卡_步兵_单位_第 152 团_守护_1333.jpg": {
   "officialId": "152e_rgiment",
@@ -37372,7 +37837,7 @@
   "importCode": "yS",
   "pool": "活跃",
   "english": "2e ZOUAVES",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -37393,7 +37858,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "铁卡",
+  "act": 1,
+  "atk": 2,
+  "defense": 3
  },
  "2k_忠诚_法国_铁卡_步兵_单位_第 48 团_动员_2113.jpg": {
   "officialId": "48e_rgiment_dinfanterie",
@@ -38215,7 +38685,7 @@
   "importCode": "gI",
   "pool": "预备",
   "english": "POTEZ 63.11",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -38238,7 +38708,12 @@
    "友方总部",
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "铜卡",
+  "act": 2,
+  "atk": 3,
+  "defense": 3
  },
  "4k_忠诚_法国_银卡_步兵_单位_第 2 旅_动员_守护_4126.jpg": {
   "officialId": "2e_brigade",
@@ -38486,7 +38961,7 @@
   "importCode": "oH",
   "pool": "预备",
   "english": "5e CHASSEURS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -38507,7 +38982,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 5,
+  "rarity": "银卡",
+  "act": 1,
+  "atk": 5,
+  "defense": 5
  },
  "6k_世纪大战_法国_铁卡_步兵_单位_第 43 摩托化步兵团_动员_守护_6145.jpg": {
   "officialId": "43e_rgiment_motoris",
@@ -39509,7 +39989,7 @@
   "importCode": "xS",
   "pool": "活跃",
   "english": "CAPRONI CA.133",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -39531,7 +40011,12 @@
    "友方总部",
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "铜卡",
+  "act": 2,
+  "atk": 2,
+  "defense": 3
  },
  "3k_海战_意大利_铁卡_步兵_单位_圣马可第 1 团_部署_闪击_3144.jpg": {
   "officialId": "1st_san_marco",
@@ -39991,7 +40476,7 @@
   "importCode": "nE",
   "pool": "预备",
   "english": "FIAT BR.20",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -40014,7 +40499,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "银卡",
+  "act": 2,
+  "atk": 2,
+  "defense": 2
  },
  "4k_忠诚_意大利_铜卡_战斗机_单位_菲亚特 G.55_部署_4244.jpg": {
   "officialId": "fiat_g_55",
@@ -40506,7 +40996,7 @@
   "importCode": "iC",
   "pool": "预备",
   "english": "PZL P.7",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -40528,7 +41018,12 @@
    "敌方单位",
    "自身"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 1,
+  "rarity": "铁卡",
+  "act": 1,
+  "atk": 1,
+  "defense": 2
  },
  "1k_军团_波兰_铁卡_坦克_单位_TKS_伏击_情报3_1111.jpg": {
   "officialId": "tks",
@@ -40565,7 +41060,7 @@
   "importCode": "kH",
   "pool": "活跃",
   "english": "HOLD THE LINE",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -40588,7 +41083,9 @@
    "全体",
    "敌方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 1,
+  "rarity": "铁卡"
  },
  "1k_澳新风暴_波兰_铁卡_指令_安德斯军团.jpg": {
   "officialId": "anders_army",
@@ -40772,7 +41269,7 @@
   "importCode": "is",
   "pool": "预备",
   "english": "FIRST TO FIGHT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -40796,7 +41293,9 @@
    "友方单位",
    "自身"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "铜卡"
  },
  "2k_军团_波兰_银卡_轰炸机_单位_巴特尔 Mk I PL_流亡_2112.jpg": {
   "officialId": "battle_mk_i_pl",
@@ -41072,7 +41571,7 @@
   "importCode": "jp",
   "pool": "活跃",
   "english": "74th SILESIAN REGIMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -41093,7 +41592,12 @@
   "targets": [
    "敌方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "铁卡",
+  "act": 1,
+  "atk": 2,
+  "defense": 2
  },
  "2k_战友_波兰_铁卡_指令_迅速响应.jpg": {
   "officialId": "rapid_response",
@@ -41101,7 +41605,7 @@
   "importCode": "mi",
   "pool": "预备",
   "english": "RAPID RESPONSE",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -41124,7 +41628,9 @@
   "targets": [
    "敌方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "铁卡"
  },
  "2k_军团_波兰_银卡_指令_非洲情报局.jpg": {
   "officialId": "agency_africa",
@@ -41251,7 +41757,7 @@
   "importCode": "iE",
   "pool": "预备",
   "english": "37mm BOFORS GUN",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -41272,7 +41778,12 @@
   "targets": [
    "敌方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "铜卡",
+  "act": 1,
+  "atk": 2,
+  "defense": 2
  },
  "3k_秘密行动_波兰_铜卡_战斗机_单位_卢布林 R-XIII_情报1_部署_揭示_隐蔽_3123.jpg": {
   "officialId": "lublin_rxiii",
@@ -41344,7 +41855,7 @@
   "importCode": "ml",
   "pool": "活跃",
   "english": "35th INFANTRY REGIMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -41367,7 +41878,12 @@
    "敌方单位",
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "铜卡",
+  "act": 1,
+  "atk": 1,
+  "defense": 5
  },
  "3k_澳新风暴_波兰_银卡_步兵_单位_第 6 步兵旅_闪击_守护_部署_3345.jpg": {
   "officialId": "6th_infantry_brigade",
@@ -41433,7 +41949,7 @@
   "importCode": "it",
   "pool": "活跃",
   "english": "PLAN WEST",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -41456,7 +41972,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "铁卡"
  },
  "3k_血与铁_波兰_银卡_坦克_单位_达努塔装甲列车_守护_重甲1_闪击_3334.jpg": {
   "officialId": "danuta",
@@ -41464,7 +41982,7 @@
   "importCode": "s0",
   "pool": "活跃",
   "english": "DANUTA",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -41488,7 +42006,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "银卡",
+  "act": 3,
+  "atk": 3,
+  "defense": 4
  },
  "3k_军团_波兰_铁卡_战斗机_单位_飓风 PL_流亡_部署_3233.jpg": {
   "officialId": "hurricane_pl",
@@ -41613,7 +42136,7 @@
   "importCode": "u5",
   "pool": "活跃",
   "english": "3rd CARPATHIAN",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -41636,7 +42159,12 @@
   "targets": [
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "铁卡",
+  "act": 1,
+  "atk": 2,
+  "defense": 4
  },
  "4k_军团_波兰_铜卡_指令_地下国.jpg": {
   "officialId": "underground_state",
@@ -41644,7 +42172,7 @@
   "importCode": "iw",
   "pool": "活跃",
   "english": "UNDERGROUND STATE",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -41667,7 +42195,9 @@
   "targets": [
    "敌方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "铜卡"
  },
  "4k_军团_波兰_银卡_步兵_单位_塔尔努夫第 16 步兵团_无_4246.jpg": {
   "officialId": "16th_tarnow_regiment",
@@ -41675,7 +42205,7 @@
   "importCode": "iD",
   "pool": "活跃",
   "english": "16th TARNOW REGIMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -41698,7 +42228,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "银卡",
+  "act": 2,
+  "atk": 4,
+  "defense": 6
  },
  "4k_军团_波兰_银卡_步兵_单位_扎扎师_闪击_奋战_4125.jpg": {
   "officialId": "zaza_division",
@@ -41736,7 +42271,7 @@
   "importCode": "nT",
   "pool": "预备",
   "english": "HAMMER HOME",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -41758,7 +42293,9 @@
   "targets": [
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "银卡"
  },
  "4k_国土阵线_波兰_铁卡_步兵_单位_步兵第 2 团_流亡_部署_4154.jpg": {
   "officialId": "2nd_infantry_regiment",
@@ -41824,7 +42361,7 @@
   "importCode": "mk",
   "pool": "活跃",
   "english": "YAK 9 PL",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -41845,7 +42382,12 @@
   "targets": [
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "银卡",
+  "act": 2,
+  "atk": 3,
+  "defense": 5
  },
  "5k_血与铁_波兰_铜卡_坦克_单位_M4 萤火虫 PL_流亡_5254.jpg": {
   "officialId": "m4_firefly_pl",
@@ -41884,7 +42426,7 @@
   "importCode": "wP",
   "pool": "活跃",
   "english": "EXILED FORCES",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -41903,9 +42445,11 @@
    "消灭"
   ],
   "targets": [
-   "友方单位"
+   "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 5,
+  "rarity": "铜卡"
  },
  "5k_海战_波兰_银卡_步兵_单位_第 15 狼步兵团_部署_5144.jpg": {
   "officialId": "15th_wolves_regiment",
@@ -42005,7 +42549,7 @@
   "importCode": "iI",
   "pool": "活跃",
   "english": "SPITFIRE Mk V PL",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -42026,7 +42570,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 6,
+  "rarity": "铜卡",
+  "act": 2,
+  "atk": 5,
+  "defense": 6
  },
  "6k_血与铁_波兰_银卡_步兵_单位_第 1 掷弹兵团_流亡_守护_6336.jpg": {
   "officialId": "1st_grenadier_regiment",
@@ -42183,7 +42732,7 @@
   "importCode": "nh",
   "pool": "预备",
   "english": "STRIKE FROM THE WOODS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -42206,7 +42755,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 1,
+  "rarity": "铁卡"
  },
  "1k_澳新风暴_芬兰_铜卡_反制_滑雪部队.jpg": {
   "officialId": "ski_troops",
@@ -42214,7 +42765,7 @@
   "importCode": "DU",
   "pool": "活跃",
   "english": "SKI TROOPS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -42237,7 +42788,9 @@
   "targets": [
    "敌方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 1,
+  "rarity": "铜卡"
  },
  "1k_海战_芬兰_铁卡_步兵_单位_第 15 轻步兵支队_守护_1104.jpg": {
   "officialId": "light_detachment_15",
@@ -42274,7 +42827,7 @@
   "importCode": "sW",
   "pool": "活跃",
   "english": "HEARTLAND DEFENSE",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -42297,7 +42850,9 @@
   "targets": [
    "友方总部"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 1,
+  "rarity": "铜卡"
  },
  "1k_冬季战争_芬兰_铁卡_指令_金属废料.jpg": {
   "officialId": "scrap_metal",
@@ -42335,7 +42890,7 @@
   "importCode": "rM",
   "pool": "活跃",
   "english": "DARK DEEDS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -42358,7 +42913,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 1,
+  "rarity": "铁卡"
  },
  "2k_冬季战争_芬兰_铁卡_火炮_单位_Pak 36 反坦克炮 FI_无_2112.jpg": {
   "officialId": "pak_36_fi",
@@ -42427,7 +42984,7 @@
   "importCode": "no",
   "pool": "活跃",
   "english": "COLD TRAP",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -42450,7 +43007,9 @@
   "targets": [
    "敌方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "银卡"
  },
  "2k_冬季战争_芬兰_铜卡_指令_步履薄冰.jpg": {
   "officialId": "through_the_ice",
@@ -42576,7 +43135,7 @@
   "importCode": "n6",
   "pool": "预备",
   "english": "SISSIOSASTO 5.D",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -42599,7 +43158,12 @@
   "targets": [
    "敌方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "银卡",
+  "act": 1,
+  "atk": 1,
+  "defense": 2
  },
  "2k_血与铁_芬兰_铜卡_指令_莫洛托夫鸡尾酒.jpg": {
   "officialId": "molotov_cocktail",
@@ -42665,7 +43229,7 @@
   "importCode": "yR",
   "pool": "活跃",
   "english": "SALPA LINE",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -42688,7 +43252,9 @@
   "targets": [
    "全体"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "铁卡"
  },
  "2k_秘密行动_芬兰_铁卡_反制_误伤.jpg": {
   "officialId": "friendly_fire",
@@ -42787,7 +43353,7 @@
   "importCode": "q1",
   "pool": "预备",
   "english": "ORDER OF THE DAY",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -42814,7 +43380,9 @@
    "友方单位",
    "自身"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "铁卡"
  },
  "3k_澳新风暴_芬兰_银卡_步兵_单位_新地团_无_3125.jpg": {
   "officialId": "uusimaa_regiment",
@@ -42822,7 +43390,7 @@
   "importCode": "yQ",
   "pool": "活跃",
   "english": "UUSIMAA REGIMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -42846,7 +43414,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "银卡",
+  "act": 1,
+  "atk": 2,
+  "defense": 5
  },
  "3k_冬季战争_芬兰_铁卡_步兵_单位_第 11 步兵团_收缴_3134.jpg": {
   "officialId": "infantry_regiment_11",
@@ -43092,7 +43665,7 @@
   "importCode": "nn",
   "pool": "预备",
   "english": "FROZEN ASSETS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -43115,7 +43688,9 @@
   "targets": [
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "铁卡"
  },
  "4k_国土阵线_芬兰_铜卡_步兵_单位_白卫队_闪击_守护_4144.jpg": {
   "officialId": "white_guard",
@@ -43153,7 +43728,7 @@
   "importCode": "ng",
   "pool": "活跃",
   "english": "THE WHITE DEATH",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -43177,7 +43752,9 @@
    "全体",
    "敌方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "银卡"
  },
  "4k_冬季战争_芬兰_铜卡_步兵_单位_第 2 猎兵营_伏击_守护_4135.jpg": {
   "officialId": "jger_battalion_2",
@@ -43185,7 +43762,7 @@
   "importCode": "n8",
   "pool": "活跃",
   "english": "JÄGER BATTALION 2",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -43208,7 +43785,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 4,
+  "rarity": "铜卡",
+  "act": 1,
+  "atk": 3,
+  "defense": 5
  },
  "4k_冬季战争_芬兰_银卡_步兵_单位_第 4 独立大队_部署_烟幕_收缴_4123.jpg": {
   "officialId": "detached_battalion_4",
@@ -43362,7 +43944,7 @@
   "importCode": "q2",
   "pool": "活跃",
   "english": "INFANTRY REGIMENT 56",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "保留",
   "aliases": [],
   "category": "官方",
@@ -43385,7 +43967,12 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 5,
+  "rarity": "银卡",
+  "act": 1,
+  "atk": 4,
+  "defense": 3
  },
  "5k_血与铁_芬兰_银卡_指令_长久围困.jpg": {
   "officialId": "prolonged_siege",
@@ -44673,7 +45260,7 @@
   "importCode": "zl",
   "pool": "活跃",
   "english": "REGIA MARINA",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "新建",
   "aliases": [],
   "category": "官方",
@@ -44694,7 +45281,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 2,
+  "rarity": "银卡"
  },
  "2k_忠诚_日本_银卡_指令_潜在力量.jpg": {
   "officialId": "elusive_force",
@@ -44914,7 +45503,7 @@
   "importCode": "ic",
   "pool": "预备",
   "english": "DECISIVE DEFENSE",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "新建",
   "aliases": [],
   "category": "官方",
@@ -44938,7 +45527,9 @@
    "友方总部",
    "友方单位"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "银卡"
  },
  "3k_军团_英国_金卡_指令_女子辅助军.jpg": {
   "officialId": "ats",
@@ -45181,7 +45772,7 @@
   "importCode": "yx",
   "pool": "活跃",
   "english": "SURPRISE ENGAGEMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "新建",
   "aliases": [],
   "category": "官方",
@@ -45204,7 +45795,9 @@
    "敌方单位",
    "牌堆"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 5,
+  "rarity": "银卡"
  },
  "5k_战友_美国_银卡_步兵_单位_第 158 蝮蛇步兵团_无_5246.jpg": {
   "officialId": "158th_bushmasters",
@@ -45362,7 +45955,7 @@
   "importCode": "ls",
   "pool": "预备",
   "english": "PARTNERSHIP",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "新建",
   "aliases": [],
   "category": "官方",
@@ -45383,7 +45976,9 @@
   "targets": [
    "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 6,
+  "rarity": "银卡"
  },
  "10k_战友_英国_金卡_指令_恪尽职守.jpg": {
   "officialId": "committed_crew",
@@ -46392,6 +46987,7 @@
    "F4F-4 野猫|f4f4_wildcat|衍生物",
    "PB2Y 科罗纳多|pb2y_coronado|衍生物",
    "USS 约克城号|uss_yorktown|衍生物",
+   "掩护部队|screening_force|衍生物",
    "空中掩护|air_cover|衍生物"
   ],
   "toRelations": [],
@@ -46622,6 +47218,8 @@
   "aliases": [],
   "fromRelations": [
    "BP-43 装甲列车|bp43_armored_train|衍生物",
+   "严冬|depths_of_winter|衍生物",
+   "交战线|line_of_engagement|衍生物",
    "人民军|the_peoples_army|衍生物",
    "决不投降|no_surrender|衍生物",
    "大纵深作战|deep_operation|衍生物",
@@ -47476,7 +48074,8 @@
   "language": "zh-Hans",
   "aliases": [],
   "fromRelations": [
-   "机动防御|mobile_defense|衍生物"
+   "机动防御|mobile_defense|衍生物",
+   "步兵第 654 团|654th_rifles|衍生物"
   ],
   "toRelations": [],
   "relationSource": "karsenal canCreate/VeteranOf + 人工",
@@ -47759,7 +48358,7 @@
   "importCode": "4H",
   "pool": "活跃",
   "english": "361. AFRIKA REGIMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "新建",
   "category": "官方",
   "variant": "无",
@@ -47779,7 +48378,12 @@
   "targets": [
    "敌方总部"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "铁卡",
+  "act": 1,
+  "atk": 3,
+  "defense": 4
  },
  "3k_澳新风暴_苏联_金卡_步兵_单位_步兵第 641 团（老兵）_伏击_守护_3181.jpg": {
   "officialId": "641st_rifles_vet",
@@ -48064,7 +48668,7 @@
   "importCode": "Ao",
   "pool": "活跃",
   "english": "WOLFHOUNDS",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "新建",
   "category": "老兵",
   "variant": "老兵",
@@ -48086,7 +48690,12 @@
   "targets": [
    "全体"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 3,
+  "rarity": "银卡",
+  "act": 1,
+  "atk": 6,
+  "defense": 7
  },
  "4k_战友_苏联_铁卡_步兵_单位_近卫步兵第 14 团（老兵）_守护_4158.jpg": {
   "officialId": "14th_guard_rifles_vet",
@@ -48741,8 +49350,10 @@
   "language": "zh-Hans",
   "aliases": [],
   "fromRelations": [
+   "拖拉机厂|tractor_factories|衍生物",
    "方面军|front_formation|衍生物",
    "西伯利亚转移|siberian_transfer|衍生物",
+   "近卫步兵第 38 团|38th_guard_rifles|衍生物",
    "近卫空降第 6 团|6th_airborne|衍生物"
   ],
   "toRelations": [],
@@ -49526,7 +50137,7 @@
   "importCode": "Ai",
   "pool": "活跃",
   "english": "47th INFANTRY REGIMENT",
-  "version": "官方v54",
+  "version": "官方v55",
   "officialStatus": "新建",
   "category": "老兵",
   "variant": "老兵",
@@ -49546,9 +50157,14 @@
    "其他"
   ],
   "targets": [
-   "自身"
+   "其他"
   ],
-  "tagSource": "规则"
+  "tagSource": "规则",
+  "cost": 8,
+  "rarity": "铜卡",
+  "act": 2,
+  "atk": 8,
+  "defense": 8
  },
  "9k_衍生物_日本_铁卡_指令_高级帝国研发（衍生物）.jpg": {
   "officialId": "advanced_imperial_rd",

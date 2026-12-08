@@ -41,7 +41,7 @@ EXPECT = {
     "veteran": 44,
     "derivative": 89,
     "playable": 1656,
-    "relations": 397,
+    "relations": 403,
     "hqs": 15,
     "tests": 90,
 }

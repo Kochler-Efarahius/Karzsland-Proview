@@ -97,7 +97,7 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertTrue(data["ok"])
         self.assertEqual(data["official"]["cards"], 1745)
-        self.assertEqual(data["official"]["relations"], 397)
+        self.assertEqual(data["official"]["relations"], 403)
         self.assertEqual(data["port"], self.port)
         self.assertIn("backup", data["userDb"])
         self.assertNotIn("path", data["userDb"])
@@ -106,7 +106,7 @@ class ApiTest(unittest.TestCase):
         status, data = self._json("/api/meta")
         self.assertEqual(status, 200)
         self.assertEqual(data["cards"], 1745)
-        self.assertEqual(data["relations"], 397)
+        self.assertEqual(data["relations"], 403)
         self.assertIn("diyCards", data)
         self.assertEqual(len(data["nation"]), 11)
 

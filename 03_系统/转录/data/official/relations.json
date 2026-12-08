@@ -302,6 +302,13 @@
    "targetName": "T-34 1942"
   },
   {
+   "source": "38th_guard_rifles",
+   "target": "t34_1942_b",
+   "type": "衍生物",
+   "sourceName": "近卫步兵第 38 团",
+   "targetName": "T-34 1942（衍生物）"
+  },
+  {
    "source": "392nd_rifles",
    "target": "392nd_rifles_vet",
    "type": "老兵",
@@ -440,6 +447,13 @@
    "type": "衍生",
    "sourceName": "步兵第 654 团",
    "targetName": "T-70"
+  },
+  {
+   "source": "654th_rifles",
+   "target": "t70_b",
+   "type": "衍生物",
+   "sourceName": "步兵第 654 团",
+   "targetName": "T-70（衍生物）"
   },
   {
    "source": "6th_airborne",
@@ -881,6 +895,13 @@
    "type": "衍生物",
    "sourceName": "守卫隘口",
    "targetName": "中立卫兵（衍生物）"
+  },
+  {
+   "source": "depths_of_winter",
+   "target": "light_infantry",
+   "type": "衍生物",
+   "sourceName": "严冬",
+   "targetName": "轻步兵（衍生物）"
   },
   {
    "source": "desert_dust",
@@ -1504,6 +1525,13 @@
    "type": "衍生物",
    "sourceName": "解放",
    "targetName": "抵抗（衍生物）"
+  },
+  {
+   "source": "line_of_engagement",
+   "target": "light_infantry",
+   "type": "衍生物",
+   "sourceName": "交战线",
+   "targetName": "轻步兵（衍生物）"
   },
   {
    "source": "line_of_fire",
@@ -2242,6 +2270,13 @@
   },
   {
    "source": "screening_force",
+   "target": "brewster_f2a",
+   "type": "衍生物",
+   "sourceName": "掩护部队",
+   "targetName": "F2A 水牛（衍生物）"
+  },
+  {
+   "source": "screening_force",
    "target": "sbd_3_dauntless",
    "type": "衍生",
    "sourceName": "掩护部队",
@@ -2519,6 +2554,13 @@
    "type": "衍生",
    "sourceName": "拖拉机厂",
    "targetName": "T-34 1942"
+  },
+  {
+   "source": "tractor_factories",
+   "target": "t34_1942_b",
+   "type": "衍生物",
+   "sourceName": "拖拉机厂",
+   "targetName": "T-34 1942（衍生物）"
   },
   {
    "source": "tropic_lightning",

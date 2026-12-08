@@ -13,7 +13,7 @@ from PIL import Image
 import locations as loc
 import store
 
-EXPECTED = {"cards": 1745, "relations": 397}  # T36（2026-12-09）平衡调整+预备池+衍生物同步
+EXPECTED = {"cards": 1745, "relations": 403}  # T37（2026-12-09）全量对齐官方 v55
 _cache = {}
 
 
