@@ -87,9 +87,14 @@ const undone = await evl("fetch('/api/decks/' + location.hash.split('/')[2]).the
 const undoneTotal = Object.values(undone.counts || {}).reduce((a, b) => a + b, 0);
 check("撤销回退一步", undone.name === '测试卡组 A' && undoneTotal < 2, undone);
 await shot('39-editor-filled');
-await evl("document.querySelector('#btnSaveExit').click()"); await sleep(1800);
-const backHome = await evl("({ hash: location.hash, cards: document.querySelectorAll('[data-deck-card]').length })");
-check("保存退出回卡组库", String(backHome.hash).indexOf('/decks') >= 0, backHome);
+await evl("document.querySelector('#btnSaveExit').click()"); await sleep(1500);
+for (let i = 0; i < 20; i++) { if ((await evl("document.querySelectorAll('[data-deck-card]').length")) > 0) break; await sleep(200); } // 入口页的卡组列表是接口到了才渲染
+const backHome = await evl("({ path: location.pathname, search: location.search, hash: location.hash, cards: document.querySelectorAll('[data-deck-card]').length })");
+// 2026-12-09 规格变更（断言随规格更新）：「保存并退出」的去向从旧卡组库页（app.html#/decks）改为入口页的新卡组库（/?p=decks）。
+// 原断言是 location.hash 含 /decks
+check("保存退出回卡组库（入口页）", backHome.path === "/" && backHome.search === "?p=decks" && !backHome.hash && backHome.cards >= 1, backHome);
+// 下面的克隆 / 高亮 / 设置封面三步断言的是旧卡组库页（app.html#/decks）的实现（它仍可按地址打开），回到那一页再继续
+await send('Page.navigate', { url: 'http://127.0.0.1:8787/app.html#/decks' }); await sleep(1800);
 
 // E. 克隆：展开「测试卡组 A」→ 克隆
 const openTestDeck = async () => { for (let t = 0; t < 15; t++) { const r = await evl("(() => { const cards = [...document.querySelectorAll('[data-deck-card]')]; const mine = cards.find(c => c.querySelector('.kz-dc-name')?.textContent.indexOf('测试卡组 A') >= 0); if (!mine) return 'no'; if (mine.classList.contains('is-open')) return 'open'; mine.click(); return 'clicked'; })()"); if (r === "open") return "open"; await sleep(400); } return "timeout"; };
@@ -109,7 +114,8 @@ check("高亮切换落库", hlBefore !== hlAfter, { before: hlBefore, after: hlA
 await evl("document.querySelector('[data-deck-card].is-open [data-deck-act=\"edit\"]').click()"); await sleep(1800);
 await evl("(() => { const c = document.querySelectorAll('.cand')[1]; if (!c) return 0; c.querySelector('.cand-plus').click(); return 1; })()");
 await sleep(1500);
-await evl("document.querySelector('#btnSaveExit').click()"); await sleep(2500);
+await evl("document.querySelector('#btnSaveExit').click()"); await sleep(1500);
+await send('Page.navigate', { url: 'http://127.0.0.1:8787/app.html#/decks' }); await sleep(1800); // 保存退出同样落到入口页：回到旧卡组库页继续
 await openTestDeck(); await sleep(600);
 await evl("document.querySelector('[data-deck-card].is-open [data-deck-act=\"cover\"]').click()"); await sleep(1200);
 if ((await evl("document.querySelectorAll('.kz-cover-modal .kz-cv-card').length")) < 2) {
