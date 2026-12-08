@@ -1,3 +1,5 @@
+// 打开的是 app.html（旧前端页面）。入口页 / 在 2026-12-08 整改后换成样机代码直接部署的新前端，
+// 这里验证的功能（从卡组卡进「数据分析」）目前只在旧页面里有；新前端由 probe-redesign.mjs 覆盖。
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -14,9 +16,11 @@ const send=(method,params={})=>new Promise((resolve,reject)=>{const mid=++id;pen
 const evl=async(expression)=>{const r=await send("Runtime.evaluate",{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw new Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
 const check=(n,ok,x)=>results.push((ok?"PASS ":"FAIL ")+n+" :: "+JSON.stringify(x));
 await send("Page.enable");await send("Runtime.enable");await send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
-await send("Page.navigate",{url:"http://127.0.0.1:8787/#/decks"});await sleep(1800);
-// 自备卡组：找不到历史「P6」卡组就自建演示卡组（复制若干官方卡），finally 里删除，不依赖用户数据
-const demo=await evl("(async()=>{const t=[...document.querySelectorAll('[data-deck-card]')].find(x=>x.textContent.includes('P6')); if(t){t.click(); return {made:false};} const r=await fetch('/api/decks',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'official',mainNation:'04苏联',allyNation:'05美国'})}).then(x=>x.json()); const items=(await fetch('/api/decks').then(x=>x.json())).items; const src=items.find(x=>x.id!==r.id); const d=src?await fetch('/api/decks/'+src.id).then(x=>x.json()):{cards:[]}; const ids=(d.cards||[]).slice(0,6).map(c=>c.cardId); for(const cid of ids){ await fetch('/api/decks/'+r.id+'/cards',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({cardId:cid,count:2})}); } return {made:true,id:r.id,cards:ids.length};})()");
+await send("Page.navigate",{url:"http://127.0.0.1:8787/app.html#/decks"});await sleep(1800);
+// 自备卡组：找不到历史「P6」卡组就自建演示卡组，finally 里删除并从回收站彻底清掉，不依赖用户数据、不留测试垃圾。
+// 卡从哪来：库里已有别的卡组就抄它前 6 张；一套卡组都没有（空库）就直接取官方卡库的前 6 张苏联可构筑卡——
+// 以前只抄不取，空库时演示卡组是空的，分析页没有目标牌可选，5 项全败
+const demo=await evl("(async()=>{const t=[...document.querySelectorAll('[data-deck-card]')].find(x=>x.textContent.includes('P6')); if(t){t.click(); return {made:false};} const r=await fetch('/api/decks',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'official',mainNation:'04苏联',allyNation:'05美国'})}).then(x=>x.json()); const items=(await fetch('/api/decks').then(x=>x.json())).items; const src=items.find(x=>x.id!==r.id); const d=src?await fetch('/api/decks/'+src.id).then(x=>x.json()):{cards:[]}; const ids=(d.cards||[]).slice(0,6).map(c=>c.cardId); if(!ids.length){const list=await fetch('/api/cards?nation='+encodeURIComponent('04苏联')+'&playable=1').then(x=>x.json()); for(const c of (list.items||[]).filter(c=>c.playable!==false).slice(0,6))ids.push(c.id);} for(const cid of ids){ await fetch('/api/decks/'+r.id+'/cards',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({cardId:cid,count:2})}); } return {made:true,id:r.id,cards:ids.length};})()");
 await sleep(900);
 if (demo.made) {
   // 创建是走 API 的，当前列表 DOM 是旧的：绕行首页强制重渲染列表
@@ -59,7 +63,7 @@ check("放大后改 t* 重算", after.tstar>=1, after);
 await evl("document.querySelector('#anOverlayClose').click()");await sleep(300);
 const shot=await send("Page.captureScreenshot",{format:"png"});mkdirSync(join(process.cwd(),"design","app-shots"),{recursive:true});writeFileSync(join(process.cwd(),"design","app-shots","52-analysis.png"),Buffer.from(shot.data,"base64"));
 } finally {
-if (demo.made) { await evl("fetch('/api/decks/' + '"+demo.id+"', {method:'DELETE'}).then(r=>r.status).catch(e=>0)"); console.log("cleanup demo deck:", demo.id); }
+if (demo.made) { await evl("fetch('/api/decks/' + '"+demo.id+"', {method:'DELETE'}).then(r=>r.status).catch(e=>0)"); await evl("fetch('/api/trash/purge', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'deck',id:'"+demo.id+"'})}).then(r=>r.status).catch(e=>0)"); console.log("cleanup demo deck:", demo.id); }
 }
 console.log(results.join("\n"));console.log("summary: "+results.filter(x=>x.startsWith("PASS")).length+"/"+results.length);
 console.log(problems.length?"PROBLEMS:\n"+problems.join("\n"):"no console errors");

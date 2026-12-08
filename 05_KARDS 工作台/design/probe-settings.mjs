@@ -1,3 +1,5 @@
+// 打开的是 app.html（旧前端页面）。入口页 / 在 2026-12-08 整改后换成样机代码直接部署的新前端，
+// 这里验证的功能（设置页的方案切换 / 精确输入 / 导入导出 / 备份 / 回收站）目前只在旧页面里有；新前端由 probe-redesign.mjs 覆盖。
 // probe-settings.mjs —— 设置页探针（重做版）：外观方案 / 精确数值输入 / 导入导出 / 导出默认 / DIY 上限 / 备份 / 回收站
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -15,7 +17,7 @@ const send=(method,params={})=>new Promise((resolve,reject)=>{const mid=++id;pen
 const evl=async(expression)=>{const r=await send("Runtime.evaluate",{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw new Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
 const check=(n,ok,x)=>results.push((ok?"PASS ":"FAIL ")+n+" :: "+JSON.stringify(x));
 await send("Page.enable");await send("Runtime.enable");await send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
-await send("Page.navigate",{url:"http://127.0.0.1:8787/#/settings"});await sleep(2600);
+await send("Page.navigate",{url:"http://127.0.0.1:8787/app.html#/settings"});await sleep(2600);
 // 快照：结束时恢复，避免污染真实 user.db
 const settingsBefore = await evl("fetch('/api/settings').then(r=>r.json()).then(d=>d.settings)");
 const base=await evl("({page:!!document.querySelector('.kz-settings'),sets:document.querySelectorAll('.kz-set').length,schemes:document.querySelectorAll('.set-scheme').length,stats:document.querySelectorAll('.set-stat-grid [data-stat]').length,io:!!document.querySelector('[data-io]'),ioBtns:document.querySelectorAll('[data-io] .kz-io-btns .btn').length,precise:!!document.querySelector('[data-precise-toggle]'),backups:document.querySelectorAll('.set-backup-row').length})");

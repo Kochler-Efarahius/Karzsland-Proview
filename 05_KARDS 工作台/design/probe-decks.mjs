@@ -1,3 +1,5 @@
+// 打开的是 app.html（旧前端页面）。入口页 / 在 2026-12-08 整改后换成样机代码直接部署的新前端，
+// 这里验证的功能（卡组库的新建浮层两步选国 / 展开操作 / 设置封面落库 / 克隆 / 高亮）目前只在旧页面里有；新前端由 probe-redesign.mjs 覆盖。
 // probe-decks.mjs —— 卡组库重做版探针：新建浮层两步点选 / 卡组卡展开 8 操作 / 设置封面 / 克隆 / 粘贴导入。
 // 快照差集清理：只删本次新建的卡组，绝不动用户数据；结束时打印 summary 行供 run-probes 解析。
 import { spawn } from 'node:child_process';
@@ -28,7 +30,7 @@ const shot = async (name) => { const r = await send('Page.captureScreenshot', { 
 const check = (name, ok, detail) => { results.push((ok ? 'PASS ' : 'FAIL ') + name + (detail !== undefined ? ' :: ' + JSON.stringify(detail) : '')); if (!ok) console.log((ok ? 'PASS ' : 'FAIL ') + name + (detail !== undefined ? ' :: ' + JSON.stringify(detail) : '')); };
 await send('Page.enable'); await send('Runtime.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
-await send('Page.navigate', { url: 'http://127.0.0.1:8787/#/decks' });
+await send('Page.navigate', { url: 'http://127.0.0.1:8787/app.html#/decks' });
 let loaded = false;
 for (let i = 0; i < 120; i++) { await sleep(100); if ((await evl("document.querySelectorAll('[data-deck-card]').length > 0 || !!document.querySelector('.e-title')")) === true) { loaded = true; break; } }
 await sleep(400);
@@ -170,7 +172,8 @@ await shot('41-import-modal');
 const afterIds = await evl("fetch('/api/decks').then(r=>r.json()).then(d=>d.items.map(x=>x.id))");
 const beforeSet = {}; for (const id of beforeIds) beforeSet[id] = 1;
 const created = afterIds.filter(id => !beforeSet[id]);
-for (const did of created) { await evl("fetch('/api/decks/' + '" + did + "', {method:'DELETE'}).then(r=>r.status)"); }
+// DELETE 只是软删（进回收站），自建的卡组要再从回收站彻底清掉，不给用户留测试垃圾（做法同 probe-decks-zip）
+for (const did of created) { await evl("fetch('/api/decks/' + '" + did + "', {method:'DELETE'}).then(r=>r.status)"); await evl("fetch('/api/trash/purge', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'deck',id:'" + did + "'})}).then(r=>r.status)"); }
 let hlFixed = 0;
 for (const d of beforeHl) {
   const now = await evl("fetch('/api/decks/' + '" + d.id + "').then(r=>r.json()).then(x=>x.highlighted).catch(()=>null)");

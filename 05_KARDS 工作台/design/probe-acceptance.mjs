@@ -1,9 +1,12 @@
 // probe-acceptance.mjs —— 验收探针（重做版适配）：首页、五方案切换、顶栏数据菜单、num-field、路由、收起细条。
+// 打开的是 app.html（旧前端页面）。入口页 / 在 2026-12-08 整改后换成样机代码直接部署的新前端，
+// 这里验证的外壳行为（方案菜单、顶栏数据菜单、收起细条）现在只在旧页面里有；新前端由 probe-redesign.mjs 覆盖。
 import { spawn } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 const EDGE = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
+const BASE = "http://127.0.0.1:8787";
 const PORT = 9950 + Math.floor(Math.random() * 40);
 const PROFILE = join(tmpdir(), "kz-p2-" + Date.now());
 mkdirSync(PROFILE, { recursive: true });
@@ -23,8 +26,12 @@ const evaluate = async (expression) => { const r = await send("Runtime.evaluate"
 const results = [];
 const check = (name, ok, detail) => results.push((ok ? "PASS " : "FAIL ") + name + (detail !== undefined ? " :: " + JSON.stringify(detail) : ""));
 
+// 运行前的设置：探针会切换方案、改顶栏数据和收起状态，收尾要原样写回。
+// 以前这里不管运行前是什么，收尾一律写死重置成方案 A——跑一次就把用户的方案改掉
+const settingsBefore = ((await (await fetch(BASE + "/api/settings")).json()).settings) || {};
+
 await send("Page.enable"); await send("Runtime.enable");
-await send("Page.navigate", { url: "http://127.0.0.1:8787/#/" });
+await send("Page.navigate", { url: BASE + "/app.html#/" });
 await sleep(1700);
 
 // 1) 首页（重做版）
@@ -114,7 +121,9 @@ const demoDeck = await evaluate("fetch('/api/decks',{method:'POST',headers:{'Con
 await evaluate("location.hash = '#/decks/" + demoDeck.id + "/edit'"); await sleep(1500);
 const paramRoute = await evaluate("({ hash: location.hash, name: document.querySelector('#edName')?.value || '', cand: !!document.querySelector('.cand-grid') })");
 check("带参路由", paramRoute.hash.includes("/edit") && paramRoute.name === demoDeck.name && paramRoute.cand, paramRoute);
-await fetch("http://127.0.0.1:8787/api/decks/" + demoDeck.id, { method: "DELETE" });
+// 自建的测试卡组要彻底清掉：DELETE 只是软删（进回收站），每跑一次就给用户的回收站留一条。做法同 probe-decks-zip
+await fetch(BASE + "/api/decks/" + demoDeck.id, { method: "DELETE" });
+await fetch(BASE + "/api/trash/purge", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "deck", id: demoDeck.id }) });
 await evaluate("location.hash = '#/no-such-page'"); await sleep(800);
 check("未知路由回退首页", (await evaluate("document.querySelector('.kz-home-hero h1') ? 'home' : ''")) === "home");
 
@@ -133,9 +142,11 @@ const chrome = await evaluate(`(async () => {
 })()`);
 check("顶栏收起成细条 + 面包屑 + 展开还原", chrome.collapsed === "collapsed" && chrome.sec.length > 0 && chrome.miniVisible && chrome.restored, chrome);
 
-// 复位
+// 复位：本机记录清掉，服务端设置按运行前的快照原样写回
 await evaluate("localStorage.removeItem('kz.scheme'); localStorage.removeItem('kz.ui'); document.documentElement.dataset.topbar=''; location.hash='#/';");
-await fetch("http://127.0.0.1:8787/api/settings", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ settings: { scheme: "A", topbarCollapsed: false, topbarStats: ["cards", "diy"] } }) });
+const restored = await fetch(BASE + "/api/settings", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ settings: settingsBefore }) }).then((r) => r.status).catch(() => 0);
+if (restored !== 200) { results.push("FAIL 设置已恢复运行前的快照 :: " + restored); console.log("！！设置没有写回（HTTP " + restored + "），运行前是 " + JSON.stringify(settingsBefore)); }
+else results.push("PASS 设置已恢复运行前的快照");
 
 console.log(results.join("\n"));
 const failed = results.filter(r => r.startsWith("FAIL")).length;

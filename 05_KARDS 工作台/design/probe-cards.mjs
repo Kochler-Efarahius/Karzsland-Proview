@@ -1,3 +1,5 @@
+// 打开的是 app.html（旧前端页面）。入口页 / 在 2026-12-08 整改后换成样机代码直接部署的新前端，
+// 这里验证的功能（卡牌库的筛选 / 搜索 / 选中 / 送白板 / 详情 / 关系跳转）目前只在旧页面里有；新前端由 probe-redesign.mjs 覆盖。
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -30,7 +32,7 @@ const check = (name, ok, detail) => results.push((ok ? "PASS " : "FAIL ") + name
 await send("Page.enable"); await send("Runtime.enable");
 await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
 const t0 = Date.now();
-await send("Page.navigate", { url: "http://127.0.0.1:8787/#/cards" });
+await send("Page.navigate", { url: "http://127.0.0.1:8787/app.html#/cards" });
 let loadMs = 0;
 for (let i = 0; i < 120; i++) {
   await sleep(50);

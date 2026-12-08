@@ -1,3 +1,5 @@
+// 打开的是 app.html（旧前端页面）。入口页 / 在 2026-12-08 整改后换成样机代码直接部署的新前端，
+// 这里验证的功能（卡组库 zip 导入导出（入口在设置页））目前只在旧页面里有；新前端由 probe-redesign.mjs 覆盖。
 // probe-decks-zip.mjs —— 快捷栏「卡组库压缩包」导出/导入闭环探针（T22-b）
 // 覆盖：API 导出 zip 结构断言 → UI 导出按钮 → UI 导入（file input + DataTransfer）
 //       → 报告 toast 断言 → 全部临时/导入数据 DELETE+purge 自清 → stats 前后对照。
@@ -77,7 +79,7 @@ function readZip(buf) {
 await send('Page.enable'); await send('Runtime.enable');
 await send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: DOWNLOADS, eventsEnabled: false });
 await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
-await send('Page.navigate', { url: 'http://127.0.0.1:' + HTTP + '/#/decks' });
+await send('Page.navigate', { url: 'http://127.0.0.1:' + HTTP + '/app.html#/decks' });
 const ready = await waitFor("document.querySelectorAll('[data-deck-card]').length > 0 || !!document.querySelector('.e-title')");
 check('0 卡组库页就绪（有卡组块或空态）', ready);
 

@@ -7,6 +7,20 @@
 # Probes hit the REAL user library; each probe cleans up what it creates
 # (snapshot diff), but keep daily backups enabled as usual.
 #
+# Side effects that cleaning does NOT undo (2026-12-08) -- snapshot /api/settings,
+# /api/decks, /api/decks/trash, /api/boards and /api/backups before and after a run:
+#   - soft-deleted test decks stay in the trash (purge them by exact id afterwards)
+#   - probe-settings creates one manual backup per run; with 7 manual backups kept,
+#     the oldest one is rotated out and is gone for good
+#   - send-to-board tests write to the first existing board (in the 2026-12-08 runs its
+#     content was byte-identical to a backup afterwards; only updatedAt moved)
+#   - the old front-end pages push the browser-local scheme back to the server;
+#     probe-redesign restores the server scheme to its pre-run value
+#
+# T34 follow-up (2026-12-08): probe-acceptance / cards / decks / decks-zip / settings /
+# analysis open app.html (the old front-end pages). The entry page "/" is now the
+# mockup-code front-end and is covered by probe-redesign.
+#
 # T22-c: pins the working directory to the workbench root (several probes
 # write design/app-shots or data/cache relative to the CWD, so invoking the
 # runner from any other directory used to fail everything). A probe that
@@ -55,6 +69,12 @@ if (-not (Test-Health $base)) {
 } else {
   Write-Host "reusing running server on port $Port."
 }
+
+# Node prints UTF-8. PS 5.1 decodes native output with the console code page (936 = GBK
+# here): the last byte of a line-ending CJK character pairs up with the newline and both
+# get swallowed, so "summary: ..." sticks to the previous line and the probe is reported
+# as "no summary line" although it passed. Decode as UTF-8 instead. (2026-12-08)
+try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { Write-Host ("warning: could not switch output decoding to UTF-8: " + $_.Exception.Message) }
 
 # Expectation per probe:
 #   summary         = needs "summary: n/n passed" fully passing
