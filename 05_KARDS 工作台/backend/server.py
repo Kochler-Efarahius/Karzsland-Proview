@@ -44,6 +44,8 @@ _ANALYSIS_POOL = analysis_pool.AnalysisWorker()
 STATIC_PREFIXES = (
     ("/css/", loc.FRONTEND / "css"),
     ("/js/", loc.FRONTEND / "js"),
+    ("/common/", loc.FRONTEND / "common"),
+    ("/schemes/", loc.FRONTEND / "schemes"),
     ("/vendor/", loc.FRONTEND / "vendor"),
     ("/assets/", loc.FRONTEND / "assets"),
     ("/images/", loc.IMAGES),
@@ -185,6 +187,8 @@ class Handler(BaseHTTPRequestHandler):
     def _static_root(self, path):
         if path in ("/", "/index.html"):
             return loc.FRONTEND / "index.html"
+        if path in ("/app.html", "/app"):
+            return loc.FRONTEND / "app.html"
         if path == "/favicon.ico":
             favicon = loc.FRONTEND / "assets" / "app.ico"
             return favicon if favicon.exists() else None

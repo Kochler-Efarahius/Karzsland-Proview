@@ -1,0 +1,73 @@
+/* struct.css —— 五套共用的结构规则。只保证交互契约成立：不含配色、版式、字体，各方案用自己的 CSS 决定外观。 */
+[hidden] { display: none !important; }
+
+/* 可滚动面板：滚轮在面板内滚这个面板，滚到头不带动外层。会溢出内容的面板都要加 data-scroll。 */
+[data-scroll] { overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+
+/* 细滚动条（默认中性灰；各方案覆盖 --kz-sb 换颜色） */
+:root { --kz-sb: rgba(128, 128, 128, 0.42); }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: var(--kz-sb); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-corner { background: transparent; }
+
+/* 视图条里的排序控件：不参与横向压缩，两字标签不折成竖排（各方案的 .kz-field 是纵向表单样式，标签会被挤成「排 / 序」两行） */
+.kz-viewbar .kz-sort { flex: none; white-space: nowrap; }
+
+/* 卡组网格顶对齐：一张卡展开后行高变大，同一行的其他卡不跟着拉伸（卡面带 416:585 比例，高度一被拉大宽度也会算大，整行就溢出）。
+   所以卡组卡和「新建卡组」虚卡都要自己有卡牌比例的高度，不能靠网格拉伸撑高。 */
+.kz-dcards { align-items: start; }
+/* 含卡组网格的滚动面板预留滚动条槽位：否则一张卡展开、内容刚变高的那一刻滚动条才冒出来，整排卡被挤窄或整体平移几像素 */
+[data-scroll]:has(.kz-dcards), main:has(.kz-dcards) { scrollbar-gutter: stable; }
+
+/* ---------- 第三轮 ---------- */
+/* 筛选栏第一组「视图与排序」：第一行 [卡片 | 列表] + 排序，第二行 [官方 | 混合 | DIY] */
+.kz-filters .kz-viewbar { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: center; }
+.kz-viewbar .kz-seg-pool { grid-column: 1 / -1; }
+
+/* 设置卡组封面（需求方点名的排版）：标题居中加粗；底部「取消 / 确认」居中；卡牌按费用从低到高排成自适应网格，面板内可滚 */
+.kz-cv-title { text-align: center; font-weight: 700; }
+.kz-cv-sub { text-align: center; }
+.kz-cv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; max-height: min(52vh, 480px); }
+.kz-cv-card { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.kz-cv-card img { display: block; width: 100%; height: auto; }
+.kz-cv-act { display: flex; justify-content: center; gap: 12px; }
+
+/* 卡组筛选下拉面板：贴着「筛选」按钮的 fixed 定位层（位置由 base.js 按按钮位置算），不占文档流 */
+.kz-df { position: fixed; z-index: 60; width: 300px; max-height: calc(100vh - 24px); overflow-y: auto; }
+.kz-df-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.kz-df-foot { display: flex; align-items: center; gap: 10px; }
+.kz-df-foot .kz-btn { margin-left: auto; }
+
+/* ---------- 第四轮 ---------- */
+/* 顶栏收起细条：字标右侧的「当前功能区」面包屑 + 卡牌库的卡牌数（base.js 注入；外观各方案再调） */
+.bar-sec { font-weight: 700; }
+.bar-sub { font-size: 12px; opacity: 0.78; }
+
+/* 筛选栏里的命中数行：在「视图与排序」和「类别」之间 */
+.kz-fcount { padding: 10px 16px; font-size: 12px; border-bottom: 1px solid rgba(128, 128, 128, 0.25); }
+.kz-fcount b { font-size: 14px; margin-right: 2px; }
+
+/* 视图与排序：排序在「官方 混合 DIY」的下面单独一行 */
+.kz-filters .kz-viewbar .kz-sort { grid-column: 1 / -1; }
+
+/* 国家组：中立独占一行（长条），其下是 DIY 自定义国家（有才渲染） */
+.kz-ngrid .kz-span { grid-column: 1 / -1; flex-direction: row; justify-content: center; gap: 8px; }
+
+/* 滑杆的精确数值输入：数值框 + 0.1 加减小按钮；设置里「精确数值输入」关掉就整组隐藏 */
+.kz-num { display: flex; align-items: center; gap: 4px; margin-top: 4px; }
+.kz-num button { flex: none; width: 24px; height: 22px; padding: 0; border: 1px solid rgba(128, 128, 128, 0.5); border-radius: 4px; background: none; font-weight: 700; font-size: 12px; line-height: 1; cursor: pointer; }
+.kz-num input[type="number"] { flex: 1; min-width: 0; width: auto; height: 24px; padding: 0 6px; border: 1px solid rgba(128, 128, 128, 0.5); border-radius: 4px; font: inherit; font-size: 12px; }
+body[data-precise="off"] .kz-num { display: none; }
+
+/* 卡组筛选面板：观感对齐卡牌库筛选栏（.kz-fg 分组复用各方案的样式）；国家格 5 列、先主国后盟国 */
+.kz-df { width: 340px; }
+.kz-df-nations { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.kz-df-nations .kz-nation { position: relative; height: 46px; padding: 4px 2px 3px; gap: 1px; }
+.kz-df-nations .kz-nation small { display: none; }
+/* 「主国 / 盟国」徽标放在角上，不压国名；位置是结构性的（优先级高于各方案的 .kz-dn-badge） */
+.kz-df-nations .kz-nation .kz-dn-badge { top: 2px; right: 2px; bottom: auto; left: auto; padding: 0 5px; border-radius: 7px; font-size: 9px; line-height: 14px; animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

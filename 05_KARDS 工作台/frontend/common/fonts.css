@@ -1,0 +1,15 @@
+/* fonts.css —— 样机可用的本地字体（全部免费可商用；file:// 直读本地字体库，无需服务） */
+@font-face{font-family:"HanSans";font-weight:300;src:url("file:///D:/桌面/ai工具/runtime/fonts/source-han-sans-sc/OTF/SimplifiedChinese/SourceHanSansSC-Light.otf") format("opentype")}
+@font-face{font-family:"HanSans";font-weight:400;src:url("file:///D:/桌面/ai工具/runtime/fonts/source-han-sans-ttf/SourceHanSansSC-Regular.ttf") format("truetype")}
+@font-face{font-family:"HanSans";font-weight:500;src:url("file:///D:/桌面/ai工具/runtime/fonts/source-han-sans-ttf/SourceHanSansSC-Medium.ttf") format("truetype")}
+@font-face{font-family:"HanSans";font-weight:700;src:url("file:///D:/桌面/ai工具/runtime/fonts/source-han-sans-ttf/SourceHanSansSC-Bold.ttf") format("truetype")}
+@font-face{font-family:"HanSans";font-weight:900;src:url("file:///D:/桌面/ai工具/runtime/fonts/source-han-sans-sc/OTF/SimplifiedChinese/SourceHanSansSC-Heavy.otf") format("opentype")}
+@font-face{font-family:"HanSerif";font-weight:200;src:url("file:///D:/桌面/ai工具/runtime/fonts/source-han-serif-cn/SubsetOTF/CN/SourceHanSerifCN-ExtraLight.otf") format("opentype")}
+@font-face{font-family:"HanSerif";font-weight:300;src:url("file:///D:/桌面/ai工具/runtime/fonts/source-han-serif-cn/SubsetOTF/CN/SourceHanSerifCN-Light.otf") format("opentype")}
+@font-face{font-family:"HanSerif";font-weight:400;src:url("file:///D:/桌面/ai工具/runtime/fonts/source-han-serif-ttf/SourceHanSerifCN-Regular.ttf") format("truetype")}
+@font-face{font-family:"HanSerif";font-weight:600;src:url("file:///D:/桌面/ai工具/runtime/fonts/source-han-serif-cn/SubsetOTF/CN/SourceHanSerifCN-SemiBold.otf") format("opentype")}
+@font-face{font-family:"HanSerif";font-weight:700;src:url("file:///D:/桌面/ai工具/runtime/fonts/source-han-serif-ttf/SourceHanSerifCN-Bold.ttf") format("truetype")}
+@font-face{font-family:"HanSerif";font-weight:900;src:url("file:///D:/桌面/ai工具/runtime/fonts/source-han-serif-cn/SubsetOTF/CN/SourceHanSerifCN-Heavy.otf") format("opentype")}
+@font-face{font-family:"WenKai";font-weight:400;src:url("file:///D:/桌面/ai工具/runtime/fonts/lxgw-wenkai/LXGWWenKai-Regular.ttf") format("truetype")}
+@font-face{font-family:"WenKai";font-weight:500;src:url("file:///D:/桌面/ai工具/runtime/fonts/lxgw-wenkai/LXGWWenKai-Medium.ttf") format("truetype")}
+@font-face{font-family:"Smiley";font-weight:400;src:url("file:///D:/桌面/ai工具/runtime/fonts/smiley-sans/SmileySans-Oblique.otf") format("opentype")}
