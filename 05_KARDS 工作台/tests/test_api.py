@@ -96,7 +96,7 @@ class ApiTest(unittest.TestCase):
         status, data = self._json("/api/health")
         self.assertEqual(status, 200)
         self.assertTrue(data["ok"])
-        self.assertEqual(data["official"]["cards"], 1646)
+        self.assertEqual(data["official"]["cards"], 1741)
         self.assertEqual(data["official"]["relations"], 382)
         self.assertEqual(data["port"], self.port)
         self.assertIn("backup", data["userDb"])
@@ -105,7 +105,7 @@ class ApiTest(unittest.TestCase):
     def test_meta(self):
         status, data = self._json("/api/meta")
         self.assertEqual(status, 200)
-        self.assertEqual(data["cards"], 1646)
+        self.assertEqual(data["cards"], 1741)
         self.assertEqual(data["relations"], 382)
         self.assertIn("diyCards", data)
         self.assertEqual(len(data["nation"]), 11)
@@ -115,8 +115,8 @@ class ApiTest(unittest.TestCase):
         status, data = self._json("/api/cards")
         self.assertEqual(status, 200)
         self.assertEqual(data["mode"], "official")
-        self.assertEqual(data["total"], 1646)
-        self.assertEqual(len(data["items"]), 1646)
+        self.assertEqual(data["total"], 1741)
+        self.assertEqual(len(data["items"]), 1741)
         first = data["items"][0]
         for key in ("id", "name", "nationName", "cost", "type", "rarity", "series",
                     "thumb", "image", "playable", "relations"):
@@ -126,7 +126,7 @@ class ApiTest(unittest.TestCase):
     def test_cards_filters(self):
         status, data = self._json("/api/cards?nation=04%E8%8B%8F%E8%81%94")
         self.assertEqual(status, 200)
-        self.assertEqual(data["total"], 277)
+        self.assertEqual(data["total"], 293)
         self.assertTrue(all(item["nation"] == "04苏联" for item in data["items"]))
 
         status, data = self._json("/api/cards?cost=1,2&nation=04%E8%8B%8F%E8%81%94")
@@ -148,14 +148,14 @@ class ApiTest(unittest.TestCase):
         for key in ("cost", "series", "nation", "rarity", "type", "relation"):
             self.assertIn(key, facets)
             self.assertGreater(len(facets[key]), 0)
-        self.assertEqual(sum(f["count"] for f in facets["rarity"]), 1646)
-        self.assertEqual(sum(f["count"] for f in facets["nation"]), 1646)
+        self.assertEqual(sum(f["count"] for f in facets["rarity"]), 1741)
+        self.assertEqual(sum(f["count"] for f in facets["nation"]), 1741)
         self.assertEqual({f["value"] for f in facets["rarity"]}, {"铁卡", "铜卡", "银卡", "金卡"})
 
         # 选中一个维度后，其余维度计数应收窄
         status, narrow = self._json("/api/cards?rarity=%E9%87%91%E5%8D%A1")
-        self.assertEqual(narrow["total"], 275)
-        self.assertEqual(sum(f["count"] for f in narrow["facets"]["nation"]), 275)
+        self.assertEqual(narrow["total"], 290)
+        self.assertEqual(sum(f["count"] for f in narrow["facets"]["nation"]), 290)
 
     def test_cards_mode_diy_empty(self):
         status, data = self._json("/api/cards?mode=diy")
@@ -215,7 +215,7 @@ class ApiTest(unittest.TestCase):
     def test_stats(self):
         status, data = self._json("/api/stats")
         self.assertEqual(status, 200)
-        self.assertEqual(data["cards"], 1646)
+        self.assertEqual(data["cards"], 1741)
         self.assertIn("diyCards", data)
         self.assertIn("decks", data)
         self.assertIn("boards", data)
@@ -427,7 +427,7 @@ class ApiTest(unittest.TestCase):
         status, data = self._json("/api/cards?cost=12")
         self.assertIn("b29_superfortress", [c["id"] for c in data["items"]])
         status, data = self._json("/api/cards?cost=12&inverse=1")
-        self.assertEqual(data["total"], 1646 - 8)
+        self.assertEqual(data["total"], 1741 - 8)
         status, data = self._json("/api/cards?pool=%E9%A2%84%E5%A4%87&limit=20")
         self.assertTrue(data["items"])
         self.assertTrue(all(c["pool"] == "预备" for c in data["items"]))

@@ -300,6 +300,18 @@
   ],
   "tagSource": "规则"
  },
+ "invasion": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
  "dive_bombing": {
   "triggers": [
    "其他"
@@ -310,6 +322,18 @@
   "targets": [
    "敌方单位",
    "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "croatian_legion": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "全体"
   ],
   "tagSource": "规则"
  },
@@ -420,6 +444,18 @@
   ],
   "targets": [
    "敌方总部"
+  ],
+  "tagSource": "规则"
+ },
+ "tactical_maneuvers": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
   ],
   "tagSource": "规则"
  },
@@ -711,6 +747,18 @@
   ],
   "tagSource": "规则"
  },
+ "set_up_to_fall": {
+  "triggers": [
+   "亡计"
+  ],
+  "effects": [
+   "抽牌"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
  "foiled_plans": {
   "triggers": [
    "其他"
@@ -812,6 +860,18 @@
   ],
   "tagSource": "规则"
  },
+ "sd_kfz_2326_rad": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
  "u16": {
   "triggers": [
    "其他"
@@ -862,6 +922,19 @@
   ],
   "tagSource": "规则"
  },
+ "brandenburgers": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "敌方单位",
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
  "katzmann_regiment": {
   "triggers": [
    "其他"
@@ -872,6 +945,20 @@
   ],
   "targets": [
    "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "command_and_conquer": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "敌方总部",
+   "敌方单位",
+   "友方单位"
   ],
   "tagSource": "规则"
  },
@@ -923,6 +1010,18 @@
   "targets": [
    "全体",
    "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "oldenburg_regiment": {
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "抽牌"
+  ],
+  "targets": [
+   "其他"
   ],
   "tagSource": "规则"
  },
@@ -1010,6 +1109,18 @@
   ],
   "targets": [
    "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "the_pact_expands": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "敌方总部"
   ],
   "tagSource": "规则"
  },
@@ -1591,6 +1702,19 @@
   ],
   "tagSource": "规则"
  },
+ "humble": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "消灭"
+  ],
+  "targets": [
+   "敌方单位"
+  ],
+  "tagSource": "规则"
+ },
  "encirclement": {
   "triggers": [
    "其他"
@@ -1818,6 +1942,18 @@
   ],
   "tagSource": "规则"
  },
+ "115_panzergrenadier": {
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
  "13_gebirgsjger": {
   "triggers": [
    "部署"
@@ -1963,6 +2099,19 @@
   "targets": [
    "友方单位",
    "自身"
+  ],
+  "tagSource": "规则"
+ },
+ "580_infantry_regiment": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "增益"
+  ],
+  "targets": [
+   "友方单位"
   ],
   "tagSource": "规则"
  },
@@ -2535,6 +2684,19 @@
   ],
   "tagSource": "规则"
  },
+ "159_infantry_regiment": {
+  "triggers": [
+   "消灭"
+  ],
+  "effects": [
+   "消灭",
+   "增益"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
  "182_landwehr": {
   "triggers": [
    "其他"
@@ -2834,6 +2996,18 @@
   "targets": [
    "全体",
    "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "tatra_division": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "移动"
+  ],
+  "targets": [
+   "手牌"
   ],
   "tagSource": "规则"
  },
@@ -3165,6 +3339,18 @@
   ],
   "tagSource": "规则"
  },
+ "125_border_defense": {
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "敌方单位"
+  ],
+  "tagSource": "规则"
+ },
  "35_grenadier": {
   "triggers": [
    "其他"
@@ -3306,6 +3492,18 @@
  "annihilation": {
   "triggers": [
    "其他"
+  ],
+  "effects": [
+   "消灭"
+  ],
+  "targets": [
+   "敌方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "90_grenadier": {
+  "triggers": [
+   "消灭"
   ],
   "effects": [
    "消灭"
@@ -3595,6 +3793,20 @@
   ],
   "tagSource": "规则"
  },
+ "t17e1_staghound": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "友方总部",
+   "友方单位",
+   "自身"
+  ],
+  "tagSource": "规则"
+ },
  "cup_of_tea": {
   "triggers": [
    "其他"
@@ -3739,6 +3951,18 @@
   ],
   "targets": [
    "牌堆"
+  ],
+  "tagSource": "规则"
+ },
+ "intervention": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "移动"
+  ],
+  "targets": [
+   "其他"
   ],
   "tagSource": "规则"
  },
@@ -4000,6 +4224,18 @@
   ],
   "targets": [
    "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "disastrous_victory": {
+  "triggers": [
+   "攻击"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "敌方单位"
   ],
   "tagSource": "规则"
  },
@@ -4333,6 +4569,20 @@
   ],
   "tagSource": "规则"
  },
+ "defend_the_pass": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "压制",
+   "增益"
+  ],
+  "targets": [
+   "友方总部",
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
  "avro_anson": {
   "triggers": [
    "攻击"
@@ -4417,6 +4667,18 @@
   ],
   "targets": [
    "敌方总部"
+  ],
+  "tagSource": "规则"
+ },
+ "metaxas_line": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "其他"
   ],
   "tagSource": "规则"
  },
@@ -4580,6 +4842,18 @@
   ],
   "targets": [
    "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "1st_canadian_parachute": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "友方总部"
   ],
   "tagSource": "规则"
  },
@@ -5019,6 +5293,20 @@
   ],
   "tagSource": "规则"
  },
+ "essex_regiment": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益",
+   "资源"
+  ],
+  "targets": [
+   "全体",
+   "友方总部"
+  ],
+  "tagSource": "规则"
+ },
  "atlantic_convoy": {
   "triggers": [
    "其他"
@@ -5068,6 +5356,18 @@
   ],
   "tagSource": "规则"
  },
+ "shadow_scheme": {
+  "triggers": [
+   "亡计"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
  "escort_group": {
   "triggers": [
    "抉择"
@@ -5077,6 +5377,18 @@
   ],
   "targets": [
    "牌堆"
+  ],
+  "tagSource": "规则"
+ },
+ "dawn_and_dusk": {
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "敌方单位"
   ],
   "tagSource": "规则"
  },
@@ -5639,6 +5951,18 @@
   ],
   "tagSource": "规则"
  },
+ "war_guarantees": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
  "cruiser_mk_iii": {
   "triggers": [
    "钳击"
@@ -5761,6 +6085,19 @@
   ],
   "targets": [
    "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "seafire_mk_xv": {
+  "triggers": [
+   "回合结束"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "全体",
+   "友方总部"
   ],
   "tagSource": "规则"
  },
@@ -5910,6 +6247,20 @@
    "其他"
   ],
   "targets": [
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "6th_gurkha_rifles": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "全体",
+   "友方总部",
    "友方单位"
   ],
   "tagSource": "规则"
@@ -6075,6 +6426,19 @@
   ],
   "tagSource": "规则"
  },
+ "y_service": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "增益"
+  ],
+  "targets": [
+   "全体"
+  ],
+  "tagSource": "规则"
+ },
  "churchill_mk_iv": {
   "triggers": [
    "其他"
@@ -6164,6 +6528,30 @@
    "全体",
    "敌方单位",
    "牌堆"
+  ],
+  "tagSource": "规则"
+ },
+ "1st_transvaal": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "saucy_sixth": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "友方总部"
   ],
   "tagSource": "规则"
  },
@@ -6737,6 +7125,18 @@
   ],
   "tagSource": "规则"
  },
+ "the_steelbacks": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
  "lancaster_mk_i": {
   "triggers": [
    "其他"
@@ -6795,6 +7195,19 @@
   ],
   "targets": [
    "自身"
+  ],
+  "tagSource": "规则"
+ },
+ "abcd_encirclement": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "抽牌"
+  ],
+  "targets": [
+   "友方总部"
   ],
   "tagSource": "规则"
  },
@@ -7215,6 +7628,19 @@
   ],
   "tagSource": "规则"
  },
+ "battleship_row": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "抑制",
+   "压制"
+  ],
+  "targets": [
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
  "expansion": {
   "triggers": [
    "其他"
@@ -7291,6 +7717,18 @@
   ],
   "tagSource": "规则"
  },
+ "niigata_regiment": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
  "shadow_strike": {
   "triggers": [
    "回合结束"
@@ -7362,6 +7800,18 @@
   ],
   "targets": [
    "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "28th_infantry_detachment": {
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "友方总部"
   ],
   "tagSource": "规则"
  },
@@ -7848,6 +8298,21 @@
   ],
   "tagSource": "规则"
  },
+ "road_to_rangoon": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "全体",
+   "友方总部",
+   "友方单位",
+   "自身"
+  ],
+  "tagSource": "规则"
+ },
  "take_initiative": {
   "triggers": [
    "其他"
@@ -7871,6 +8336,18 @@
   ],
   "targets": [
    "自身"
+  ],
+  "tagSource": "规则"
+ },
+ "okayama_regiment": {
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "其他"
   ],
   "tagSource": "规则"
  },
@@ -7957,6 +8434,19 @@
   ],
   "targets": [
    "全体"
+  ],
+  "tagSource": "规则"
+ },
+ "raiding_group": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "开发"
+  ],
+  "targets": [
+   "友方总部"
   ],
   "tagSource": "规则"
  },
@@ -8061,6 +8551,18 @@
   ],
   "tagSource": "规则"
  },
+ "154th_regiment": {
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "开发"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
  "106th_infantry_regiment": {
   "triggers": [
    "亡计",
@@ -8071,6 +8573,19 @@
   ],
   "targets": [
    "手牌"
+  ],
+  "tagSource": "规则"
+ },
+ "victory_monument": {
+  "triggers": [
+   "亡计"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "友方总部",
+   "友方单位"
   ],
   "tagSource": "规则"
  },
@@ -8561,6 +9076,18 @@
   ],
   "tagSource": "规则"
  },
+ "final_attack": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
  "toyama_regiment": {
   "triggers": [
    "其他"
@@ -8668,6 +9195,19 @@
   ],
   "targets": [
    "敌方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "asahikawa_regiment": {
+  "triggers": [
+   "回合开始",
+   "回合结束"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "友方总部"
   ],
   "tagSource": "规则"
  },
@@ -8945,6 +9485,19 @@
   ],
   "tagSource": "规则"
  },
+ "23rd_infantry_brigade": {
+  "triggers": [
+   "部署",
+   "回合结束"
+  ],
+  "effects": [
+   "抽牌"
+  ],
+  "targets": [
+   "友方总部"
+  ],
+  "tagSource": "规则"
+ },
  "2nd_raiding_brigade": {
   "triggers": [
    "部署"
@@ -9174,6 +9727,19 @@
   ],
   "tagSource": "规则"
  },
+ "ki48_lily": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "资源"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
  "ki83": {
   "triggers": [
    "回合开始"
@@ -9387,6 +9953,18 @@
   "targets": [
    "全体",
    "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "demons_of_tanba": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "减益"
+  ],
+  "targets": [
+   "友方总部"
   ],
   "tagSource": "规则"
  },
@@ -9737,6 +10315,21 @@
   ],
   "tagSource": "规则"
  },
+ "giretsu_kuteitai": {
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "伤害",
+   "消灭"
+  ],
+  "targets": [
+   "友方总部",
+   "敌方单位",
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
  "type_92_105mm_field_gun": {
   "triggers": [
    "其他"
@@ -9842,6 +10435,18 @@
   ],
   "targets": [
    "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "air_raid": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "压制"
+  ],
+  "targets": [
+   "全体"
   ],
   "tagSource": "规则"
  },
@@ -10203,6 +10808,18 @@
   ],
   "tagSource": "规则"
  },
+ "panfilovs_division": {
+  "triggers": [
+   "回合结束"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "友方总部"
+  ],
+  "tagSource": "规则"
+ },
  "no_retreat": {
   "triggers": [
    "其他"
@@ -10311,6 +10928,18 @@
   ],
   "targets": [
    "全体"
+  ],
+  "tagSource": "规则"
+ },
+ "reactivation": {
+  "triggers": [
+   "消灭"
+  ],
+  "effects": [
+   "消灭"
+  ],
+  "targets": [
+   "友方单位"
   ],
   "tagSource": "规则"
  },
@@ -10596,6 +11225,20 @@
   ],
   "targets": [
    "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "patriotic_appeal": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "增益"
+  ],
+  "targets": [
+   "友方总部",
+   "友方单位"
   ],
   "tagSource": "规则"
  },
@@ -11037,6 +11680,18 @@
   ],
   "tagSource": "规则"
  },
+ "line_of_fire": {
+  "triggers": [
+   "抉择"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "友方总部"
+  ],
+  "tagSource": "规则"
+ },
  "334th_mountain_rifles": {
   "triggers": [
    "其他"
@@ -11046,6 +11701,18 @@
   ],
   "targets": [
    "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "211th_basargino": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "友方单位"
   ],
   "tagSource": "规则"
  },
@@ -11119,6 +11786,18 @@
   ],
   "effects": [
    "消灭"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "strike_at_the_rear": {
+  "triggers": [
+   "抉择"
+  ],
+  "effects": [
+   "伤害"
   ],
   "targets": [
    "其他"
@@ -11248,6 +11927,20 @@
   ],
   "targets": [
    "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "52nd_rifle_regiment": {
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "伤害",
+   "增益"
+  ],
+  "targets": [
+   "友方总部",
+   "友方单位"
   ],
   "tagSource": "规则"
  },
@@ -11498,6 +12191,18 @@
   ],
   "targets": [
    "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "planned_offensive": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "友方单位"
   ],
   "tagSource": "规则"
  },
@@ -11982,6 +12687,18 @@
   ],
   "tagSource": "规则"
  },
+ "debrecen_division": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
  "15th_motor_rifles": {
   "triggers": [
    "其他"
@@ -12093,6 +12810,21 @@
   ],
   "targets": [
    "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "172nd_rifle_regiment": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "增益"
+  ],
+  "targets": [
+   "友方总部",
+   "友方单位",
+   "自身"
   ],
   "tagSource": "规则"
  },
@@ -12434,6 +13166,18 @@
   ],
   "tagSource": "规则"
  },
+ "ob3_armored_train": {
+  "triggers": [
+   "回合结束"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
  "su100": {
   "triggers": [
    "其他"
@@ -12505,6 +13249,18 @@
   ],
   "targets": [
    "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "chance_encounter": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "牌堆"
   ],
   "tagSource": "规则"
  },
@@ -12585,6 +13341,19 @@
    "敌方总部",
    "敌方单位",
    "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "tuvan_peoples_army": {
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "伤害",
+   "增益"
+  ],
+  "targets": [
+   "友方总部"
   ],
   "tagSource": "规则"
  },
@@ -13077,6 +13846,18 @@
   ],
   "tagSource": "规则"
  },
+ "163rd_rifles": {
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
  "39th_rifle_regiment": {
   "triggers": [
    "部署"
@@ -13339,6 +14120,18 @@
   ],
   "tagSource": "规则"
  },
+ "raging_battle": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "消灭"
+  ],
+  "targets": [
+   "全体"
+  ],
+  "tagSource": "规则"
+ },
  "122nd_korsun": {
   "triggers": [
    "其他"
@@ -13410,6 +14203,18 @@
   "effects": [
    "伤害",
    "减益"
+  ],
+  "targets": [
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "51st_voroshilov": {
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "其他"
   ],
   "targets": [
    "友方单位"
@@ -13773,6 +14578,19 @@
   ],
   "tagSource": "规则"
  },
+ "brotherhood_of_the_fbi": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益",
+   "资源"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
  "duck": {
   "triggers": [
    "其他"
@@ -13849,6 +14667,18 @@
   ],
   "targets": [
    "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "counterbattery": {
+  "triggers": [
+   "攻击"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "敌方单位"
   ],
   "tagSource": "规则"
  },
@@ -14281,12 +15111,38 @@
   ],
   "tagSource": "规则"
  },
+ "alamo_scouts": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "资源"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
  "magic": {
   "triggers": [
    "抉择"
   ],
   "effects": [
    "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "merrils_marauders": {
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "增益",
+   "资源"
   ],
   "targets": [
    "其他"
@@ -14364,6 +15220,21 @@
   ],
   "targets": [
    "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "m3a1_satan": {
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "抽牌",
+   "资源",
+   "移动"
+  ],
+  "targets": [
+   "手牌",
+   "牌堆"
   ],
   "tagSource": "规则"
  },
@@ -14881,6 +15752,19 @@
   ],
   "tagSource": "规则"
  },
+ "casu": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益",
+   "资源"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
  "supply_shipment": {
   "triggers": [
    "其他"
@@ -14956,6 +15840,19 @@
   ],
   "targets": [
    "敌方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "rock_of_the_marne": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "资源"
+  ],
+  "targets": [
+   "全体"
   ],
   "tagSource": "规则"
  },
@@ -15500,6 +16397,20 @@
   ],
   "tagSource": "规则"
  },
+ "16th_infantry_regiment": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益",
+   "资源"
+  ],
+  "targets": [
+   "全体",
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
  "175th_infantry_regiment": {
   "triggers": [
    "部署"
@@ -15942,6 +16853,19 @@
   ],
   "tagSource": "规则"
  },
+ "sampaio_regiment": {
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "增益",
+   "资源"
+  ],
+  "targets": [
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
  "death_from_above": {
   "triggers": [
    "其他"
@@ -16242,6 +17166,30 @@
   "targets": [
    "全体",
    "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "thunderbird": {
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "资源"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "flying_tigers": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
   ],
   "tagSource": "规则"
  },
@@ -16729,6 +17677,19 @@
   ],
   "tagSource": "规则"
  },
+ "aztec_eagles": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "消灭",
+   "资源"
+  ],
+  "targets": [
+   "全体"
+  ],
+  "tagSource": "规则"
+ },
  "a24_banshee": {
   "triggers": [
    "部署"
@@ -16817,6 +17778,18 @@
   ],
   "tagSource": "规则"
  },
+ "usaaf_spitfire_mk_v": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
  "retribution_g": {
   "triggers": [
    "其他"
@@ -16888,6 +17861,19 @@
   "targets": [
    "友方单位",
    "手牌"
+  ],
+  "tagSource": "规则"
+ },
+ "the_lost_battalion": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "抽牌"
+  ],
+  "targets": [
+   "友方单位",
+   "牌堆"
   ],
   "tagSource": "规则"
  },
@@ -17113,6 +18099,20 @@
   ],
   "tagSource": "规则"
  },
+ "napalm": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "资源"
+  ],
+  "targets": [
+   "全体",
+   "敌方单位"
+  ],
+  "tagSource": "规则"
+ },
  "big_red_one": {
   "triggers": [
    "其他"
@@ -17122,6 +18122,19 @@
   ],
   "targets": [
    "手牌"
+  ],
+  "tagSource": "规则"
+ },
+ "code_talkers": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "敌方单位",
+   "友方单位"
   ],
   "tagSource": "规则"
  },
@@ -17303,6 +18316,20 @@
   ],
   "targets": [
    "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "13e_dble": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益",
+   "资源"
+  ],
+  "targets": [
+   "全体",
+   "友方单位"
   ],
   "tagSource": "规则"
  },
@@ -17569,6 +18596,19 @@
   ],
   "tagSource": "规则"
  },
+ "1er_spahis_marocains": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "友方总部",
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
  "1er_bcp": {
   "triggers": [
    "其他"
@@ -17779,6 +18819,18 @@
   "effects": [
    "抽牌",
    "增益"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "empire_defense_council": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
   ],
   "targets": [
    "其他"
@@ -18026,6 +19078,19 @@
   ],
   "tagSource": "规则"
  },
+ "l335": {
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "敌方总部",
+   "友方总部"
+  ],
+  "tagSource": "规则"
+ },
  "l640": {
   "triggers": [
    "亡计"
@@ -18238,6 +19303,20 @@
   ],
   "targets": [
    "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "red_sea_flotilla": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "增益"
+  ],
+  "targets": [
+   "敌方总部",
+   "友方总部"
   ],
   "tagSource": "规则"
  },
@@ -18685,6 +19764,18 @@
   ],
   "tagSource": "规则"
  },
+ "7th_prestinari": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "友方总部"
+  ],
+  "tagSource": "规则"
+ },
  "spirit_of_rome": {
   "triggers": [
    "其他"
@@ -18934,6 +20025,18 @@
   ],
   "tagSource": "规则"
  },
+ "7th_infantry_regiment": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
  "7tp": {
   "triggers": [
    "其他"
@@ -19094,6 +20197,18 @@
   ],
   "tagSource": "规则"
  },
+ "westerplatte": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "敌方单位"
+  ],
+  "tagSource": "规则"
+ },
  "74th_silesian_regiment": {
   "triggers": [
    "其他"
@@ -19127,6 +20242,18 @@
   ],
   "targets": [
    "手牌"
+  ],
+  "tagSource": "规则"
+ },
+ "m3a1_stuart_pl": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "其他"
   ],
   "tagSource": "规则"
  },
@@ -19669,6 +20796,20 @@
   ],
   "tagSource": "规则"
  },
+ "go_time": {
+  "triggers": [
+   "回合结束"
+  ],
+  "effects": [
+   "抽牌",
+   "增益",
+   "资源"
+  ],
+  "targets": [
+   "牌堆"
+  ],
+  "tagSource": "规则"
+ },
  "cold_trap": {
   "triggers": [
    "攻击"
@@ -19837,6 +20978,19 @@
   ],
   "tagSource": "规则"
  },
+ "blenheim_mk_iv_fi": {
+  "triggers": [
+   "回合结束",
+   "攻击"
+  ],
+  "effects": [
+   "抽牌"
+  ],
+  "targets": [
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
  "uusimaa_regiment": {
   "triggers": [
    "回合结束"
@@ -19856,6 +21010,18 @@
   ],
   "effects": [
    "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "infantry_regiment_23": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "资源"
   ],
   "targets": [
    "其他"
@@ -20307,6 +21473,18 @@
   ],
   "tagSource": "规则"
  },
+ "whispering_death": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "手牌"
+  ],
+  "tagSource": "规则"
+ },
  "4th_brigade_nz": {
   "triggers": [
    "部署"
@@ -20378,6 +21556,18 @@
   ],
   "targets": [
    "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "raaf_beaufighter_mk_21": {
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "其他"
   ],
   "tagSource": "规则"
  },
@@ -20456,6 +21646,19 @@
   "targets": [
    "全体",
    "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "the_adelaide_rifles": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "友方总部",
+   "手牌"
   ],
   "tagSource": "规则"
  },

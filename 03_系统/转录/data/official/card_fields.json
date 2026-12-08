@@ -49919,5 +49919,2823 @@
    "友方单位"
   ],
   "tagSource": "规则"
+ },
+ "0k_战火号召_日本_铁卡_指令_ABCD 包围网.jpg": {
+  "officialId": "abcd_encirclement",
+  "officialName": "ABCD 包围网",
+  "cardName": "ABCD 包围网",
+  "importCode": "FN",
+  "pool": "活跃",
+  "english": "ABCD ENCIRCLEMENT",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "抽牌"
+  ],
+  "targets": [
+   "友方总部"
+  ],
+  "tagSource": "规则"
+ },
+ "0k_战火号召_苏联_银卡_步兵_单位_潘菲洛夫师_闪击_0123.jpg": {
+  "officialId": "panfilovs_division",
+  "officialName": "潘菲洛夫师",
+  "cardName": "潘菲洛夫师",
+  "importCode": "ET",
+  "pool": "活跃",
+  "english": "PANFILOV'S DIVISION",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "回合结束"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "友方总部"
+  ],
+  "tagSource": "规则"
+ },
+ "1k_战火号召_法国_铜卡_步兵_单位_外籍兵团第 13 半旅_动员_1113.jpg": {
+  "officialId": "13e_dble",
+  "officialName": "外籍兵团第 13 半旅",
+  "cardName": "外籍兵团第 13 半旅",
+  "importCode": "EQ",
+  "pool": "活跃",
+  "english": "13e DBLE",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益",
+   "资源"
+  ],
+  "targets": [
+   "全体",
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "1k_战火号召_日本_铜卡_步兵_单位_步兵第二十八联队_闪击_1011.jpg": {
+  "officialId": "28th_infantry_detachment",
+  "officialName": "步兵第二十八联队",
+  "cardName": "步兵第二十八联队",
+  "importCode": "FX",
+  "pool": "活跃",
+  "english": "28th INFANTRY DETACHMENT",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "友方总部"
+  ],
+  "tagSource": "规则"
+ },
+ "1k_战火号召_波兰_铜卡_步兵_单位_第 7 步兵团_闪击_1113.jpg": {
+  "officialId": "7th_infantry_regiment",
+  "officialName": "第 7 步兵团",
+  "cardName": "第 7 步兵团",
+  "importCode": "Fp",
+  "pool": "活跃",
+  "english": "7th INFANTRY REGIMENT",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "1k_战火号召_美国_铜卡_指令_阿拉莫侦察队.jpg": {
+  "officialId": "alamo_scouts",
+  "officialName": "阿拉莫侦察队",
+  "cardName": "阿拉莫侦察队",
+  "importCode": "Ev",
+  "pool": "活跃",
+  "english": "ALAMO SCOUTS",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "资源"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "1k_战火号召_日本_铜卡_指令_战列舰泊区.jpg": {
+  "officialId": "battleship_row",
+  "officialName": "战列舰泊区",
+  "cardName": "战列舰泊区",
+  "importCode": "FJ",
+  "pool": "活跃",
+  "english": "BATTLESHIP ROW",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "抑制",
+   "压制"
+  ],
+  "targets": [
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "1k_战火号召_美国_铁卡_指令_FBI 兄弟会.jpg": {
+  "officialId": "brotherhood_of_the_fbi",
+  "officialName": "FBI 兄弟会",
+  "cardName": "FBI 兄弟会",
+  "importCode": "Et",
+  "pool": "活跃",
+  "english": "BROTHERHOOD OF THE FBI",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益",
+   "资源"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "1k_战火号召_美国_铁卡_反制_反炮兵作战.jpg": {
+  "officialId": "counterbattery",
+  "officialName": "反炮兵作战",
+  "cardName": "反炮兵作战",
+  "importCode": "Er",
+  "pool": "活跃",
+  "english": "COUNTER-BATTERY",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "攻击"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "敌方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "1k_战火号召_德国_铁卡_步兵_单位_克罗地亚军团_闪击_1113.jpg": {
+  "officialId": "croatian_legion",
+  "officialName": "克罗地亚军团",
+  "cardName": "克罗地亚军团",
+  "importCode": "Fk",
+  "pool": "活跃",
+  "english": "CROATIAN LEGION",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "全体"
+  ],
+  "tagSource": "规则"
+ },
+ "1k_战火号召_英国_铜卡_反制_苦胜.jpg": {
+  "officialId": "disastrous_victory",
+  "officialName": "苦胜",
+  "cardName": "苦胜",
+  "importCode": "Ey",
+  "pool": "活跃",
+  "english": "DISASTROUS VICTORY",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "攻击"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "敌方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "1k_战火号召_英国_铁卡_指令_干预.jpg": {
+  "officialId": "intervention",
+  "officialName": "干预",
+  "cardName": "干预",
+  "importCode": "Ez",
+  "pool": "活跃",
+  "english": "INTERVENTION",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "移动"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "1k_战火号召_德国_铁卡_指令_侵入.jpg": {
+  "officialId": "invasion",
+  "officialName": "侵入",
+  "cardName": "侵入",
+  "importCode": "Fb",
+  "pool": "活跃",
+  "english": "INVASION",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "1k_战火号召_意大利_铜卡_坦克_单位_L3／35_闪击_1112.jpg": {
+  "officialId": "l335",
+  "officialName": "L3/35",
+  "cardName": "L3／35",
+  "importCode": "Fu",
+  "pool": "活跃",
+  "english": "L3/35",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "敌方总部",
+   "友方总部"
+  ],
+  "tagSource": "规则"
+ },
+ "1k_战火号召_美国_铁卡_步兵_单位_麦瑞尔突击队_闪击_1011.jpg": {
+  "officialId": "merrils_marauders",
+  "officialName": "麦瑞尔突击队",
+  "cardName": "麦瑞尔突击队",
+  "importCode": "El",
+  "pool": "活跃",
+  "english": "MERRIL'S MARAUDERS",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "增益",
+   "资源"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "1k_战火号召_日本_银卡_步兵_单位_新潟联队_烟幕_1112.jpg": {
+  "officialId": "niigata_regiment",
+  "officialName": "新潟联队",
+  "cardName": "新潟联队",
+  "importCode": "FY",
+  "pool": "活跃",
+  "english": "NIIGATA REGIMENT",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "1k_战火号召_苏联_铁卡_指令_爱国号召.jpg": {
+  "officialId": "patriotic_appeal",
+  "officialName": "爱国号召",
+  "cardName": "爱国号召",
+  "importCode": "F4",
+  "pool": "活跃",
+  "english": "PATRIOTIC APPEAL",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "增益"
+  ],
+  "targets": [
+   "友方总部",
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "1k_战火号召_苏联_铁卡_指令_复编.jpg": {
+  "officialId": "reactivation",
+  "officialName": "复编",
+  "cardName": "复编",
+  "importCode": "F1",
+  "pool": "活跃",
+  "english": "REACTIVATION",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "消灭"
+  ],
+  "effects": [
+   "消灭"
+  ],
+  "targets": [
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "1k_战火号召_德国_金卡_指令_诱敌深入.jpg": {
+  "officialId": "set_up_to_fall",
+  "officialName": "诱敌深入",
+  "cardName": "诱敌深入",
+  "importCode": "Fc",
+  "pool": "活跃",
+  "english": "SET UP TO FALL",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "亡计"
+  ],
+  "effects": [
+   "抽牌"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "1k_战火号召_英国_铁卡_坦克_单位_T17E1 猎鹿犬_奋战_1112.jpg": {
+  "officialId": "t17e1_staghound",
+  "officialName": "T17E1 猎鹿犬",
+  "cardName": "T17E1 猎鹿犬",
+  "importCode": "EK",
+  "pool": "活跃",
+  "english": "T17E1 STAGHOUND",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "友方总部",
+   "友方单位",
+   "自身"
+  ],
+  "tagSource": "规则"
+ },
+ "1k_战火号召_德国_铁卡_指令_战术机动.jpg": {
+  "officialId": "tactical_maneuvers",
+  "officialName": "战术机动",
+  "cardName": "战术机动",
+  "importCode": "Fd",
+  "pool": "活跃",
+  "english": "TACTICAL MANEUVERS",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_日本_铜卡_步兵_单位_步兵第百五十四联队_闪击_2121.jpg": {
+  "officialId": "154th_regiment",
+  "officialName": "步兵第百五十四联队",
+  "cardName": "步兵第百五十四联队",
+  "importCode": "FS",
+  "pool": "活跃",
+  "english": "154th REGIMENT",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "开发"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_英国_铁卡_步兵_单位_第 1 加拿大伞兵营_无_2114.jpg": {
+  "officialId": "1st_canadian_parachute",
+  "officialName": "第 1 加拿大伞兵营",
+  "cardName": "第 1 加拿大伞兵营",
+  "importCode": "FU",
+  "pool": "活跃",
+  "english": "1st CANADIAN PARACHUTE",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "友方总部"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_苏联_铜卡_步兵_单位_巴萨吉诺第 211 团_守护_2115.jpg": {
+  "officialId": "211th_basargino",
+  "officialName": "巴萨吉诺第 211 团",
+  "cardName": "巴萨吉诺第 211 团",
+  "importCode": "EX",
+  "pool": "活跃",
+  "english": "211th BASARGINO",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_苏联_铁卡_步兵_单位_步兵第 52 团_无_2112.jpg": {
+  "officialId": "52nd_rifle_regiment",
+  "officialName": "步兵第 52 团",
+  "cardName": "步兵第 52 团",
+  "importCode": "EV",
+  "pool": "活跃",
+  "english": "52nd RIFLE REGIMENT",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "伤害",
+   "增益"
+  ],
+  "targets": [
+   "友方总部",
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_德国_铜卡_指令_勃兰登堡部队.jpg": {
+  "officialId": "brandenburgers",
+  "officialName": "勃兰登堡部队",
+  "cardName": "勃兰登堡部队",
+  "importCode": "F8",
+  "pool": "活跃",
+  "english": "BRANDENBURGERS",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "敌方单位",
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_美国_铜卡_步兵_单位_航母飞机勤务队_无_2102.jpg": {
+  "officialId": "casu",
+  "officialName": "航母飞机勤务队",
+  "cardName": "航母飞机勤务队",
+  "importCode": "En",
+  "pool": "活跃",
+  "english": "CASU",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益",
+   "资源"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_德国_铜卡_指令_命令与征服.jpg": {
+  "officialId": "command_and_conquer",
+  "officialName": "命令与征服",
+  "cardName": "命令与征服",
+  "importCode": "F9",
+  "pool": "活跃",
+  "english": "COMMAND AND CONQUER",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "敌方总部",
+   "敌方单位",
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_英国_铜卡_指令_守卫隘口.jpg": {
+  "officialId": "defend_the_pass",
+  "officialName": "守卫隘口",
+  "cardName": "守卫隘口",
+  "importCode": "Ex",
+  "pool": "活跃",
+  "english": "DEFEND THE PASS",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "压制",
+   "增益"
+  ],
+  "targets": [
+   "友方总部",
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_芬兰_铁卡_指令_出击时刻.jpg": {
+  "officialId": "go_time",
+  "officialName": "出击时刻",
+  "cardName": "出击时刻",
+  "importCode": "EM",
+  "pool": "活跃",
+  "english": "GO TIME",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "回合结束"
+  ],
+  "effects": [
+   "抽牌",
+   "增益",
+   "资源"
+  ],
+  "targets": [
+   "牌堆"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_苏联_铜卡_指令_射界.jpg": {
+  "officialId": "line_of_fire",
+  "officialName": "射界",
+  "cardName": "射界",
+  "importCode": "FR",
+  "pool": "活跃",
+  "english": "LINE OF FIRE",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "抉择"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "友方总部"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_美国_铁卡_坦克_单位_M3A1 撒旦_冲击_2132.jpg": {
+  "officialId": "m3a1_satan",
+  "officialName": "M3A1 撒旦",
+  "cardName": "M3A1 撒旦",
+  "importCode": "Em",
+  "pool": "活跃",
+  "english": "M3A1 SATAN",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "抽牌",
+   "资源",
+   "移动"
+  ],
+  "targets": [
+   "手牌",
+   "牌堆"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_英国_银卡_指令_梅塔克萨斯防线.jpg": {
+  "officialId": "metaxas_line",
+  "officialName": "梅塔克萨斯防线",
+  "cardName": "梅塔克萨斯防线",
+  "importCode": "EA",
+  "pool": "活跃",
+  "english": "METAXAS LINE",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_日本_铁卡_步兵_单位_冈山联队_闪击_2012.jpg": {
+  "officialId": "okayama_regiment",
+  "officialName": "冈山联队",
+  "cardName": "冈山联队",
+  "importCode": "FT",
+  "pool": "活跃",
+  "english": "OKAYAMA REGIMENT",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_德国_银卡_步兵_单位_奥尔登堡团_无_2143.jpg": {
+  "officialId": "oldenburg_regiment",
+  "officialName": "奥尔登堡团",
+  "cardName": "奥尔登堡团",
+  "importCode": "Fl",
+  "pool": "活跃",
+  "english": "OLDENBURG REGIMENT",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "抽牌"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_苏联_银卡_指令_谋定攻势.jpg": {
+  "officialId": "planned_offensive",
+  "officialName": "谋定攻势",
+  "cardName": "谋定攻势",
+  "importCode": "F3",
+  "pool": "活跃",
+  "english": "PLANNED OFFENSIVE",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_日本_银卡_指令_挺进集团.jpg": {
+  "officialId": "raiding_group",
+  "officialName": "挺进集团",
+  "cardName": "挺进集团",
+  "importCode": "FI",
+  "pool": "活跃",
+  "english": "RAIDING GROUP",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "开发"
+  ],
+  "targets": [
+   "友方总部"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_意大利_铁卡_指令_红海舰队.jpg": {
+  "officialId": "red_sea_flotilla",
+  "officialName": "红海舰队",
+  "cardName": "红海舰队",
+  "importCode": "Fs",
+  "pool": "活跃",
+  "english": "RED SEA FLOTILLA",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "增益"
+  ],
+  "targets": [
+   "敌方总部",
+   "友方总部"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_日本_金卡_指令_仰光之路.jpg": {
+  "officialId": "road_to_rangoon",
+  "officialName": "仰光之路",
+  "cardName": "仰光之路",
+  "importCode": "FH",
+  "pool": "活跃",
+  "english": "ROAD TO RANGOON",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "全体",
+   "友方总部",
+   "友方单位",
+   "自身"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_美国_金卡_步兵_单位_马恩河磐石师_闪击_动员_2133.jpg": {
+  "officialId": "rock_of_the_marne",
+  "officialName": "马恩河磐石师",
+  "cardName": "马恩河磐石师",
+  "importCode": "Ek",
+  "pool": "活跃",
+  "english": "ROCK OF THE MARNE",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "资源"
+  ],
+  "targets": [
+   "全体"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_德国_铜卡_坦克_单位_Sd KFz 232 六轮型_无_2123.jpg": {
+  "officialId": "sd_kfz_2326_rad",
+  "officialName": "Sd KFz 232 六轮型",
+  "cardName": "Sd KFz 232 六轮型",
+  "importCode": "FO",
+  "pool": "活跃",
+  "english": "Sd KFz 232/6 RAD",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_苏联_铜卡_指令_敌后打击.jpg": {
+  "officialId": "strike_at_the_rear",
+  "officialName": "敌后打击",
+  "cardName": "敌后打击",
+  "importCode": "F0",
+  "pool": "活跃",
+  "english": "STRIKE AT THE REAR",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "抉择"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_德国_银卡_指令_盟约扩张.jpg": {
+  "officialId": "the_pact_expands",
+  "officialName": "盟约扩张",
+  "cardName": "盟约扩张",
+  "importCode": "Fe",
+  "pool": "活跃",
+  "english": "THE PACT EXPANDS",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "敌方总部"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_日本_铁卡_指令_泰国胜利纪念碑.jpg": {
+  "officialId": "victory_monument",
+  "officialName": "泰国胜利纪念碑",
+  "cardName": "泰国胜利纪念碑",
+  "importCode": "FG",
+  "pool": "活跃",
+  "english": "VICTORY MONUMENT",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "亡计"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "友方总部",
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "2k_战火号召_波兰_铁卡_反制_西盘半岛.jpg": {
+  "officialId": "westerplatte",
+  "officialName": "西盘半岛",
+  "cardName": "西盘半岛",
+  "importCode": "Fr",
+  "pool": "活跃",
+  "english": "WESTERPLATTE",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "敌方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "3k_战火号召_德国_铁卡_步兵_单位_第 115 装甲掷弹兵团_闪击_3124.jpg": {
+  "officialId": "115_panzergrenadier",
+  "officialName": "第 115 装甲掷弹兵团",
+  "cardName": "第 115 装甲掷弹兵团",
+  "importCode": "Ff",
+  "pool": "活跃",
+  "english": "115. PANZERGRENADIER",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "3k_战火号召_美国_铁卡_步兵_单位_第 16 步兵团_闪击_3134.jpg": {
+  "officialId": "16th_infantry_regiment",
+  "officialName": "第 16 步兵团",
+  "cardName": "第 16 步兵团",
+  "importCode": "Eo",
+  "pool": "活跃",
+  "english": "16th INFANTRY REGIMENT",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益",
+   "资源"
+  ],
+  "targets": [
+   "全体",
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "3k_战火号召_苏联_铜卡_步兵_单位_步兵第 172 团_无_3105.jpg": {
+  "officialId": "172nd_rifle_regiment",
+  "officialName": "步兵第 172 团",
+  "cardName": "步兵第 172 团",
+  "importCode": "EY",
+  "pool": "活跃",
+  "english": "172nd RIFLE REGIMENT",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "增益"
+  ],
+  "targets": [
+   "友方总部",
+   "友方单位",
+   "自身"
+  ],
+  "tagSource": "规则"
+ },
+ "3k_战火号召_法国_银卡_步兵_单位_第 1 摩洛哥斯帕希骑兵团_守护_动员_3117.jpg": {
+  "officialId": "1er_spahis_marocains",
+  "officialName": "第 1 摩洛哥斯帕希骑兵团",
+  "cardName": "第 1 摩洛哥斯帕希骑兵团",
+  "importCode": "FV",
+  "pool": "活跃",
+  "english": "1er SPAHIS MAROCAINS",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "友方总部",
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "3k_战火号召_日本_铁卡_步兵_单位_第二十三步兵团_无_3132.jpg": {
+  "officialId": "23rd_infantry_brigade",
+  "officialName": "第二十三步兵团",
+  "cardName": "第二十三步兵团",
+  "importCode": "FK",
+  "pool": "活跃",
+  "english": "23rd INFANTRY BRIGADE",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "部署",
+   "回合结束"
+  ],
+  "effects": [
+   "抽牌"
+  ],
+  "targets": [
+   "友方总部"
+  ],
+  "tagSource": "规则"
+ },
+ "3k_战火号召_德国_铜卡_步兵_单位_第 580 步兵团_无_3134.jpg": {
+  "officialId": "580_infantry_regiment",
+  "officialName": "第 580 步兵团",
+  "cardName": "第 580 步兵团",
+  "importCode": "Fi",
+  "pool": "活跃",
+  "english": "580. INFANTRY REGIMENT",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "增益"
+  ],
+  "targets": [
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "3k_战火号召_日本_银卡_步兵_单位_旭川联队_守护_3134.jpg": {
+  "officialId": "asahikawa_regiment",
+  "officialName": "旭川联队",
+  "cardName": "旭川联队",
+  "importCode": "FD",
+  "pool": "活跃",
+  "english": "ASAHIKAWA REGIMENT",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "回合开始",
+   "回合结束"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "友方总部"
+  ],
+  "tagSource": "规则"
+ },
+ "3k_战火号召_芬兰_银卡_轰炸机_单位_布伦亨 Mk IV FI_闪击_3223.jpg": {
+  "officialId": "blenheim_mk_iv_fi",
+  "officialName": "布伦亨 Mk IV FI",
+  "cardName": "布伦亨 Mk IV FI",
+  "importCode": "EN",
+  "pool": "活跃",
+  "english": "BLENHEIM Mk IV FI",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "回合结束",
+   "攻击"
+  ],
+  "effects": [
+   "抽牌"
+  ],
+  "targets": [
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "3k_战火号召_英国_金卡_反制_朝暮时分.jpg": {
+  "officialId": "dawn_and_dusk",
+  "officialName": "朝暮时分",
+  "cardName": "朝暮时分",
+  "importCode": "Ew",
+  "pool": "活跃",
+  "english": "DAWN AND DUSK",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "敌方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "3k_战火号召_苏联_银卡_步兵_单位_德布勒森师_守护_3126.jpg": {
+  "officialId": "debrecen_division",
+  "officialName": "德布勒森师",
+  "cardName": "德布勒森师",
+  "importCode": "F7",
+  "pool": "活跃",
+  "english": "DEBRECEN DIVISION",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "3k_战火号召_英国_铜卡_步兵_单位_埃塞克斯团_守护_3117.jpg": {
+  "officialId": "essex_regiment",
+  "officialName": "埃塞克斯团",
+  "cardName": "埃塞克斯团",
+  "importCode": "EG",
+  "pool": "活跃",
+  "english": "ESSEX REGIMENT",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益",
+   "资源"
+  ],
+  "targets": [
+   "全体",
+   "友方总部"
+  ],
+  "tagSource": "规则"
+ },
+ "3k_战火号召_日本_铜卡_指令_孤注一掷.jpg": {
+  "officialId": "final_attack",
+  "officialName": "孤注一掷",
+  "cardName": "孤注一掷",
+  "importCode": "FL",
+  "pool": "活跃",
+  "english": "FINAL ATTACK",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "3k_战火号召_德国_银卡_指令_击溃.jpg": {
+  "officialId": "humble",
+  "officialName": "击溃",
+  "cardName": "击溃",
+  "importCode": "Fa",
+  "pool": "活跃",
+  "english": "HUMBLE",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "消灭"
+  ],
+  "targets": [
+   "敌方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "3k_战火号召_芬兰_铜卡_步兵_单位_第 23 步兵团_守护_冲击_3117.jpg": {
+  "officialId": "infantry_regiment_23",
+  "officialName": "第 23 步兵团",
+  "cardName": "第 23 步兵团",
+  "importCode": "EO",
+  "pool": "活跃",
+  "english": "INFANTRY REGIMENT 23",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "资源"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "3k_战火号召_波兰_银卡_坦克_单位_M3A1 斯图亚特 PL_守护_3124.jpg": {
+  "officialId": "m3a1_stuart_pl",
+  "officialName": "M3A1 斯图亚特 PL",
+  "cardName": "M3A1 斯图亚特 PL",
+  "importCode": "FW",
+  "pool": "活跃",
+  "english": "M3A1 STUART PL",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "3k_战火号召_英国_铁卡_指令_影子计划.jpg": {
+  "officialId": "shadow_scheme",
+  "officialName": "影子计划",
+  "cardName": "影子计划",
+  "importCode": "EB",
+  "pool": "活跃",
+  "english": "SHADOW SCHEME",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "亡计"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "3k_战火号召_澳新_铁卡_指令_低语死神.jpg": {
+  "officialId": "whispering_death",
+  "officialName": "低语死神",
+  "cardName": "低语死神",
+  "importCode": "Ed",
+  "pool": "活跃",
+  "english": "WHISPERING DEATH",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "手牌"
+  ],
+  "tagSource": "规则"
+ },
+ "4k_战火号召_德国_铁卡_步兵_单位_第 159 步兵团_冲击_4145.jpg": {
+  "officialId": "159_infantry_regiment",
+  "officialName": "第 159 步兵团",
+  "cardName": "第 159 步兵团",
+  "importCode": "Fh",
+  "pool": "活跃",
+  "english": "159. INFANTRY REGIMENT",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "消灭"
+  ],
+  "effects": [
+   "消灭",
+   "增益"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "4k_战火号召_英国_铁卡_步兵_单位_第 6 廓尔喀团_动员_4145.jpg": {
+  "officialId": "6th_gurkha_rifles",
+  "officialName": "第 6 廓尔喀团",
+  "cardName": "第 6 廓尔喀团",
+  "importCode": "EF",
+  "pool": "活跃",
+  "english": "6th GURKHA RIFLES",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "全体",
+   "友方总部",
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "4k_战火号召_苏联_银卡_指令_不期而遇.jpg": {
+  "officialId": "chance_encounter",
+  "officialName": "不期而遇",
+  "cardName": "不期而遇",
+  "importCode": "F6",
+  "pool": "活跃",
+  "english": "CHANCE ENCOUNTER",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "牌堆"
+  ],
+  "tagSource": "规则"
+ },
+ "4k_战火号召_日本_金卡_步兵_单位_步兵第七十联队_闪击_奋战_守护_4-0-12-4.jpg": {
+  "officialId": "demons_of_tanba",
+  "officialName": "步兵第七十联队",
+  "cardName": "步兵第七十联队",
+  "importCode": "FC",
+  "pool": "活跃",
+  "english": "DEMONS OF TANBA",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "减益"
+  ],
+  "targets": [
+   "友方总部"
+  ],
+  "tagSource": "规则"
+ },
+ "4k_战火号召_法国_铁卡_指令_帝国国防委员会.jpg": {
+  "officialId": "empire_defense_council",
+  "officialName": "帝国国防委员会",
+  "cardName": "帝国国防委员会",
+  "importCode": "EP",
+  "pool": "活跃",
+  "english": "EMPIRE DEFENSE COUNCIL",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "4k_战火号召_美国_铜卡_指令_飞虎队.jpg": {
+  "officialId": "flying_tigers",
+  "officialName": "飞虎队",
+  "cardName": "飞虎队",
+  "importCode": "Eq",
+  "pool": "活跃",
+  "english": "FLYING TIGERS",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "4k_战火号召_日本_铁卡_轰炸机_单位_Ki-48 九九轻爆_无_4243.jpg": {
+  "officialId": "ki48_lily",
+  "officialName": "Ki-48 九九轻爆",
+  "cardName": "Ki-48 九九轻爆",
+  "importCode": "Fy",
+  "pool": "活跃",
+  "english": "Ki-48 LILY",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "资源"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "4k_战火号召_苏联_金卡_坦克_单位_OB-3 装甲列车_守护_重甲 1_4436.jpg": {
+  "officialId": "ob3_armored_train",
+  "officialName": "OB-3 装甲列车",
+  "cardName": "OB-3 装甲列车",
+  "importCode": "EU",
+  "pool": "活跃",
+  "english": "OB-3 ARMORED TRAIN",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "回合结束"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "4k_战火号召_澳新_铜卡_轰炸机_单位_RAAF 英俊战士 Mk 21_烟幕_4233.jpg": {
+  "officialId": "raaf_beaufighter_mk_21",
+  "officialName": "RAAF 英俊战士 Mk 21",
+  "cardName": "RAAF 英俊战士 Mk 21",
+  "importCode": "Ee",
+  "pool": "活跃",
+  "english": "RAAF BEAUFIGHTER Mk 21",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "4k_战火号召_美国_铜卡_步兵_单位_桑帕约团_无_4366.jpg": {
+  "officialId": "sampaio_regiment",
+  "officialName": "桑帕约团",
+  "cardName": "桑帕约团",
+  "importCode": "Ej",
+  "pool": "活跃",
+  "english": "SAMPAIO REGIMENT",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "增益",
+   "资源"
+  ],
+  "targets": [
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "4k_战火号召_英国_银卡_战斗机_单位_海火 Mk XV_无_4233.jpg": {
+  "officialId": "seafire_mk_xv",
+  "officialName": "海火 Mk XV",
+  "cardName": "海火 Mk XV",
+  "importCode": "Gd",
+  "pool": "活跃",
+  "english": "SEAFIRE Mk XV",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "回合结束"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "全体",
+   "友方总部"
+  ],
+  "tagSource": "规则"
+ },
+ "4k_战火号召_澳新_银卡_步兵_单位_阿德莱德步枪兵团_守护_4136.jpg": {
+  "officialId": "the_adelaide_rifles",
+  "officialName": "阿德莱德步枪兵团",
+  "cardName": "阿德莱德步枪兵团",
+  "importCode": "Ef",
+  "pool": "活跃",
+  "english": "THE ADELAIDE RIFLES",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "友方总部",
+   "手牌"
+  ],
+  "tagSource": "规则"
+ },
+ "4k_战火号召_美国_金卡_步兵_单位_雷鸟师_闪击_4155.jpg": {
+  "officialId": "thunderbird",
+  "officialName": "雷鸟师",
+  "cardName": "雷鸟师",
+  "importCode": "Eh",
+  "pool": "活跃",
+  "english": "THUNDERBIRD",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "资源"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "4k_战火号召_苏联_铁卡_步兵_单位_图瓦人民革命军_无_4155.jpg": {
+  "officialId": "tuvan_peoples_army",
+  "officialName": "图瓦人民革命军",
+  "cardName": "图瓦人民革命军",
+  "importCode": "ES",
+  "pool": "活跃",
+  "english": "TUVAN PEOPLE'S ARMY",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "伤害",
+   "增益"
+  ],
+  "targets": [
+   "友方总部"
+  ],
+  "tagSource": "规则"
+ },
+ "4k_战火号召_英国_银卡_指令_安全保证.jpg": {
+  "officialId": "war_guarantees",
+  "officialName": "安全保证",
+  "cardName": "安全保证",
+  "importCode": "EC",
+  "pool": "活跃",
+  "english": "WAR GUARANTEES",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "5k_战火号召_苏联_铁卡_步兵_单位_步兵第 163 团_伏击_冲击_5164.jpg": {
+  "officialId": "163rd_rifles",
+  "officialName": "步兵第 163 团",
+  "cardName": "步兵第 163 团",
+  "importCode": "EZ",
+  "pool": "活跃",
+  "english": "163rd RIFLES",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "5k_战火号召_英国_铜卡_步兵_单位_德兰士瓦苏格兰团第 1 营_动员_5156.jpg": {
+  "officialId": "1st_transvaal",
+  "officialName": "德兰士瓦苏格兰团第 1 营",
+  "cardName": "德兰士瓦苏格兰团第 1 营",
+  "importCode": "EE",
+  "pool": "活跃",
+  "english": "1st TRANSVAAL",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "增益"
+  ],
+  "targets": [
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "5k_战火号召_意大利_银卡_步兵_单位_普雷斯蒂纳里第 7 营_守护_5147.jpg": {
+  "officialId": "7th_prestinari",
+  "officialName": "普雷斯蒂纳里第 7 营",
+  "cardName": "普雷斯蒂纳里第 7 营",
+  "importCode": "FQ",
+  "pool": "活跃",
+  "english": "7th PRESTINARI",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害"
+  ],
+  "targets": [
+   "友方总部"
+  ],
+  "tagSource": "规则"
+ },
+ "5k_战火号召_日本_银卡_指令_空中突袭.jpg": {
+  "officialId": "air_raid",
+  "officialName": "空中突袭",
+  "cardName": "空中突袭",
+  "importCode": "FM",
+  "pool": "活跃",
+  "english": "AIR RAID",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "压制"
+  ],
+  "targets": [
+   "全体"
+  ],
+  "tagSource": "规则"
+ },
+ "5k_战火号召_美国_银卡_指令_阿兹特克雄鹰.jpg": {
+  "officialId": "aztec_eagles",
+  "officialName": "阿兹特克雄鹰",
+  "cardName": "阿兹特克雄鹰",
+  "importCode": "Eu",
+  "pool": "活跃",
+  "english": "AZTEC EAGLES",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "消灭",
+   "资源"
+  ],
+  "targets": [
+   "全体"
+  ],
+  "tagSource": "规则"
+ },
+ "5k_战火号召_日本_金卡_步兵_单位_义烈空挺队_冲击_5152.jpg": {
+  "officialId": "giretsu_kuteitai",
+  "officialName": "义烈空挺队",
+  "cardName": "义烈空挺队",
+  "importCode": "FB",
+  "pool": "活跃",
+  "english": "GIRETSU KUTEITAI",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "伤害",
+   "消灭"
+  ],
+  "targets": [
+   "友方总部",
+   "敌方单位",
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "5k_战火号召_英国_银卡_步兵_单位_桀骜六团_奋战_5146.jpg": {
+  "officialId": "saucy_sixth",
+  "officialName": "桀骜六团",
+  "cardName": "桀骜六团",
+  "importCode": "EI",
+  "pool": "活跃",
+  "english": "SAUCY SIXTH",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "友方总部"
+  ],
+  "tagSource": "规则"
+ },
+ "5k_战火号召_德国_金卡_步兵_单位_塔特拉师_闪击_5155.jpg": {
+  "officialId": "tatra_division",
+  "officialName": "塔特拉师",
+  "cardName": "塔特拉师",
+  "importCode": "Fo",
+  "pool": "活跃",
+  "english": "TATRA DIVISION",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "移动"
+  ],
+  "targets": [
+   "手牌"
+  ],
+  "tagSource": "规则"
+ },
+ "5k_战火号召_英国_金卡_指令_Y 部.jpg": {
+  "officialId": "y_service",
+  "officialName": "Y 部",
+  "cardName": "Y 部",
+  "importCode": "ED",
+  "pool": "活跃",
+  "english": "Y SERVICE",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "增益"
+  ],
+  "targets": [
+   "全体"
+  ],
+  "tagSource": "规则"
+ },
+ "6k_战火号召_德国_金卡_步兵_单位_第 125 边防团_无_6146.jpg": {
+  "officialId": "125_border_defense",
+  "officialName": "第 125 边防团",
+  "cardName": "第 125 边防团",
+  "importCode": "FP",
+  "pool": "活跃",
+  "english": "125. BORDER DEFENSE",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "敌方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "6k_战火号召_苏联_金卡_指令_激战.jpg": {
+  "officialId": "raging_battle",
+  "officialName": "激战",
+  "cardName": "激战",
+  "importCode": "F2",
+  "pool": "活跃",
+  "english": "RAGING BATTLE",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "消灭"
+  ],
+  "targets": [
+   "全体"
+  ],
+  "tagSource": "规则"
+ },
+ "6k_战火号召_美国_银卡_步兵_单位_迷失营_动员_冲击_6236.jpg": {
+  "officialId": "the_lost_battalion",
+  "officialName": "迷失营",
+  "cardName": "迷失营",
+  "importCode": "Ei",
+  "pool": "活跃",
+  "english": "THE LOST BATTALION",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "抽牌"
+  ],
+  "targets": [
+   "友方单位",
+   "牌堆"
+  ],
+  "tagSource": "规则"
+ },
+ "6k_战火号召_美国_银卡_战斗机_单位_USAAF 喷火 Mk V_无_6255.jpg": {
+  "officialId": "usaaf_spitfire_mk_v",
+  "officialName": "USAAF 喷火 Mk V",
+  "cardName": "USAAF 喷火 Mk V",
+  "importCode": "Eg",
+  "pool": "活跃",
+  "english": "USAAF SPITFIRE Mk V",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "7k_战火号召_苏联_金卡_步兵_单位_伏罗希洛夫第 51 师_闪击_冲击_7188.jpg": {
+  "officialId": "51st_voroshilov",
+  "officialName": "伏罗希洛夫第 51 师",
+  "cardName": "伏罗希洛夫第 51 师",
+  "importCode": "EW",
+  "pool": "活跃",
+  "english": "51st VOROSHILOV",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "部署"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "7k_战火号召_德国_银卡_步兵_单位_第 90 掷弹兵团_无_7277.jpg": {
+  "officialId": "90_grenadier",
+  "officialName": "第 90 掷弹兵团",
+  "cardName": "第 90 掷弹兵团",
+  "importCode": "Fj",
+  "pool": "活跃",
+  "english": "90. GRENADIER",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "消灭"
+  ],
+  "effects": [
+   "消灭"
+  ],
+  "targets": [
+   "敌方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "7k_战火号召_英国_金卡_步兵_单位_铁背团_守护_7258.jpg": {
+  "officialId": "the_steelbacks",
+  "officialName": "铁背团",
+  "cardName": "铁背团",
+  "importCode": "EL",
+  "pool": "活跃",
+  "english": "THE STEELBACKS",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "8k_战火号召_美国_银卡_指令_密码通信兵.jpg": {
+  "officialId": "code_talkers",
+  "officialName": "密码通信兵",
+  "cardName": "密码通信兵",
+  "importCode": "Es",
+  "pool": "活跃",
+  "english": "CODE TALKERS",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "敌方单位",
+   "友方单位"
+  ],
+  "tagSource": "规则"
+ },
+ "8k_战火号召_美国_金卡_指令_凝固汽油.jpg": {
+  "officialId": "napalm",
+  "officialName": "凝固汽油",
+  "cardName": "凝固汽油",
+  "importCode": "Ep",
+  "pool": "活跃",
+  "english": "NAPALM",
+  "version": "官方v55",
+  "officialStatus": "新建",
+  "category": "官方",
+  "variant": "无",
+  "playable": true,
+  "baseCard": "",
+  "language": "zh-Hans",
+  "aliases": [],
+  "fromRelations": [],
+  "toRelations": [],
+  "relationSource": "",
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "伤害",
+   "资源"
+  ],
+  "targets": [
+   "全体",
+   "敌方单位"
+  ],
+  "tagSource": "规则"
  }
 }

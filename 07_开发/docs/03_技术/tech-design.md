@@ -2,12 +2,13 @@
 
 > 最后核对：2026-12-04　对象：`05_KARDS 工作台`（v0.6.0 / P9）
 > 2026-12-08：§6 前端按 T34 整改后的结构重写，§3 / §4 / §9 / §10 各改了一两行；其余章节和行号仍是 12-04 核对的，以代码为准。
+> 2026-12-09：§6 按「功能接线完成」更新（`live.js` / `live.css`、首页真实内容、两边导航互通、旧前端顶栏高度契约）；§9、§10 各补一句。
 > 目的：让接手的 AI 知道**东西在哪、怎么串起来、哪里不能碰**；实现细节以代码为准，本文只写结构性事实。
 
 ## 1. 分层与数据流
 
 ```text
-02_卡牌图片库 (1646 张 416×585)          01_卡牌数据库 (md + frontmatter)
+02_卡牌图片库 (1741 张 416×585)          01_卡牌数据库 (md + frontmatter)
         │                                        │
         └──────── 03_系统/转录/scripts 流水线 ────┘
               parse → ingest → check → build_pages → export
@@ -85,28 +86,29 @@
 
 - **新前端 = 入口页 `/`，样机代码直接部署**：无构建、无打包、普通 `<script>`（不是 ES Module）。`index.html` 的内联脚本读本机记录 `localStorage['kz.scheme']`（A–E，缺省 A），用 `document.write` 写出**对应方案**的 `schemes/<X>/<X>.css` 和 `schemes/<X>/scenes.js`。页面结构和皮肤必须出自同一套方案；写死一份再改 `src` 不行（已执行的脚本不会重新加载，B–E 会全渲染成 A 的结构）。
   - `common/base.js`：共用运行时（全局 `MZ`）。`MZ.frag` 是各方案共用的片段生成器；`MZ.boot()` 按 `?p=<场景>` 渲染 body，再执行方案自己的 `window.MOUNT[scene]`。
-  - `common/data.js`：静态卡库快照（1646 张）+ 样机示例数据（7 套示例卡组、示例白板、示例动态）；`common/img/` 卡图与国徽；`common/struct.css` 只管结构契约；`common/fonts.css` 用 `local()` 引用已安装字体（思源黑体、霞鹜文楷；没装的机器回退系统字体——字体文件还没随程序发布）。
+  - `common/data.js`：卡库概览（`meta` / `facets`）+ **抽样的 289 张卡**（带图）+ 样机示例数据（7 套示例卡组、示例白板、示例动态）。`meta.cards` 的 1741 是卡库总数（T35 战火号召入库后），**卡表里并没有全部卡**——完整的卡表由 `live.js` 从接口取。`common/img/` 卡图与国徽；`common/struct.css` 只管结构契约；`common/fonts.css` 用 `local()` 引用已安装字体（思源黑体、霞鹜文楷；没装的机器回退各方案 CSS 里的后备字体，五套皮肤的字体栈都以通用字体族收尾。字体文件不随程序发布——2026-12-09 需求方决定）。
   - `schemes/{A..E}/`：各方案自己的 `scenes.js`（`SCENES` + `MOUNT`）和 `<X>.css`。皮肤文件（五份方案 CSS、`struct.css`、`data.js`）与批准样机逐字节一致，由 `design/parity.mjs` 核对。
   - 真实场景只有 `home / cards / decks / settings` 四个；`deck-edit / boards / analysis / diy` 在新前端里只是样机示例页，点链接和直接打开地址都会被 bridge 转走，进不去。
-- **`common/bridge.js`（真数据桥）**：静态路由只认前缀，**必须放在 `/common/` 下**（放根目录会 404，而且页面不报错、只是显示样机的假数据）。加载后置 `MZ.deferBoot`，等 `/api/decks`、`/api/settings` 到齐再 `MZ.boot()`（接口 3 秒不回先启动）。职责：把接口卡组字段映射成页面结构（`mainNation→main`、`cardCount→cards`、`hasReserve→status`…，按更新时间倒序）、卡组封面（存设置键 `deckCovers`，写回前先取服务端最新再合并）、`MZ.api.{createDeck,setCover,saveSettings}`、方案切换（本机记录优先 → `PUT /api/settings` 排队写入 → 整页重载）、地址分流（三个重度页和旧的 `#/decks/{id}/edit` 转到 `/app.html#/…`；样机示例的 `deck-edit` 场景转到卡组库；旧的 hash 路由地址 `/#/cards`、`#/decks/new` 等改写成 `?p=` 形式，不落到首页）。
-- **新前端里已接真实接口的只有**：方案切换、卡组列表、新建卡组 → 旧编辑器、编辑卡组、设置封面。下面这些**还是样机演示**，要用得去旧前端页面：
-  - **卡牌库不能搜索、筛选、排序**：固定显示 66 张卡，点筛选按钮只加「已选条件」标签、列表不变，命中数是写死的；没有 DIY 卡。查卡用 `/app.html#/cards`。
-  - 卡组的复制代码 / 导出图片 / 克隆 / 高亮 / 删除 / 粘贴代码导入；从卡组卡进「数据分析」。
-  - 卡牌详情和首页的「加入卡组 / 送入白板」。
-  - 设置页里除方案外的功能。「精确数值输入」开关可用（只写本机记录 `kz.precise`，旧 DIY 页会读）；「数据与备份」里的数字是示例值，按钮没接。
-  - 首页的「继续上次 / 最近动态 / 测评白板」是示例条目，「今日一卡」固定是同一张卡；界面上标的快捷键（Ctrl K、Ctrl N、Ctrl B 等）都没实现。
-  - 含 DIY 卡的卡组，封面浮层里选不到 DIY 卡（封面候选只取静态卡库里的卡）。
-- **旧前端 = `app.html`，ES Module**：`js/router.js` hash 路由 9 条（对 hash **精确匹配**，不能拼查询参数），页面 `js/pages/*.js`，公共件 `js/api.js`、`js/store.js`、`js/schemes.js`（A–E 清单）、`js/ui/{modal,toast,empty,num-field}.js`、`js/charts.js`。样式 `css/{tokens,base,components,pages,struct}.css` + `css/schemes/{A..E}.css`（与新前端同一批方案、另一套实现）。分析 / 白板 / DIY / 卡组编辑器四个重度页只有这里有真实实现；`#/`、`#/cards`、`#/decks`、`#/settings` 四个轻页面的代码还在（`/app.html#/settings` 可进），但新前端没有指向它们的入口。
-- **旧前端每次打开都把本机的 `kz.scheme` 写回服务端**（`app.js` 的 `loadSettings`）：无头测试进出旧页面后要还原服务端方案。
+- **`common/bridge.js`（真数据桥）**：静态路由只认前缀，**必须放在 `/common/` 下**（放根目录会 404，而且页面不报错、只是显示样机的假数据）。加载后置 `MZ.deferBoot`，等接口数据到齐再 `MZ.boot()`（接口 3 秒不回先启动；整页只渲染一次）。职责：把接口卡组字段映射成页面结构（`mainNation→main`、`cardCount→cards`、`hasReserve→status`…，按更新时间倒序；每套卡组留着原始卡表 `_raw`，由 `MZ.rebuildDeckLines()` 按完整卡库重算 `_lines`）、卡组封面（存设置键 `deckCovers`，写回前先取服务端最新再合并）、`MZ.api.{createDeck,setCover,saveSettings,request}`、方案切换（本机记录优先 → `PUT /api/settings` 排队写入 → 整页重载）、地址分流（三个重度页和旧的 `#/decks/{id}/edit` 转到 `/app.html#/…`；样机示例的 `deck-edit` 场景转到卡组库；旧的 hash 路由地址 `/#/cards`、`#/decks/new` 等改写成 `?p=` 形式，不落到首页）、首页真实内容（`loadHome` 把卡组 / 白板 / DIY / 备份的最近变动整理成 `MZ.recent` / `MZ.activity` / `MZ.boards`，读不到就留空，不拿示例冒充）、今日一卡（`loadDaily` 按日期从可构筑的官方卡里定一张，替换 `MZ.detailCard`）、把服务端设置留在 `MZ.settings`。页面渲染后调 `MZ.liveBoot(scene)` 交给 live.js。
+- **`common/live.js` + `common/live.css`（功能接线，2026-12-09）**：只在 bridge 加载成功时工作（`MZ.api.request` 存在 → `MZ.live = true`）；没有 bridge（样机、版式比对）时立刻退出、零副作用。**这是它存在的理由**：皮肤文件要保持与批准样机逐字节一致、样机模式下页面要与样机逐场景一致，所以新功能一律写在这里，不走 `base.js` / `scenes.js` 的样机路径；确需改样机路径时，样机源文件（`design/app-shots/redesign/src/`）要同步改。约定：
+  - 事件挂在 document 上、排在 base.js 的监听之后：base.js 先切选中样式和条件标签，live.js 再按页面上的状态查询、重渲染。
+  - 新增的界面只用 `kz-live` 前缀的类，外壳复用皮肤里现成的浮层样式（`.kz-ov` / `.kz-ov-panel.kz-dn`）；皮肤里没有提示条，提示条（toast）在 live.css，只用中性色。
+  - 卡牌库：`GET /api/cards?mode=…&limit=2000` 取整表（官方 / 混合 / DIY）后本地筛选、排序；文字搜索问服务端（`q`——卡牌正文不在列表数据里）。条件写回地址，`/?p=cards&q=…&nation=04苏联&cost=5&view=list&sort=name` 可以直接预置。列表视图只有 E 的皮肤画了样式，其余四套用 live.css 的中性表。详情栏始终跟随结果里的第一张（A / B 的皮肤会把网格第一张画成选中态）。
+  - 写接口都走真实校验：加入卡组用 `PUT /api/decks/{id}`（整份卡表，服务端校验国家与上限）；送入白板 `POST /api/boards`（新建）或 `POST /api/boards/{id}/cards`；删除卡组按设置 `confirmDeleteDeck` 决定是否先确认；「立即备份」在手动备份已满 7 份时先说明会移除最早的一份。
+  - 快捷键：Ctrl K 搜索、Ctrl , 设置、N 新建卡组、B 把详情栏里的卡送入白板（Ctrl+N 是浏览器保留键，拦不住，所以用单键 N）。
+  - 已接：卡牌库全部（筛选 / 搜索 / 排序 / 视图 / 模式、选卡、关联卡、导出列表）、送入白板、加入卡组、卡组的复制代码 / 导出图片 / 克隆 / 高亮 / 删除 / 进分析 / 粘贴代码导入、设置页全部（含导入导出、回收站、备份与恢复）、首页的检索面板与今日一卡的动作。
+- **仍是旧前端的重度页**：分析 / 白板 / DIY / 卡组编辑器（功能完整，没有按五套方案重做）。两边导航互通：入口页顶栏 → `/app.html#/…`；旧前端顶栏的字标 / 卡牌库 / 卡组库 / 设置 / 新建卡组 → 入口页；编辑器「保存并退出」→ `/?p=decks`；卡组卡的「数据分析」用 `sessionStorage['kz.analysisDeckId']` 把卡组 id 带给分析页（读一次即清）。
+- **旧前端 = `app.html`，ES Module**：`js/router.js` hash 路由 9 条（对 hash **精确匹配**，不能拼查询参数），页面 `js/pages/*.js`，公共件 `js/api.js`、`js/store.js`、`js/schemes.js`（A–E 清单）、`js/ui/{modal,toast,empty,num-field}.js`、`js/charts.js`。样式 `css/{tokens,base,components,pages,struct}.css` + `css/schemes/{A..E}.css`（与新前端同一批方案、另一套实现）。分析 / 白板 / DIY / 卡组编辑器四个重度页只有这里有真实实现；`#/`、`#/cards`、`#/decks`、`#/settings` 四个轻页面的代码还在（只能按地址打开，两边的导航都不再指向它们）。**顶栏高度是 `css/struct.css` 的结构契约**（`.bar { height: var(--bar-h) }`，收起时 `--bar-mini-h`）：`bar-full` / `bar-mini` 是绝对定位，容器没有高度顶栏就整条不见——五套皮肤都只定义变量是不够的，必须在 struct.css 里用上（2026-12-08 之前只有 B、E 在自己的皮肤里写了高度，A / C / D 的旧页面顶栏高度是 0）。
+- **旧前端每次打开都把本机的 `kz.scheme` 写回服务端**（`app.js` 的 `loadSettings`）：无头测试进出旧页面后要还原服务端方案。另外，在新前端顶栏点「收起」会把 `topbarCollapsed` 写到服务端和本机 `kz.ui`（旧页面跟着一致）。
 - `vendor/fabric.min.js` 只服务白板；vendor 目录不许随意升级。
-- **验收工具**（`design/`，Edge 无头 + CDP，零依赖）：`parity.mjs` 与批准样机逐场景做 DOM 归一化逐字比对 + 截图逐像素比对（像素按幅度加权；`--states` 含滚动后与各浮层）；`parity-mutation.mjs` 是像素判定的变异测试；`flow.mjs` 驱动真实流程；`probe-redesign.mjs` 查功能与资源（已并入 `run-probes.ps1`）。只断言功能不算验收版式——A 的页面结构套着别的皮肤也能全绿。
+- **验收工具**（`design/`，Edge 无头 + CDP，零依赖）：`parity.mjs` 与批准样机逐场景做 DOM 归一化逐字比对 + 截图逐像素比对（像素按幅度加权；`--states` 含滚动后与各浮层；屏蔽 bridge，所以比的是样机模式）；`parity-mutation.mjs` 是像素判定的变异测试；`flow.mjs` 驱动真实流程（`--block=<子串>` 可拦截请求，模拟某个文件加载失败）；`probe-redesign.mjs` 查功能与资源（v4 起含真数据接线的只读守卫；已并入 `run-probes.ps1`）。只断言功能不算验收版式——A 的页面结构套着别的皮肤也能全绿。
 
 ## 7. 数据契约（改数据前必须守住）
 
 1. `id` = 卡图文件名去扩展名（稳定 ID，改名等于换卡）；`sourceFile` 指向它。
 2. `importCode` 2 字符，可构筑卡必须唯一且能进 `%%` 代码（解析器硬校验 `len(code) == 2`，`kards_code.py:169`）。
 3. 衍生物：`category=衍生物`、`playable=false`、不进卡组代码。现有 1 张衍生物 `retribution_j` 导入码只有 1 字符，因为不可构筑，不影响。
-4. 总部：15 个，独立于 1646；`HQ` 可选，不写入 `%%` 行；官方 HQ 图目前是占位。
+4. 总部：15 个，独立于 1741；`HQ` 可选，不写入 `%%` 行；官方 HQ 图目前是占位。
 5. 关系：`source→target`，`type ∈ {衍生物, 衍生, 老兵}`；前端关系卡跳转依赖它。
 6. 标签：每卡至少一个「其他」兜底；`tagSource` 目前统一为「规则」。
 7. `00_AI速读` 全部由 `build_ai_pack.py` 生成；要改描述就改生成器，**不要手改产物**。
@@ -129,6 +131,8 @@
 - **加一个 API**：`server.py` 的 `ROUTES` 或 `_dispatch` 加分支 → 在对应模块写函数 → `tests/test_api.py` 加断言 → 重启服务 → `tools/verify.py --url`。
 - **加一个页面**：旧前端——`js/pages/x.js` 导出 `render` → `router.js` 的 `loaders` 与 `ROUTES` 各加一条 → `app.html` 顶栏加入口 → CSS 进 `pages.css`。新前端是另一回事：五个方案的 `scenes.js` 各写一份 `SCENES.x`（结构不同，不能只写一份套皮肤），`base.js` 的 `MZ.boot()` 按 `?p=x` 取用。
 - **改新前端的版式**：版式以批准样机为准（`design/app-shots/redesign/src/<X>/`，未入库）。要改先在样机上出图、经需求方确认，再拷到 `frontend/`，跑 `design/parity.mjs` 确认两边一致；不要只改 `frontend/` 那一份。
+- **给新前端加功能（接接口）**：写在 `common/live.js`（样式进 `live.css`，只用 `kz-live` 前缀的类），不要动 `base.js` / `scenes.js` 里样机也会走的路径——`parity.mjs` 比的是样机模式，那边多一个字符都不一致。确需改样机路径（比如去掉一条写死的示例记录），样机源文件同步改。加完在 `probe-redesign.mjs` 补一条**只读**守卫（期望值取自接口，不写死数字），并做一次变异测试（种回缺陷 → 守卫必须报 FAIL → 原样还原）。
+- **改页面的跳转去向**：先 grep 探针里以它为前提的步骤（如 `btnSaveExit`、`#/decks`）——探针中途落到别的页面会连锁崩溃，而且清理在末尾，一崩溃就在用户库里留下测试数据。
 - **加一个卡片字段**：`03_系统/转录/scripts` 的 ingest/export 改 → 重跑流水线 → `04_导出` → `cards.py` 的 `_load_official` 与 `_public` 同步 → 前端消费 → 单测。
 - **每步都要**：跑 `tools/verify.py` 并留下验证记录。
 
@@ -136,6 +140,8 @@
 
 - [ ] `tools/verify.py --url` 全 PASS（28 项，含 90 项单测）
 - [ ] 新前端版式：`design/parity.mjs --states` 全过（DOM 与像素和批准样机一致）；改过它的像素判定要再跑 `design/parity-mutation.mjs`
+- [ ] 新前端功能：`design/probe-redesign.mjs`（A 一次 + 其余方案各一次）全过；新加的守卫见过它失败（变异测试）
+- [ ] 旧页面顶栏有高度、导航能回入口页（A / C / D 曾整条顶栏高度为 0）
 - [ ] 服务能起、`/api/health` 版本与代码一致（不一致 = 旧进程没重启）
 - [ ] 动过数据 → 06_归档 有备份；动过 `user.db` 结构 → 写了迁移分支
 - [ ] 改动与文档说明已同步

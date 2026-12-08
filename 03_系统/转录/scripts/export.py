@@ -147,7 +147,7 @@ def main():
         cur.execute("INSERT INTO card_relations VALUES (?,?,?,?,?)", (e["source"], e["target"], e["type"], e.get("sourceName", ""), e.get("targetName", "")))
     counts = Counter(r["category"] for r in rows)
     meta = {"schema_version": 1, "card_count": len(rows), "category_counts": dict(counts),
-            "official_version": "v54", "build_time": "2026-11-26", "relation_count": len(rels)}
+            "official_version": "v54+战火号召", "build_time": "2026-12-09", "relation_count": len(rels)}
     for k, v in meta.items():
         cur.execute("INSERT INTO metadata VALUES (?,?)", (k, json.dumps(v, ensure_ascii=False)))
     con.commit(); con.close()

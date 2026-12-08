@@ -11,7 +11,7 @@ export default async function render({ view }) {
     <header class="kz-home-hero">
       <div class="kz-home-copy">
         <div class="kz-home-eyebrow">本地离线 · 无账号 · 无外网请求</div>
-        <h1>把 1646 张卡，放进你自己的桌面。</h1>
+        <h1>把 1741 张卡，放进你自己的桌面。</h1>
         <p class="kz-home-sub">官方卡库、卡组编辑、测评白板、概率分析与 DIY 制卡，全部在本机运行；数据只留在你自己的硬盘上。</p>
         <div class="kz-home-cta">
           <a class="kz-btn kz-pri" href="#/cards">进入卡牌库</a>

@@ -34,12 +34,13 @@ EXPORT = ROOT / "04_导出"
 WB = ROOT / "05_KARDS 工作台"
 
 # 交接时确认过的基线；数据有意变更时同步改这里，并在 progress 里写明原因
+# T35（2026-12-09）：战火号召 CallToArms 95 张入库（官方 1517→1612，可构筑 1561→1656）
 EXPECT = {
-    "cards": 1646,
-    "official": 1517,
+    "cards": 1741,
+    "official": 1612,
     "veteran": 44,
     "derivative": 85,
-    "playable": 1561,
+    "playable": 1656,
     "relations": 382,
     "hqs": 15,
     "tests": 90,
@@ -195,7 +196,7 @@ def check_runtime(url):
     app = data.get("app") or {}
     official = data.get("official") or {}
     record("health 200 + ok", bool(data.get("ok")), "版本 %s/%s" % (app.get("version"), app.get("stage")))
-    record("在线官方库计数 1646/382",
+    record("在线官方库计数 %d/%d" % (EXPECT["cards"], EXPECT["relations"]),
            official.get("cards") == EXPECT["cards"] and official.get("relations") == EXPECT["relations"],
            "实际 %s/%s" % (official.get("cards"), official.get("relations")))
     print("        提示：进程早于代码启动时这里仍显示旧版本号，改完代码请重启 run.ps1")

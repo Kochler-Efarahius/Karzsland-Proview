@@ -69,8 +69,10 @@ def main():
     # official_version 指「文本/数据」的 karsenal 版本（v54），不代表卡图版本：
     # 卡图以 v54/zh-Hans 为主，其中 155 张为 v53/zh-Hans 中文卡面（2026-11-28 换入，
     # 见 01_卡牌数据库/官方卡图报告.md）。
+    # T35（2026-12-09）：战火号召 CallToArms 95 张自 kardsplayer.com（v55/zh-Hans）入库，
+    # 数据口径变为 v54+战火号召；karsenal 暂无该系列。
     schema = {
-        "version": 1, "language": "zh-Hans", "official_version": "v54",
+        "version": 1, "language": "zh-Hans", "official_version": "v54+战火号召",
         "card_fields": ["id", "name", "nation", "cost", "type", "category", "variant", "playable",
                         "keywords", "importCode", "path"],
         "categories": ["官方", "老兵", "衍生物", "DIY"],
@@ -94,7 +96,7 @@ def main():
     }
     json.dump(schema, open(os.path.join(AI, "schema.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump({"cards": len(cards), "relations": len(rel), "hqs": len(hqs), "diy_hqs": len(diy_hqs), "categories": dict(counts),
-               "nations": dict(nations), "official_version": "v54", "diy_cards": len(diy)}, open(os.path.join(AI, "counts.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+               "nations": dict(nations), "official_version": "v54+战火号召", "diy_cards": len(diy)}, open(os.path.join(AI, "counts.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(dict(sorted(kws.items(), key=lambda x: -x[1])), open(os.path.join(AI, "keywords.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     # AI_START_HERE.md 也由本脚本生成（T08 收口，2026-12-04 起不再手改）。
     # 要改内容就改这里的模板；数字用实际数据插值，避免口径漂移。
@@ -106,7 +108,7 @@ def main():
 
 - 官方卡：@@CARDS@@ 张（官方 @@OFFICIAL@@、老兵 @@VETERAN@@、衍生物 @@DERIV@@）。
 - 总部：@@HQ@@ 个，独立计数；不写入 %% 代码。
-- 官方版本口径：文本/数据 = karsenal v54；卡图以官方 v54/zh-Hans 为主，其中 155 张为官方 v53/zh-Hans 中文卡面（2026-11-28 换入，见 `01_卡牌数据库/官方卡图报告.md`）。
+- 官方版本口径：文本/数据 = karsenal v54；战火号召（CallToArms，官方 v55 系列，95 张）于 2026-12-09 自 kardsplayer.com 入库（karsenal 暂无该系列）。卡图以官方 v54/zh-Hans 为主，其中 155 张为官方 v53/zh-Hans 中文卡面（2026-11-28 换入，见 `01_卡牌数据库/官方卡图报告.md`）；战火号召 95 张卡图为官方 v55/zh-Hans。
 - 全部描述中文；卡名可含型号/英文缩写。
 - DIY 单独一套，不在这 @@CARDS@@ 张里。
 

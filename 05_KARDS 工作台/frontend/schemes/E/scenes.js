@@ -44,7 +44,7 @@
   function home() {
     const dc = MZ.detailCard;
     const strip = `<section class="strip">
-      ${[["1,646", "张卡牌 · CARDS"], ["382", "条关系 · RELATIONS"], [String(MZ.decks.length), "套卡组 · DECKS"], ["15", "个总部 · HQ"]]
+      ${[["1,741", "张卡牌 · CARDS"], ["382", "条关系 · RELATIONS"], [String(MZ.decks.length), "套卡组 · DECKS"], ["15", "个总部 · HQ"]]
         .map(([n, u]) => `<div><b class="num">${n}</b><span class="eyebrow">${u}</span></div>`).join("")}
     </section>`;
 
@@ -52,7 +52,7 @@
       <section class="hero-cell">
         <p class="eyebrow">本地 · 离线 · KARSENAL V54</p>
         <h1>卡牌资料库<br>卡组工作台</h1>
-        <p class="lead">官方库 v54，1,646 张卡牌与 382 条关系全部存于本机；检索、组卡、测评、分析与 DIY 无需联网。</p>
+        <p class="lead">官方库 v54，1,741 张卡牌与 382 条关系全部存于本机；检索、组卡、测评、分析与 DIY 无需联网。</p>
         <div class="hero-cta">${apill("进入卡牌库", "pri lg", "/?p=cards")}${apill("新建卡组", "lg", "/?p=decks&amp;new=1")}</div>
       </section>
       <section class="hero-prism prism">
@@ -125,7 +125,7 @@
       <div class="pine-cells">
         <div><span class="eyebrow">DATABASE · 官方库 V54</span><h2>资料库</h2>
           <p class="p-note">国家、类型、稀有度计数均为真实数据，可点进对应筛选。</p></div>
-        <div class="stat"><b class="num">1,646</b><span>张卡牌</span></div>
+        <div class="stat"><b class="num">1,741</b><span>张卡牌</span></div>
         <div class="stat"><b class="num">382</b><span>条关系</span></div>
         <div class="stat"><b class="num">15</b><span>个总部</span></div>
       </div>
@@ -145,7 +145,7 @@
       <div class="foot-cols">
         <div><h5>产物 Outputs</h5><a>卡组代码</a><a>卡组图片</a><a>DIY PNG</a><a>官方库更新包</a></div>
         <div><h5>快捷键 Keys</h5><a>Ctrl K · 全局搜索</a><a>N · 新建卡组</a><a>W · 白板便签</a></div>
-        <div><h5>数据版本 Data</h5><a>官方库 v54</a><a>1,646 张 · 382 条</a><a>更新于 12-06</a></div>
+        <div><h5>数据版本 Data</h5><a>官方库 v54</a><a>1,741 张 · 382 条</a><a>更新于 12-06</a></div>
         <div><h5>关于 About</h5><a>本地离线运行</a><a>无网络依赖</a><a>样机 · 方案 E 棱镜</a></div>
       </div>
       <div class="foot-brand"><i class="mark"></i><b>卡兹大陆</b><span>本地离线运行 · 无网络依赖</span>

@@ -13,7 +13,7 @@ from PIL import Image
 import locations as loc
 import store
 
-EXPECTED = {"cards": 1646, "relations": 382}
+EXPECTED = {"cards": 1741, "relations": 382}  # T35（2026-12-09）战火号召 95 张入库
 _cache = {}
 
 
@@ -49,7 +49,7 @@ def meta(force=False):
             "variant": _enum(conn, "variant"),
             "playable": conn.execute("SELECT COUNT(*) FROM cards WHERE playable=1").fetchone()[0],
             "hqs": 15,
-            "official_version": "v54",
+            "official_version": "v54+战火号召",  # T35：文本/数据 = karsenal v54；战火号召（v55）95 张 2026-12-09 入库
         }
     finally:
         conn.close()
@@ -70,7 +70,7 @@ def official_health():
 NATION_ORDER = ["01德国", "02英国", "03日本", "04苏联", "05美国", "06法国",
                 "07意大利", "08波兰", "09芬兰", "10澳新", "11中立"]
 SERIES_ORDER = ["基础", "军团", "冬季战争", "忠诚", "战友", "战区", "秘密行动",
-                "突破", "血与铁", "海战", "世纪大战", "澳新风暴", "国土阵线", "衍生物", "中立"]
+                "突破", "血与铁", "海战", "世纪大战", "澳新风暴", "国土阵线", "战火号召", "衍生物", "中立"]
 TYPE_ORDER = ["步兵单位", "坦克单位", "火炮单位", "战斗机单位", "轰炸机单位", "指令", "反制"]
 RARITY_ORDER = ["铁卡", "铜卡", "银卡", "金卡"]
 RELATION_ORDER = ["从属", "老兵", "衍生物"]

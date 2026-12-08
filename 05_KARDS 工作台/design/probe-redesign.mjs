@@ -29,7 +29,7 @@ const SHOT = argv.includes("--shot");
 const RES = "performance.getEntriesByType('resource').map((e) => new URL(e.name).pathname).filter((p) => /\\/schemes\\/[A-E]\\//.test(p))";
 const CHECKS = [
   { route: "home", name: "方案资源", expect: "(() => { const r = " + RES + "; return document.documentElement.dataset.scheme === " + JSON.stringify(SCHEME) + " && r.includes('/schemes/" + SCHEME + "/" + SCHEME + ".css') && r.includes('/schemes/" + SCHEME + "/scenes.js') && r.every((p) => p.startsWith('/schemes/" + SCHEME + "/')) && typeof window.MZ.syncFromApi === 'function' && typeof window.MZ.api === 'object'; })()" },
-  { route: "home", name: "首页", expect: "document.body.textContent.length > 200 && (document.body.textContent.includes('官方卡') || document.body.textContent.includes('1646') || document.body.textContent.includes('1,646'))" },
+  { route: "home", name: "首页", expect: "document.body.textContent.length > 200 && (document.body.textContent.includes('官方卡') || document.body.textContent.includes('1741') || document.body.textContent.includes('1,741')) // T35：战火号召入库后 1741" },
   { route: "cards", name: "卡牌库", expect: "document.querySelectorAll('[data-zoom]').length > 0" },
   { route: "cards", name: "卡牌网格", expect: "(() => { const c = [...document.querySelectorAll('.kz-card')].slice(0, 8); if (c.length < 8) return false; const tops = []; c.forEach((el) => { const t = el.getBoundingClientRect().top; if (!tops.some((x) => Math.abs(x - t) < 2)) tops.push(t); }); return tops.length >= 2 && tops.length <= 3; })()" }, // 前 8 张应排成 2–3 行；结构塌陷时会排成 8 行
   { route: "cards", name: "放大浮层", act: { click: "[data-zoom]", wait: "[data-lightbox].is-in", label: "放大浮层" } },

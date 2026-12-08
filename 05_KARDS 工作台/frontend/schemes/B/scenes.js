@@ -17,7 +17,7 @@
     + '<div class="bz-nav-r">'
     + '<a class="bz-btn sm pri" data-deck-new href="/?p=decks&amp;new=1">新建卡组</a>'
     + '<button type="button" class="bz-icobtn" aria-label="搜索">' + icoSearch + "</button>"
-    + '<span class="bz-stat"><b>1,646</b>卡牌</span>'
+    + '<span class="bz-stat"><b>1,741</b>卡牌</span>'
     + '<span class="bz-ava">K</span>'
     + '<button type="button" class="bz-bar-toggle" data-bar-toggle aria-label="收起顶栏">收起 ▴</button>'
     + "</div></div>"
@@ -45,7 +45,7 @@
       + '<path class="w2" d="M0 104 C140 80 260 124 400 102 C540 80 660 120 800 102 C940 84 1080 122 1220 102 C1330 88 1400 110 1440 102" fill="none"/>'
       + "</svg>"
       + '<div class="bz-hero-l">'
-      + '<span class="bz-kick">官方库 v54 · 本机离线 · 1,646 张卡牌</span>'
+      + '<span class="bz-kick">官方库 v54 · 本机离线 · 1,741 张卡牌</span>'
       + "<h1>卡兹大陆</h1>"
       + '<p class="bz-hero-sub">KARDS 资料库与卡组工作台。检索、组卡、测评、DIY，数据与图片全部在本地。</p>'
       + '<div class="bz-hero-cta"><a class="bz-btn lg pri" href="/?p=cards">进入卡牌库</a>'
@@ -53,7 +53,7 @@
       + '<span class="bz-search hero">' + icoSearch + '<input placeholder="搜索卡名 / 英文 / 卡牌文本"><kbd class="bz-kbd">Ctrl K</kbd></span>'
       + '<div class="bz-qwords"><span>快捷词</span>' + ["闪击", "亡计", "重甲", "抽 1 张牌"].map((w) => '<button type="button" class="bz-fpill sm">' + w + "</button>").join("") + "</div>"
       + "</div>"
-      + '<div class="bz-hero-r"><span class="bz-hero-cap"><b>' + esc(t34.name) + "</b><span>苏联 · 坦克 · 5 费 · 今日推荐</span>"
+      + '<div class="bz-hero-r"><span class="bz-hero-cap"><b>' + esc(t34.name) + "</b><span>" + esc(t34.nationName) + " · " + esc(t34.typeName) + " · " + t34.cost + " 费 · 今日推荐</span>"
       + '<a class="bz-btn sm wt" href="/?p=cards">看详情</a></span>'
       + '<div class="bz-hero-cardbox"><div class="bz-hero-card">'
       + '<span class="bz-hero-tag">今日一卡</span>'
@@ -75,7 +75,7 @@
       + '<div class="bz-drail">' + deckRow + "</div></section>";
 
     const srow = (tag, tagCls, title, meta, href) =>
-      '<a class="bz-srow" href="/?p=' + href + '"><span class="bz-srow-tag ' + tagCls + '">' + tag + '</span><span class="bz-srow-t"><b>' + title + "</b><small>" + meta + '</small></span><i class="bz-chev"></i></a>';
+      '<a class="bz-srow" href="/?p=' + href + '"><span class="bz-srow-tag ' + tagCls + '">' + esc(tag) + '</span><span class="bz-srow-t"><b>' + esc(title) + "</b><small>" + esc(meta) + '</small></span><i class="bz-chev"></i></a>';
 
     const duo =
       '<section class="bz-band bz-duo">'
@@ -104,7 +104,7 @@
 
     const foot =
       '<footer class="bz-foot">'
-      + '<span class="bz-foot-keys">快捷键　<kbd class="bz-kbd">Ctrl K</kbd> 搜索　<kbd class="bz-kbd">Ctrl N</kbd> 新建卡组　<kbd class="bz-kbd">Ctrl B</kbd> 送入白板</span>'
+      + '<span class="bz-foot-keys">快捷键　<kbd class="bz-kbd">Ctrl K</kbd> 搜索　<kbd class="bz-kbd">N</kbd> 新建卡组　<kbd class="bz-kbd">Ctrl B</kbd> 送入白板</span>'
       + '<span class="bz-foot-go">卡组与 DIY 的导入导出在 设置 · 导入与导出 里</span>'
       + '<span class="bz-foot-ver">卡兹大陆 0.6.0 · 官方库 v54 · 全部数据保存在本机</span>'
       + "</footer>";
