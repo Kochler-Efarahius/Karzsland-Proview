@@ -36,12 +36,12 @@ WB = ROOT / "05_KARDS 工作台"
 # 交接时确认过的基线；数据有意变更时同步改这里，并在 progress 里写明原因
 # T35（2026-12-09）：战火号召 CallToArms 95 张入库（官方 1517→1612，可构筑 1561→1656）
 EXPECT = {
-    "cards": 1741,
+    "cards": 1745,
     "official": 1612,
     "veteran": 44,
-    "derivative": 85,
+    "derivative": 89,
     "playable": 1656,
-    "relations": 382,
+    "relations": 397,
     "hqs": 15,
     "tests": 90,
 }

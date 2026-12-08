@@ -36,6 +36,13 @@
    "targetName": "溃军（衍生物）"
   },
   {
+   "source": "115_panzergrenadier",
+   "target": "panzer",
+   "type": "衍生物",
+   "sourceName": "第 115 装甲掷弹兵团",
+   "targetName": "坦克（衍生物）"
+  },
+  {
    "source": "119_grenadier",
    "target": "119_grenadier_vet",
    "type": "老兵",
@@ -869,11 +876,25 @@
    "targetName": "轻步兵（衍生物）"
   },
   {
+   "source": "defend_the_pass",
+   "target": "neutral_guard",
+   "type": "衍生物",
+   "sourceName": "守卫隘口",
+   "targetName": "中立卫兵（衍生物）"
+  },
+  {
    "source": "desert_dust",
    "target": "garrison",
    "type": "衍生物",
    "sourceName": "沙尘满目",
    "targetName": "卫戍（衍生物）"
+  },
+  {
+   "source": "disastrous_victory",
+   "target": "neutral_guard",
+   "type": "衍生物",
+   "sourceName": "苦胜",
+   "targetName": "中立卫兵（衍生物）"
   },
   {
    "source": "do_or_die",
@@ -916,6 +937,13 @@
    "type": "衍生",
    "sourceName": "深挖",
    "targetName": "转变战法"
+  },
+  {
+   "source": "empire_defense_council",
+   "target": "neutral_force",
+   "type": "衍生物",
+   "sourceName": "帝国国防委员会",
+   "targetName": "中立部队（衍生物）"
   },
   {
    "source": "engage_at_range",
@@ -1359,6 +1387,20 @@
    "targetName": "游击队员（衍生物）"
   },
   {
+   "source": "intervention",
+   "target": "neutral_guard",
+   "type": "衍生物",
+   "sourceName": "干预",
+   "targetName": "中立卫兵（衍生物）"
+  },
+  {
+   "source": "invasion",
+   "target": "panzer",
+   "type": "衍生物",
+   "sourceName": "侵入",
+   "targetName": "坦克（衍生物）"
+  },
+  {
    "source": "iron_victory",
    "target": "t34_1942",
    "type": "衍生",
@@ -1462,6 +1504,13 @@
    "type": "衍生物",
    "sourceName": "解放",
    "targetName": "抵抗（衍生物）"
+  },
+  {
+   "source": "line_of_fire",
+   "target": "su76m",
+   "type": "衍生",
+   "sourceName": "射界",
+   "targetName": "SU-76M"
   },
   {
    "source": "m4a2",
@@ -1588,6 +1637,13 @@
    "type": "衍生物",
    "sourceName": "决不投降",
    "targetName": "轻步兵（衍生物）"
+  },
+  {
+   "source": "oldenburg_regiment",
+   "target": "neutral_guard",
+   "type": "衍生物",
+   "sourceName": "奥尔登堡团",
+   "targetName": "中立卫兵（衍生物）"
   },
   {
    "source": "order_of_the_day",
@@ -2199,6 +2255,20 @@
    "targetName": "第 22 陆战团"
   },
   {
+   "source": "set_up_to_fall",
+   "target": "neutral_guard",
+   "type": "衍生物",
+   "sourceName": "诱敌深入",
+   "targetName": "中立卫兵（衍生物）"
+  },
+  {
+   "source": "shadow_scheme",
+   "target": "gladiator_mk_i",
+   "type": "衍生",
+   "sourceName": "影子计划",
+   "targetName": "角斗士 Mk I"
+  },
+  {
    "source": "siberian_transfer",
    "target": "t34_1942_b",
    "type": "衍生物",
@@ -2388,6 +2458,20 @@
    "targetName": "薄雾（衍生物）"
   },
   {
+   "source": "tatra_division",
+   "target": "panzer",
+   "type": "衍生物",
+   "sourceName": "塔特拉师",
+   "targetName": "坦克（衍生物）"
+  },
+  {
+   "source": "the_pact_expands",
+   "target": "panzer",
+   "type": "衍生物",
+   "sourceName": "盟约扩张",
+   "targetName": "坦克（衍生物）"
+  },
+  {
    "source": "the_peoples_army",
    "target": "light_infantry",
    "type": "衍生物",
@@ -2561,6 +2645,27 @@
    "type": "衍生物",
    "sourceName": "抵抗万岁！",
    "targetName": "抵抗（衍生物）"
+  },
+  {
+   "source": "war_guarantees",
+   "target": "neutral_battalion",
+   "type": "衍生物",
+   "sourceName": "安全保证",
+   "targetName": "中立营（衍生物）"
+  },
+  {
+   "source": "war_guarantees",
+   "target": "neutral_force",
+   "type": "衍生物",
+   "sourceName": "安全保证",
+   "targetName": "中立部队（衍生物）"
+  },
+  {
+   "source": "war_guarantees",
+   "target": "neutral_guard",
+   "type": "衍生物",
+   "sourceName": "安全保证",
+   "targetName": "中立卫兵（衍生物）"
   },
   {
    "source": "wolfhounds",

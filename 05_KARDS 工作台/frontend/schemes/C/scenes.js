@@ -23,7 +23,7 @@
     return '<header class="bar">'
       + '<div class="bar-full"><a class="brand" href="/?p=home"><i class="bmark"></i><b>卡兹大陆</b><span>KARZSLAND</span></a>'
       + '<nav class="nvx">' + nav + "</nav>"
-      + '<div class="btools"><span class="qbtn">搜索</span><span class="qcnt">1,741</span>'
+      + '<div class="btools"><span class="qbtn">搜索</span><span class="qcnt">1,745</span>'
       + '<a class="qbtn' + (active === "settings" ? " on" : "") + '" href="/?p=settings">设置</a>'
       + '<a class="btn pri sm" data-deck-new href="/?p=decks&amp;new=1">新建卡组</a>'
       + '<button type="button" class="btoggle" data-bar-toggle aria-label="收起顶栏">收起 ▴</button></div></div>'
@@ -53,7 +53,7 @@
     const heroL = '<div class="hl">'
       + '<p class="idx">本地 <i>·</i> 离线 <i>·</i> KARSENAL V54</p>'
       + '<h1 class="h1"><span>资料、卡组与测算，</span><span>都放在你自己的桌上。</span></h1>'
-      + lead("一本摊开的卡牌册子。", "1,741 张官方卡牌、382 条关联与 15 个总部都在本机抽屉里，离线可查；卡组与测算随时接着上次继续。")
+      + lead("一本摊开的卡牌册子。", "1,745 张官方卡牌、382 条关联与 15 个总部都在本机抽屉里，离线可查；卡组与测算随时接着上次继续。")
       + '<div class="cta"><a class="btn pri lg"' + P("cards") + '>进入卡牌库</a><a class="btn lg" data-deck-new href="/?p=decks&amp;new=1">新建卡组</a></div>'
       + '<div class="srch"><input placeholder="搜索卡名 / 英文 / 卡牌文本"><kbd>Ctrl K</kbd></div>'
       + '<p class="quick"><span>快捷词</span><a>喀秋莎</a><a>T-34</a><a>伏击</a><a>抽牌</a><a>重甲</a></p>'
@@ -94,13 +94,13 @@
 
     // 页脚：快捷键 / 版本 / 外观 / 关于（导入导出已统一收进设置页）
     const fcols = [["LINKS · 链接", [["快捷键一览", ""], ["Ctrl K 全局搜索", ""]]],
-      ["VERSION · 版本", [["官方库 v54 · 1,741 张", ""], ["检查更新", ""]]],
+      ["VERSION · 版本", [["官方库 v54 · 1,745 张", ""], ["检查更新", ""]]],
       ["LIBRARY · 资料库", [["外观方案", "settings"], ["数据与备份", "settings"]]],
       ["ABOUT · 关于", [["卡兹大陆 0.6.0", ""], ["完全本地离线", ""]]]]
       .map((c) => '<div class="fcol"><span class="fcap">' + c[0] + "</span>"
         + c[1].map((l) => l[1] ? '<a' + P(l[1]) + '>' + l[0] + "</a>" : "<a>" + l[0] + "</a>").join("") + "</div>").join("");
     const foot = '<footer class="foot"><div class="fcols">' + fcols + "</div>"
-      + '<div class="fmeta"><span>1741 CARDS · 382 RELATIONS · 15 HQS</span><span>卡兹大陆 0.6.0 · 本地离线</span></div></footer>';
+      + '<div class="fmeta"><span>1745 CARDS · 382 RELATIONS · 15 HQS</span><span>卡兹大陆 0.6.0 · 本地离线</span></div></footer>';
 
     return shell(null, '<main class="home"><div class="hero">' + heroL + today + "</div>"
       + sDecks + sLib + sBoards + foot + "</main>");

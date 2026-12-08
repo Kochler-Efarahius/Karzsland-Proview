@@ -87,7 +87,7 @@
         + "<h1>资料、卡组、测算，<br>都留在本机。</h1>"
         + '<p class="lead">「卡兹大陆」是装在这台电脑里的 KARDS 资料库与卡组工作台：检索官方卡牌、整理卡组、测算起手，全程离线。</p>'
         + '<div class="qrow"><span class="qlab">快捷词</span>' + ["T-34-85", "喀秋莎", "战争生产", "反制"].map((w) => '<button class="qchip">' + w + "</button>").join("") + "</div>"
-        + '<div class="badges"><span class="badge">本地离线</span><span class="badge">官方库 v54</span><span class="badge">' + fmt(1741) + " 张卡牌</span></div>"
+        + '<div class="badges"><span class="badge">本地离线</span><span class="badge">官方库 v54</span><span class="badge">' + fmt(1745) + " 张卡牌</span></div>"
         + "</div>"
         + '<div class="hero-vis">'
         + '<img class="hero-back" src="' + MZ.im(dc, true) + '" alt="' + esc(dc.name) + '">'
@@ -125,7 +125,7 @@
         /* 统计带 + 资料库概览 */
         + '<section class="band"><div class="band-in">'
         + '<div class="bigstats">'
-        + [["1,741", "卡牌"], ["382", "卡牌关系"], [String(MZ.decks.length), "卡组"], ["15", "总部"]].map((s) => '<div class="bstat"><b>' + s[0] + "</b><span>" + s[1] + "</span></div>").join("")
+        + [["1,745", "卡牌"], ["382", "卡牌关系"], [String(MZ.decks.length), "卡组"], ["15", "总部"]].map((s) => '<div class="bstat"><b>' + s[0] + "</b><span>" + s[1] + "</span></div>").join("")
         + "</div>"
         + '<div class="ovhead"><span class="eyebrow2">资料库概览</span><span class="bnote">官方库 v54 · 全部为本地已索引数据</span></div>'
         + '<div class="ovgrid">'
@@ -143,7 +143,7 @@
         /* 页脚（导入 / 导出统一收在设置页） */
         + '<footer class="hfoot"><div class="foot-in">'
         + '<div class="foot-brand"><i class="brand-sq"></i><b>卡兹大陆</b><span>本地离线运行 · 不连接网络</span></div>'
-        + "<p>官方库 v54 · " + fmt(1741) + " 张卡牌 · 数据完整保留在这台电脑上</p>"
+        + "<p>官方库 v54 · " + fmt(1745) + " 张卡牌 · 数据完整保留在这台电脑上</p>"
         + "</div></footer>"
         + "</div>";
     },

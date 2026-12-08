@@ -17,7 +17,7 @@
 转录: 已核对
 官方ID: usaaf_spitfire_ix
 导入代码: "fN"
-卡池: 预备
+卡池: 活跃
 英文名: USAAF SPITFIRE IX
 卡牌类别: 官方
 变体: 无

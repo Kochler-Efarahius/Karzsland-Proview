@@ -17,7 +17,7 @@
 转录: 已核对
 官方ID: beaufighter_vi_f
 导入代码: "oz"
-卡池: 活跃
+卡池: 预备
 英文名: BEAUFIGHTER VI F
 卡牌类别: 官方
 变体: 无

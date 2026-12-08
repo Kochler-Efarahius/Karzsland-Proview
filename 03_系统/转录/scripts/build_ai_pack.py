@@ -79,7 +79,7 @@ def main():
         "pools": ["活跃", "预备", "衍生", "中立", "DIY"],
         "nations": ["01德国", "02英国", "03日本", "04苏联", "05美国", "06法国", "07意大利",
                     "08波兰", "09芬兰", "10澳新", "11中立"],
-        "import_code": "可构筑卡 2 字符；衍生物不占卡组代码（实际 84/85 张衍生物为 2 字符，1 张为 1 字符）",
+        "import_code": "可构筑卡 2 字符；衍生物不占卡组代码（实际 88/89 张衍生物为 2 字符，1 张为 1 字符）",
         "diy": {
             "separate": "DIY 单独一套，不进 1646 与官方卡组代码；索引在 cards.diy.jsonl / cards.diy.text.jsonl",
             "id_prefix": "DIY-",
@@ -108,7 +108,7 @@ def main():
 
 - 官方卡：@@CARDS@@ 张（官方 @@OFFICIAL@@、老兵 @@VETERAN@@、衍生物 @@DERIV@@）。
 - 总部：@@HQ@@ 个，独立计数；不写入 %% 代码。
-- 官方版本口径：文本/数据 = karsenal v54；战火号召（CallToArms，官方 v55 系列，95 张）于 2026-12-09 自 kardsplayer.com 入库（karsenal 暂无该系列）。卡图以官方 v54/zh-Hans 为主，其中 155 张为官方 v53/zh-Hans 中文卡面（2026-11-28 换入，见 `01_卡牌数据库/官方卡图报告.md`）；战火号召 95 张卡图为官方 v55/zh-Hans。
+- 官方版本口径：文本/数据 = karsenal v54；战火号召（CallToArms，官方 v55 系列，95 张）于 2026-12-09 自 kardsplayer.com 入库（karsenal 暂无该系列）；同日（T36）按官方 v55 平衡调整更新 12 张卡、预备池与官方对齐、衍生物补齐 4 张令牌卡。卡图以官方 v54/zh-Hans 为主，其中 155 张为官方 v53/zh-Hans 中文卡面（2026-11-28 换入，见 `01_卡牌数据库/官方卡图报告.md`）；战火号召 95 张 + 平衡调整 12 张 + 衍生物令牌 4 张卡图为官方 v55/zh-Hans。
 - 全部描述中文；卡名可含型号/英文缩写。
 - DIY 单独一套，不在这 @@CARDS@@ 张里。
 
@@ -175,7 +175,7 @@ def main():
 - variant：无/老兵。
 - playable：是否可构筑；衍生物为 false。
 - pool：活跃/预备/衍生/中立/DIY；只在 04_导出/cards.jsonl，cards.index.jsonl 里没有。
-- importCode：可构筑卡 2 字符；衍生物不占卡组代码（实际 84/85 张衍生物为 2 字符，1 张为 1 字符）。
+- importCode：可构筑卡 2 字符；衍生物不占卡组代码（实际 88/89 张衍生物为 2 字符，1 张为 1 字符）。
 - relations：source→target，type=衍生物/老兵/衍生。
 - HQ：@@HQ@@ 个，独立 hqs.json；HQ 可选，文本卡表 HQ 行不写入 %% 代码。
 - tags：triggers/effects/targets/tagSource（tagSource 只在 04_导出/cards.jsonl，值为“规则”）；每卡至少一个“其他”兜底；自动标签可人工覆盖。

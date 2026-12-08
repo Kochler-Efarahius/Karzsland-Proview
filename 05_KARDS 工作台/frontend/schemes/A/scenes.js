@@ -34,7 +34,7 @@ window.SCENES = (function () {
         + '<div class="cv-tx"><p class="cv-eb">' + T("本地 KARDS 资料库") + "</p>"
         + '<h1 class="cv-wm"><i class="tr">KARZSLAND</i><span>卡兹大陆</span></h1>'
         + '<p class="cv-ds">在本机离线运行的 KARDS 资料库与卡组工作台。</p>'
-        + '<p class="cv-mt dim">' + T("本地离线 · 官方库 V54 · 1,741 张") + "</p>"
+        + '<p class="cv-mt dim">' + T("本地离线 · 官方库 V54 · 1,745 张") + "</p>"
         + '<div class="cv-se"><input placeholder="搜索卡名 / 英文 / 卡牌文本"><i class="tr dim">CTRL K</i></div>'
         + '<div class="cv-act"><a class="lk b" href="/?p=cards">进入卡牌库</a>'
         + '<a class="lk dim" data-deck-new href="/?p=decks&amp;new=1">新建卡组</a></div></div></section>'
@@ -59,7 +59,7 @@ window.SCENES = (function () {
         + '<footer class="ft"><div class="rule"></div><div class="ft-row">'
         + '<span class="ft-c"><i class="tr dim">SHORTCUTS</i><span class="lk dim">查看快捷键</span></span>'
         + '<span class="ft-c"><i class="tr dim">DATA</i><span class="lk dim">官方库 V54 · 本地离线</span></span>'
-        + '<span class="ft-st dim">' + T("1,741 CARDS · 382 RELATIONS · " + MZ.decks.length + " DECKS · 15 HQS") + "</span></div></footer>");
+        + '<span class="ft-st dim">' + T("1,745 CARDS · 382 RELATIONS · " + MZ.decks.length + " DECKS · 15 HQS") + "</span></div></footer>");
     },
 
     /* ---------- cards：筛选 v2 / 工具行 / 已选条件 / 网格 / 详情 / 放大浮层 ---------- */

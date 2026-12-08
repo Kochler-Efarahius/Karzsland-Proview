@@ -8,7 +8,7 @@
 ## 1. 分层与数据流
 
 ```text
-02_卡牌图片库 (1741 张 416×585)          01_卡牌数据库 (md + frontmatter)
+02_卡牌图片库 (1745 张 416×585)          01_卡牌数据库 (md + frontmatter)
         │                                        │
         └──────── 03_系统/转录/scripts 流水线 ────┘
               parse → ingest → check → build_pages → export
@@ -86,7 +86,7 @@
 
 - **新前端 = 入口页 `/`，样机代码直接部署**：无构建、无打包、普通 `<script>`（不是 ES Module）。`index.html` 的内联脚本读本机记录 `localStorage['kz.scheme']`（A–E，缺省 A），用 `document.write` 写出**对应方案**的 `schemes/<X>/<X>.css` 和 `schemes/<X>/scenes.js`。页面结构和皮肤必须出自同一套方案；写死一份再改 `src` 不行（已执行的脚本不会重新加载，B–E 会全渲染成 A 的结构）。
   - `common/base.js`：共用运行时（全局 `MZ`）。`MZ.frag` 是各方案共用的片段生成器；`MZ.boot()` 按 `?p=<场景>` 渲染 body，再执行方案自己的 `window.MOUNT[scene]`。
-  - `common/data.js`：卡库概览（`meta` / `facets`）+ **抽样的 295 张卡**（带图；T35 入库后由 build-data.py 重生成）+ 样机示例数据（7 套示例卡组、示例白板、示例动态）。`meta.cards` 的 1741 是卡库总数（T36 平衡调整+衍生物同步后），**卡表里并没有全部卡**——完整的卡表由 `live.js` 从接口取。`common/img/` 卡图与国徽；`common/struct.css` 只管结构契约；`common/fonts.css` 用 `local()` 引用已安装字体（思源黑体、霞鹜文楷；没装的机器回退各方案 CSS 里的后备字体，五套皮肤的字体栈都以通用字体族收尾。字体文件不随程序发布——2026-12-09 需求方决定）。
+  - `common/data.js`：卡库概览（`meta` / `facets`）+ **抽样的 295 张卡**（带图；T35 入库后由 build-data.py 重生成）+ 样机示例数据（7 套示例卡组、示例白板、示例动态）。`meta.cards` 的 1745 是卡库总数（T36 平衡调整+衍生物同步后），**卡表里并没有全部卡**——完整的卡表由 `live.js` 从接口取。`common/img/` 卡图与国徽；`common/struct.css` 只管结构契约；`common/fonts.css` 用 `local()` 引用已安装字体（思源黑体、霞鹜文楷；没装的机器回退各方案 CSS 里的后备字体，五套皮肤的字体栈都以通用字体族收尾。字体文件不随程序发布——2026-12-09 需求方决定）。
   - `schemes/{A..E}/`：各方案自己的 `scenes.js`（`SCENES` + `MOUNT`）和 `<X>.css`。皮肤文件（五份方案 CSS、`struct.css`、`data.js`）与批准样机逐字节一致，由 `design/parity.mjs` 核对。
   - 真实场景只有 `home / cards / decks / settings` 四个；`deck-edit / boards / analysis / diy` 在新前端里只是样机示例页，点链接和直接打开地址都会被 bridge 转走，进不去。
 - **`common/bridge.js`（真数据桥）**：静态路由只认前缀，**必须放在 `/common/` 下**（放根目录会 404，而且页面不报错、只是显示样机的假数据）。加载后置 `MZ.deferBoot`，等接口数据到齐再 `MZ.boot()`。接口 3 秒不回先启动（卡组显示为空、设置按默认）；数据晚到时**再渲染一次**并补上功能接线，否则兜底启动之后页面一直是空的、`live.js` 也没接上。职责：把接口卡组字段映射成页面结构（`mainNation→main`、`cardCount→cards`、`hasReserve→status`…，按更新时间倒序；每套卡组留着原始卡表 `_raw`，由 `MZ.rebuildDeckLines()` 按完整卡库重算 `_lines`）、卡组封面（存设置键 `deckCovers`，写回前先取服务端最新再合并）、`MZ.api.{createDeck,setCover,saveSettings,request}`、方案切换（本机记录优先 → `PUT /api/settings` 排队写入 → 整页重载）、地址分流（三个重度页和旧的 `#/decks/{id}/edit` 转到 `/app.html#/…`；样机示例的 `deck-edit` 场景转到卡组库；旧的 hash 路由地址 `/#/cards`、`#/decks/new` 等改写成 `?p=` 形式，不落到首页）、首页真实内容（`loadHome` 把卡组 / 白板 / DIY / 备份的最近变动整理成 `MZ.recent` / `MZ.activity` / `MZ.boards`，读不到就留空，不拿示例冒充）、今日一卡（`loadDaily` 按日期从可构筑的官方卡里定一张，替换 `MZ.detailCard`）、把服务端设置留在 `MZ.settings`。页面渲染后调 `MZ.liveBoot(scene)` 交给 live.js。
@@ -110,7 +110,7 @@
 1. `id` = 卡图文件名去扩展名（稳定 ID，改名等于换卡）；`sourceFile` 指向它。
 2. `importCode` 2 字符，可构筑卡必须唯一且能进 `%%` 代码（解析器硬校验 `len(code) == 2`，`kards_code.py:169`）。
 3. 衍生物：`category=衍生物`、`playable=false`、不进卡组代码。现有 1 张衍生物 `retribution_j` 导入码只有 1 字符，因为不可构筑，不影响。
-4. 总部：15 个，独立于 1741；`HQ` 可选，不写入 `%%` 行；官方 HQ 图目前是占位。
+4. 总部：15 个，独立于 1745；`HQ` 可选，不写入 `%%` 行；官方 HQ 图目前是占位。
 5. 关系：`source→target`，`type ∈ {衍生物, 衍生, 老兵}`；前端关系卡跳转依赖它。
 6. 标签：每卡至少一个「其他」兜底；`tagSource` 目前统一为「规则」。
 7. `00_AI速读` 全部由 `build_ai_pack.py` 生成；要改描述就改生成器，**不要手改产物**。

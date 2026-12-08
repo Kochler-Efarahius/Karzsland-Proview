@@ -327,7 +327,7 @@ function renderShell() {
         '<p>6、多路线 F36：每条路线各自定 c，任一条凑齐即算达标，容斥并集。</p>' +
         '<p class="set-doc-rule">两条会自动改你输入的规则：目标总张数 Y 超过 M 时，M 按 Y 抬升；窗口 t1 &gt; t2 时自动交换。c_i 超过 y_i 时按公式截到 y_i 并提示。</p>' +
       '</div></section>',
-      '<section class="kz-set"><h2>关于</h2><div class="set-about"><div><span>版本</span><b>v0.6.0 / P9</b></div><div><span>卡库</span><b>1741 张官方卡</b></div><div><span>网络</span><b>0 外网请求</b></div><div><span>数据</span><b>data/user.db</b></div></div><p class="set-note">备份与恢复会先保护当前数据；恢复前请确认。DIY 上限写入设置，供新建 DIY 卡组使用。</p></section>',
+      '<section class="kz-set"><h2>关于</h2><div class="set-about"><div><span>版本</span><b>v0.6.0 / P9</b></div><div><span>卡库</span><b>1745 张官方卡</b></div><div><span>网络</span><b>0 外网请求</b></div><div><span>数据</span><b>data/user.db</b></div></div><p class="set-note">备份与恢复会先保护当前数据；恢复前请确认。DIY 上限写入设置，供新建 DIY 卡组使用。</p></section>',
     '</div>'
   ].join("");
   return page;

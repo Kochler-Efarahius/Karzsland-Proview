@@ -974,6 +974,18 @@
   ],
   "tagSource": "规则"
  },
+ "panzer": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
  "retaliation": {
   "triggers": [
    "其他"
@@ -4096,10 +4108,10 @@
  },
  "1st_airborne": {
   "triggers": [
-   "回合开始"
+   "其他"
   ],
   "effects": [
-   "减益",
+   "增益",
    "资源"
   ],
   "targets": [
@@ -8125,14 +8137,13 @@
  },
  "a5m4_claude": {
   "triggers": [
-   "部署"
+   "其他"
   ],
   "effects": [
-   "减益",
-   "资源"
+   "增益"
   ],
   "targets": [
-   "友方单位"
+   "其他"
   ],
   "tagSource": "规则"
  },
@@ -15246,9 +15257,7 @@
    "资源"
   ],
   "targets": [
-   "友方单位",
-   "手牌",
-   "自身"
+   "其他"
   ],
   "tagSource": "规则"
  },
@@ -15985,13 +15994,13 @@
  },
  "m24_chaffee": {
   "triggers": [
-   "其他"
+   "部署"
   ],
   "effects": [
    "其他"
   ],
   "targets": [
-   "自身"
+   "友方单位"
   ],
   "tagSource": "规则"
  },
@@ -21789,6 +21798,42 @@
   "tagSource": "规则"
  },
  "routed_troops": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "neutral_guard": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "neutral_battalion": {
+  "triggers": [
+   "其他"
+  ],
+  "effects": [
+   "其他"
+  ],
+  "targets": [
+   "其他"
+  ],
+  "tagSource": "规则"
+ },
+ "neutral_force": {
   "triggers": [
    "其他"
   ],

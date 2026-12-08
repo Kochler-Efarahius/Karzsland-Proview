@@ -17,7 +17,7 @@
 转录: 已核对
 官方ID: cromwell_mk_iv
 导入代码: "1l"
-卡池: 活跃
+卡池: 预备
 英文名: CROMWELL Mk IV
 卡牌类别: 官方
 变体: 无

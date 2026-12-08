@@ -17,7 +17,7 @@
     + '<div class="bz-nav-r">'
     + '<a class="bz-btn sm pri" data-deck-new href="/?p=decks&amp;new=1">新建卡组</a>'
     + '<button type="button" class="bz-icobtn" aria-label="搜索">' + icoSearch + "</button>"
-    + '<span class="bz-stat"><b>1,741</b>卡牌</span>'
+    + '<span class="bz-stat"><b>1,745</b>卡牌</span>'
     + '<span class="bz-ava">K</span>'
     + '<button type="button" class="bz-bar-toggle" data-bar-toggle aria-label="收起顶栏">收起 ▴</button>'
     + "</div></div>"
@@ -45,7 +45,7 @@
       + '<path class="w2" d="M0 104 C140 80 260 124 400 102 C540 80 660 120 800 102 C940 84 1080 122 1220 102 C1330 88 1400 110 1440 102" fill="none"/>'
       + "</svg>"
       + '<div class="bz-hero-l">'
-      + '<span class="bz-kick">官方库 v54 · 本机离线 · 1,741 张卡牌</span>'
+      + '<span class="bz-kick">官方库 v54 · 本机离线 · 1,745 张卡牌</span>'
       + "<h1>卡兹大陆</h1>"
       + '<p class="bz-hero-sub">KARDS 资料库与卡组工作台。检索、组卡、测评、DIY，数据与图片全部在本地。</p>'
       + '<div class="bz-hero-cta"><a class="bz-btn lg pri" href="/?p=cards">进入卡牌库</a>'

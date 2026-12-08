@@ -17,7 +17,7 @@
 转录: 已核对
 官方ID: lublin_rxiii
 导入代码: "pi"
-卡池: 活跃
+卡池: 预备
 英文名: LUBLIN R-XIII
 卡牌类别: 官方
 变体: 无

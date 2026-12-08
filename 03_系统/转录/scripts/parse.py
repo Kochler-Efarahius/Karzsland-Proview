@@ -9,10 +9,11 @@ from paths import IMAGES, TRANSCRIPTS, OFFICIAL
 
 DEFAULT_SRC = IMAGES
 DEFAULT_OUT = os.path.join(TRANSCRIPTS, "data", "index.json")
-# 卡图文件名是来源 ID（不改名），个别文件的稀有度段/费用段写错时在 card_fields.json 里
-# 用 "rarity" / "cost" 覆盖；parse 与 ingest 都按它出数，保证 index/md/导出 一致。
+# 卡图文件名是来源 ID（不改名），个别文件的稀有度/费用/行动费/攻/防与官方不符时在 card_fields.json
+# 里用 "rarity" / "cost" / "act" / "atk" / "def" 覆盖（T30 扩 cost，T36 扩 act/atk/def）；
+# parse 与 ingest 都按它出数，保证 index/md/导出 一致。
 FIELDS = os.path.join(OFFICIAL, "card_fields.json")
-OVERRIDE_FIELDS = ("rarity", "cost")
+OVERRIDE_FIELDS = ("rarity", "cost", "act", "atk", "def")
 
 UNIT_TYPES = ("步兵", "坦克", "火炮", "战斗机", "轰炸机")
 CARD_TYPES = ("指令", "反制")

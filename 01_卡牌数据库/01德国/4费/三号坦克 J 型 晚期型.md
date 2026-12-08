@@ -17,7 +17,7 @@
 转录: 已核对
 官方ID: panzer_iiij_late
 导入代码: "qe"
-卡池: 活跃
+卡池: 预备
 英文名: PANZER III-J LATE
 卡牌类别: 官方
 变体: 无
