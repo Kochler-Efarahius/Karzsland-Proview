@@ -1,6 +1,6 @@
 // probe-redesign.mjs — 前端重做验收探针 v2（样机方案适配：功能断言 + 数据属性，不依赖方案类名）
 import { spawn } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, existsSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
@@ -18,7 +18,7 @@ const SHOT = argv.includes("--shot");
 const CHECKS = [
   { route: "home", name: "首页", expect: "document.body.textContent.length > 200 && (document.body.textContent.includes('官方卡') || document.body.textContent.includes('1646') || document.body.textContent.includes('1,646'))" },
   { route: "cards", name: "卡牌库", expect: "document.querySelectorAll('[data-zoom]').length > 0" },
-  { route: "cards", name: "放大浮层", act: { click: ".kz-card", pre: ".kz-detail, .dd-loading", click2: "[data-zoom]", wait: "[data-lightbox].is-in", label: "放大浮层" } },
+  { route: "cards", name: "放大浮层", act: { click: "[data-zoom]", wait: "[data-lightbox].is-in", label: "放大浮层" } },
   { route: "cards", name: "顶栏收起", collapsed: true, expect: "document.body.dataset.bar === 'collapsed' && document.body.textContent.length > 100" },
   { route: "decks", name: "卡组库", expect: "document.querySelectorAll('[data-deck-card]').length > 0 && document.querySelectorAll('[data-deck-card] [data-deck-act]').length >= 8" },
   { route: "decks", name: "筛选面板", act: { click: "[data-deck-filter]", wait: "[data-df-panel].is-in", label: "筛选面板", after: "(() => { const t = document.querySelectorAll('[data-df-n]'); const l = document.querySelectorAll('[data-df-n].is-locked'); return t.length === 10 && l.length === 5; })()" } },
