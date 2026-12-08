@@ -26,14 +26,18 @@
     } catch (e) { /* 首屏容错 */ }
   })();
 </script>
+<!-- 真数据模式下接线时新增的界面（提示条、对话框、列表视图）；只作用于 live.js 生成的元素 -->
+<link rel="stylesheet" href="/common/live.css">
 </head>
 <body>
-<!-- 样机数据（1646 张真实卡 + facets + HQ + 套装顺序），由 build-data.py 从真库导出 -->
+<!-- 样机数据：卡库概览（meta / facets）+ 按费用等距抽样的一小部分卡（带图，张数随卡库总数变）+ 示例卡组。完整卡表由 live.js 从接口取 -->
 <script src="/common/data.js"></script>
 <!-- 样机公共代码：MZ.frag 生成器 + 事件系统 + boot -->
 <script src="/common/base.js"></script>
 <!-- 真数据桥：从工作台 API 加载用户卡组/设置 → 注入 MZ → 操作走真接口 -->
 <script src="/common/bridge.js"></script>
+<!-- 功能接线：卡牌库筛选 / 搜索 / 排序、卡组操作、设置页、首页、快捷键。没有真数据桥时不起作用 -->
+<script src="/common/live.js"></script>
 <!-- 方案页面渲染器（每套方案定义不同的 SCENES 对象）。
      页面结构与皮肤必须出自同一套方案，所以要在启动前按方案同步载入；
      写死一个 <script src> 再改 src 是不行的——脚本那时已执行完，改属性不会重新加载。 -->

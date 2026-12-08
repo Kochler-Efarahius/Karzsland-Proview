@@ -1,0 +1,61 @@
+/* live.css —— 真数据模式下接线时新增的界面：提示条、对话框、选择列表、列表视图、空状态。
+   五份方案皮肤和 struct.css 要与批准样机逐字节一致，不能往里加规则，所以这些只在这里写。
+   只用中性色 + currentColor（跟随各方案的文字色），不加任何方案专属的配色；
+   选择器全部带 kz-live 前缀，只作用于 live.js 生成的元素。 */
+
+/* ---------- 提示条（操作结果的反馈；皮肤里没有提示条样式） ---------- */
+.kz-live-toasts { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 9000; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+.kz-live-toast { max-width: min(600px, calc(100vw - 32px)); padding: 9px 18px; border-radius: 999px; background: rgba(24, 24, 24, 0.92); color: #fff; font: 500 12.5px/1.5 system-ui, "Microsoft YaHei", sans-serif; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 8px 24px rgba(0, 0, 0, 0.28); opacity: 0; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease; }
+.kz-live-toast.is-in { opacity: 1; transform: none; }
+.kz-live-toast.is-warn { background: rgba(122, 82, 10, 0.95); }
+.kz-live-toast.is-bad { background: rgba(152, 32, 32, 0.96); }
+
+/* ---------- 对话框：外壳、头部、底部操作行都是皮肤里现成的浮层样式，这里只收一下宽度并给内容区排版 ---------- */
+.kz-live-panel { width: min(620px, calc(100vw - 32px)); min-width: 0; max-width: none; }
+.kz-live-panel.is-wide { width: min(860px, calc(100vw - 32px)); }
+.kz-live-body { display: flex; flex-direction: column; gap: 10px; padding: 16px 24px 22px; max-height: min(62vh, 600px); overflow: auto; overscroll-behavior: contain; font-size: 13px; line-height: 1.6; }
+.kz-live-note { margin: 0; opacity: .78; }
+.kz-live-err { margin: 0; color: #b3261e; font-size: 12.5px; }
+.kz-live-panel .kz-btn[disabled] { opacity: .5; pointer-events: none; }
+
+/* 可点的选择行（选卡组 / 选白板）：整行一个按钮，右侧是补充信息 */
+.kz-live-choice { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; padding: 11px 14px; text-align: left; color: inherit; font: inherit; background: transparent; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 10px; cursor: pointer; }
+.kz-live-choice:hover { border-color: currentColor; }
+.kz-live-choice.on { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
+.kz-live-choice b { font-weight: 600; }
+.kz-live-choice small { flex: none; opacity: .72; font-size: 12px; }
+
+/* 表单项（不用皮肤的 .kz-field：那是筛选栏里的紧凑排法） */
+.kz-live-field { display: flex; flex-direction: column; gap: 6px; }
+.kz-live-field > span { opacity: .78; font-size: 12px; }
+.kz-live-field > input, .kz-live-field > textarea, .kz-live-field > select { width: 100%; box-sizing: border-box; padding: 8px 11px; color: inherit; font: inherit; background: transparent; border: 1px solid color-mix(in srgb, currentColor 32%, transparent); border-radius: 8px; }
+.kz-live-field > textarea { min-height: 132px; resize: vertical; }
+.kz-live-field > input:focus, .kz-live-field > textarea:focus, .kz-live-field > select:focus { outline: none; border-color: currentColor; }
+
+/* 回收站 / 备份列表：一行一条，右侧操作 */
+.kz-live-row { display: flex; align-items: center; gap: 12px; padding: 9px 2px; border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+.kz-live-row:last-child { border-bottom: 0; }
+.kz-live-row > .kz-live-grow { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.kz-live-row b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kz-live-row small { opacity: .72; font-size: 12px; }
+.kz-live-row .kz-btn { flex: none; }
+
+/* ---------- 首页检索面板：国家 / 费用下拉（替换样机里点不开的按钮，沿用按钮的样式类） ---------- */
+select.kz-live-native { appearance: none; -webkit-appearance: none; padding-right: 30px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23555555' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 10px 6px; text-overflow: ellipsis; }
+select.kz-live-native option { color: #161616; background: #fff; }
+/* 首页「今日一卡」的动作：有的方案写成一段文字，接上之后可以点，给个手型 */
+[data-live-home-act] { cursor: pointer; }
+
+/* ---------- 卡牌库 ---------- */
+/* 选中卡：皮肤里只有 D 画了选中态，其余四套用这条描边 */
+.kz-card.kz-live-sel { outline: 2px solid currentColor; outline-offset: 3px; }
+/* 列表视图：只有 E 的皮肤画了列表，其余四套用这张中性表 */
+.kz-live-rows { font-size: 12.5px; line-height: 1.45; }
+.kz-live-rows > div { display: grid; grid-template-columns: 28px 34px minmax(150px, 1.5fr) minmax(76px, .7fr) minmax(60px, .5fr) minmax(48px, .4fr) minmax(70px, .6fr) minmax(90px, .8fr); gap: 10px; align-items: center; padding: 7px 10px; border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent); }
+.kz-live-rows > .kz-live-thead { font-weight: 700; opacity: .8; }
+.kz-live-rows img { width: 26px; height: 37px; object-fit: cover; border-radius: 3px; }
+.kz-live-rows .kz-live-ename { display: block; opacity: .7; font-size: 11.5px; }
+.kz-live-rows .kz-live-sel { box-shadow: inset 3px 0 0 currentColor; }
+/* 读取中 / 没有结果 */
+.kz-live-empty { padding: 56px 16px; text-align: center; opacity: .8; font-size: 13px; line-height: 1.9; }
+.kz-live-empty b { display: block; font-size: 15px; }

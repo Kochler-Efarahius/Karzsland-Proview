@@ -10,12 +10,9 @@
 //   6. 旧的 hash 路由地址（/#/cards、#/decks/new、#/decks/{id}/edit、#/settings …）不落到首页：轻页面改写成 ?p= 形式，其余转到旧前端
 // 启动：本文件加载后先告诉 base.js「先别启动」（MZ.deferBoot），等接口数据到齐再 MZ.boot()，整页只渲染一次。
 //       没有 bridge.js 时（样机、或本文件没加载成功）base.js 照常在 DOMContentLoaded 启动。
-// 还没接接口的（仍是样机的演示行为：点了没效果，或只改当前页面 / 本机记录）——最要紧的是卡牌库：
-// 不能搜索、筛选、排序，固定显示 66 张卡（点筛选只加标签，命中数是写死的），也没有 DIY 卡。
-// 其余：卡组的复制代码 / 导出图片 / 克隆 / 高亮 / 删除 / 粘贴代码导入、卡牌详情和首页的「加入卡组 / 送入白板」、
-// 从卡组卡进「数据分析」、设置页里除方案外的功能、界面上标的快捷键。
-// 首页的「继续上次 / 最近动态 / 测评白板」等栏目显示的仍是样机的示例条目（base.js 里的 MZ.recent / MZ.activity / MZ.boards
-// 以及各方案 scenes.js 里写死的几条），不是真实数据。
+// 还没接接口的：四个重度页（数据分析 / 测评白板 / DIY 编辑器 / 卡组编辑器）在新前端里只是样机示例页，点链接和直接打开地址
+// 都转到旧前端 app.html 的真实页面；其余功能（卡牌库、卡组库、设置页、首页）的接线在 live.js。
+// 另：首页各方案 scenes.js 里写死的数字（卡牌总数、版本号、「5 块白板」这类栏目说明）是样机文案，不随真实数据变。
 (function () {
   "use strict";
   var MZ = window.MZ;
@@ -47,15 +44,23 @@
   var covers = {}; // 卡组 id → { id: 卡牌 id, name: 卡名 }，与设置里的 deckCovers 同构
   var pickSeq = 0; // 方案卡片的点击序号：连点两张时只有最后一张生效
 
+  // 接口的卡表 → 页面代码认的卡表 [{ c: 卡, n: 张数 }]，按费用、名称排序。只收找得到的卡：静态卡库（样机用的那部分）
+  // 加上 live.js 取到的完整卡库；DIY 卡不在其中，封面浮层里选不到。
+  // 完整卡库是异步到的，所以每套卡组留着原始卡表（_raw），卡库到了由 MZ.rebuildDeckLines 重算一遍
+  MZ.toLines = function (raw) {
+    var lines = [];
+    (raw || []).forEach(function (line) {
+      var card = MZ.find(line.cardId);
+      if (card) lines.push({ c: card, n: line.count });
+    });
+    return lines.sort(function (a, b) { return a.c.cost - b.c.cost || a.c.name.localeCompare(b.c.name, "zh"); });
+  };
+  MZ.rebuildDeckLines = function () { MZ.decks.forEach(function (d) { if (d._raw) d._lines = MZ.toLines(d._raw); }); };
+
   // 接口的卡组 → 页面代码认的结构。样机卡组是 { name, main, ally, cards, cap, star, updated, status }，
   // 接口给的是 { mainNation, allyNation, cardCount, updatedAt, highlighted, hasReserve }，字段名对不上，必须在这里对齐。
   function toDeck(item, detail) {
-    var lines = [];
-    (detail && detail.cards || []).forEach(function (line) {
-      var card = MZ.find(line.cardId); // 只收静态卡库里有的卡（DIY 卡不在里面，封面浮层暂时选不到）
-      if (card) lines.push({ c: card, n: line.count });
-    });
-    lines.sort(function (a, b) { return a.c.cost - b.c.cost || a.c.name.localeCompare(b.c.name, "zh"); });
+    var lines = MZ.toLines(detail && detail.cards);
     var cap = detail ? (Number(detail.mainCap) || 0) + (Number(detail.allyCap) || 0) : 0;
     var updated = String(item.updatedAt || "").match(/^\d{4}-(\d{2}-\d{2})/);
     return {
@@ -64,8 +69,66 @@
       cards: Number(item.cardCount) || 0, cap: cap || 40,
       star: !!item.highlighted, updated: updated ? updated[1] : "",
       status: item.hasReserve ? "预备" : "现役",
-      _updated: String(item.updatedAt || ""), _lines: lines
+      _updated: String(item.updatedAt || ""), _lines: lines, _raw: (detail && detail.cards) || []
     };
+  }
+
+  // -- 首页的真实内容 --
+  // 样机里「继续上次 / 最近动态 / 测评白板」是写死的示例条目。这里按真实数据整理成同样的形状，
+  // 五套方案的页面代码不用改就能显示真实内容；读不到就留空，不拿示例冒充
+  var mmdd = function (iso) { var m = String(iso || "").match(/^\d{4}-(\d{2}-\d{2})/); return m ? m[1] : ""; };
+  var mmddhm = function (iso) { var m = String(iso || "").match(/^\d{4}-(\d{2}-\d{2})T(\d{2}:\d{2})/); return m ? m[1] + " " + m[2] : ""; };
+  var hm = function (iso) { var m = String(iso || "").match(/T(\d{2}:\d{2})/); return m ? m[1] : ""; };
+  var getJson = function (path) { return fetch(API + path).then(function (r) { return r.json(); }); };
+  var byTimeDesc = function (key) { return function (a, b) { return String(b[key] || "").localeCompare(String(a[key] || "")); }; };
+  function loadHome() {
+    return Promise.all([getJson("/api/boards?type=eval"), getJson("/api/backups"), getJson("/api/diy/cards")]).then(function (res) {
+      var boards = (Array.isArray(res[0].items) ? res[0].items : []).slice().sort(byTimeDesc("updatedAt"));
+      var backs = (Array.isArray(res[1].items) ? res[1].items : []).slice().sort(byTimeDesc("modified"));
+      var diys = (Array.isArray(res[2].items) ? res[2].items : []).slice().sort(byTimeDesc("updatedAt"));
+      MZ.boards = boards.map(function (b) { return { id: b.id, name: b.title, cards: b.cardCount, updated: mmdd(b.updatedAt) }; });
+      var recent = [], acts = [];
+      MZ.decks.slice(0, 3).forEach(function (d) {
+        recent.push([d._updated, ["卡组", d.name, "编辑于 " + mmddhm(d._updated), "decks"]]);
+        acts.push([d._updated, hm(d._updated), "保存卡组「" + d.name + "」，" + d.cards + " / " + d.cap + " 张"]);
+      });
+      boards.slice(0, 2).forEach(function (b) {
+        recent.push([String(b.updatedAt || ""), ["白板", b.title, "更新于 " + mmddhm(b.updatedAt), "boards"]]);
+        acts.push([String(b.updatedAt || ""), hm(b.updatedAt), "白板「" + b.title + "」更新"]);
+      });
+      diys.slice(0, 1).forEach(function (x) {
+        var at = String(x.updatedAt || x.createdAt || "");
+        recent.push([at, ["DIY", x.name, "保存于 " + mmddhm(at), "diy"]]);
+        acts.push([at, hm(at), "保存 DIY 卡「" + x.name + "」"]);
+      });
+      backs.slice(0, 2).forEach(function (b) {
+        acts.push([String(b.modified || ""), hm(b.modified), (b.kind === "daily" ? "每日自动备份 " : "建立手动备份 ") + b.name]);
+      });
+      MZ.recent = recent.sort(function (a, b) { return b[0].localeCompare(a[0]); }).slice(0, 4).map(function (r) { return r[1]; });
+      MZ.activity = acts.sort(function (a, b) { return b[0].localeCompare(a[0]); }).slice(0, 5).map(function (r) { return [r[1], r[2]]; });
+    });
+  }
+  // 今日一卡：按日期从可构筑的官方卡里定一张（同一天打开都是这张，换一天换一张）。取不到就保留样机那张
+  function dayOffset(total) {
+    var d = new Date(), s = "" + d.getFullYear() + (d.getMonth() + 1) + d.getDate(), h = 0;
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return total ? h % total : 0;
+  }
+  function loadDaily() {
+    var total = Number(MZ.meta.playable) || 0;
+    return getJson("/api/cards?mode=official&playable=1&limit=1&offset=" + dayOffset(total)).then(function (d) {
+      var it = d.items && d.items[0];
+      if (!it) return null;
+      return getJson("/api/cards/" + encodeURIComponent(it.id)).then(function (x) {
+        MZ.detailCard = {
+          id: x.id, name: x.name, english: x.english || "", nation: x.nation, nationName: x.nationName, cost: x.cost, actionCost: x.actionCost,
+          rarity: x.rarity, type: x.type, typeName: x.typeName, series: x.series, category: x.category, pool: x.pool, playable: x.playable,
+          attack: x.attack, defense: x.defense, importCode: x.importCode, text: x.text || "",
+          related: (x.related || []).map(function (r) { return { id: r.id, name: r.name, type: r.type }; }),
+          t: x.thumb || x.image, f: x.image || x.thumb, _live: true
+        };
+      });
+    });
   }
 
   // -- 1. 拉取并注入真实数据 --
@@ -96,6 +159,8 @@
     var results = await Promise.all([loadDecks().catch(softFail("卡组加载")), loadSettings().catch(softFail("设置加载"))]);
     if (results[0] instanceof Error) MZ.decks = [];
     var st = results[1] instanceof Error ? {} : results[1];
+    MZ.settings = st;
+    await Promise.all([loadHome().catch(softFail("首页内容加载")), loadDaily().catch(softFail("今日一卡加载"))]);
 
     // 方案：以本机记录为准（与重页面的旧前端同一规矩），本机没有记录时才沿用服务端保存的方案。
     // 入口页是按本机记录载入皮肤和页面结构的，运行中换不了，所以沿用时要整页重载一次。
@@ -148,20 +213,29 @@
         return request("/api/settings", { method: "PUT" }, { settings: { deckCovers: latest } });
       });
     },
-    saveSettings: saveSettings
+    saveSettings: saveSettings,
+    request: request // live.js 的功能接线统一走它
   };
 
   // -- 3. 同步启动 --
   var booted = function () { return !!document.body.dataset.scene; };
+  // 页面渲染完再交给 live.js：真数据模式下的筛选、搜索、卡组和设置的各项操作都在那里接（它没加载时什么也不做）
+  var boot = function (again) {
+    if (booted() && !again) return;
+    MZ.boot();
+    if (MZ.liveBoot) MZ.liveBoot(document.body.dataset.scene);
+  };
   document.addEventListener("DOMContentLoaded", function () {
     MZ.syncFromApi().then(function (applied) {
-      if (applied) MZ.boot(); // 整页只渲染这一次：各方案自己的挂载逻辑（window.MOUNT）和筛选状态同步都在 boot 里
+      if (!applied) return;
+      // 到点先启动过（见下）的话，那时卡组、首页栏目和设置都还没到：数据到了再渲染一次，并把功能接线补上
+      boot(booted());
     }).catch(function (err) {
       console.warn("bridge: 同步出错，按空数据启动", err);
-      if (!booted()) MZ.boot();
+      boot();
     });
-    // 接口迟迟不回时不能让页面一直空着：到点先启动，数据到了会再渲染一次
-    setTimeout(function () { if (!booted()) MZ.boot(); }, 3000);
+    // 接口迟迟不回时不能让页面一直空着：到点先启动（卡组显示为空、设置按默认），数据到了再渲染一次
+    setTimeout(boot, 3000);
   });
 
   // -- 4. 样机示例页的链接：点链接时转到真实页面（页面上写的是 /?p=分析 这类站内地址）--

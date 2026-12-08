@@ -116,7 +116,7 @@
         + "</div></article>"
         + '<article class="wcard"><h4>继续上次</h4>'
         + MZ.recent.map((r) => '<a class="rx-row" href="/?p=' + r[3] + '"><span class="rtag">' + r[0] + '</span><span class="rname">' + esc(r[1]) + '</span><span class="rtime">' + r[2] + "</span></a>").join("")
-        + '<a class="rx-row" href="/?p=cards"><span class="rtag">卡牌</span><span class="rname">上次打开的卡牌：' + esc(dc.name) + '</span><span class="rtime">昨日 21:20</span></a>'
+        // （样机在这里另有一条写死的「上次打开的卡牌 · 昨日 21:20」：程序并不记录打开过哪张卡，部署版不留这条假记录）
         + "</article>"
         + '<article class="wcard"><h4>最近动态</h4>'
         + MZ.activity.map((a) => '<div class="ax-row"><span class="atime">' + a[0] + '</span><span class="atext">' + esc(a[1]) + "</span></div>").join("")

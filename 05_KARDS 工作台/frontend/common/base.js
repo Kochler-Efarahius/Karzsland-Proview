@@ -137,9 +137,11 @@
       + "</section>"
       + '<footer class="kz-count"><b>1,646</b> 张命中</footer></div>';
   };
-  F.grid = (list) => '<div class="kz-grid">' + list.map((c, i) => '<figure class="kz-card" data-cost="' + c.cost + '" data-nation="' + c.nation + '" style="--i:' + i + '"><img src="' + c.t + '" alt="' + esc(c.name) + '"><figcaption><span class="kz-cost">' + c.cost + "</span><b>" + esc(c.name) + "</b></figcaption></figure>").join("") + "</div>";
+  // 真数据模式（MZ.live）下网格 / 列表可能是上千张卡：图片按需加载（样机只有几十张，保持与样机一致的标记）
+  const LAZY = () => (MZ.live ? ' loading="lazy"' : "");
+  F.grid = (list) => '<div class="kz-grid">' + list.map((c, i) => '<figure class="kz-card" data-cost="' + c.cost + '" data-nation="' + c.nation + '" style="--i:' + i + '"><img src="' + c.t + '"' + LAZY() + ' alt="' + esc(c.name) + '"><figcaption><span class="kz-cost">' + c.cost + "</span><b>" + esc(c.name) + "</b></figcaption></figure>").join("") + "</div>";
   F.rows = (list) => '<div class="kz-rows"><div class="kz-row kz-thead"><i></i><i></i><span>费</span><span>名称</span><span>类型</span><span>国家</span><span>稀有度</span><span>套装</span><span>攻 / 防</span></div>'
-    + list.map((c) => '<div class="kz-row"><i class="kz-ck"></i><img src="' + c.t + '" alt=""><span class="kz-n">' + c.cost + '</span><span class="kz-name"><b>' + esc(c.name) + "</b><small>" + esc(c.english) + "</small></span><span>" + esc(c.typeName) + "</span><span>" + esc(c.nationName) + "</span><span>" + esc(c.rarity) + "</span><span>" + esc(c.series) + '</span><span class="kz-n">' + (c.attack == null ? "—" : c.attack + " / " + c.defense) + "</span></div>").join("") + "</div>";
+    + list.map((c) => '<div class="kz-row"><i class="kz-ck"></i><img src="' + c.t + '"' + LAZY() + ' alt=""><span class="kz-n">' + c.cost + '</span><span class="kz-name"><b>' + esc(c.name) + "</b><small>" + esc(c.english) + "</small></span><span>" + esc(c.typeName) + "</span><span>" + esc(c.nationName) + "</span><span>" + esc(c.rarity) + "</span><span>" + esc(c.series) + '</span><span class="kz-n">' + (c.attack == null ? "—" : c.attack + " / " + c.defense) + "</span></div>").join("") + "</div>";
   F.detail = function (c) {
     const rel = (c.related || []).slice(0, 3);
     return '<div class="kz-detail"><button class="kz-x" aria-label="关闭">×</button><div class="kz-dimg"><img src="' + MZ.im(c, true) + '" alt="' + esc(c.name) + '"><button type="button" class="kz-zoom" data-zoom aria-label="放大卡牌">放大</button></div>'
@@ -207,8 +209,8 @@
   /* ---------- 第二轮：套装推出顺序 ---------- */
   // 新 → 旧。发行时间取自 kards.com 新闻页与 namu.wiki：基础 2019-04、忠诚 2019-12、战区 2020-06、突破 2020-12、
   // 军团 2021-05、世纪大战 2021-11、战友 2023-06、冬季战争 2023-11、秘密行动 2024-06、血与铁 2024-11、
-  // 海战 2025-06、国土阵线 2025-11、澳新风暴 2026-06。衍生物 / 中立不是扩展包，排在最后；第四轮起两者都不进「套装」组（衍生物算关系、中立算国家）。
-  MZ.SET_ORDER = ["澳新风暴", "国土阵线", "海战", "血与铁", "秘密行动", "冬季战争", "战友", "世纪大战", "军团", "突破", "战区", "忠诚", "基础", "衍生物", "中立"];
+  // 海战 2025-06、国土阵线 2025-11、澳新风暴 2026-06、战火号召（T35 入库的最新系列）。衍生物 / 中立不是扩展包，排在最后；第四轮起两者都不进「套装」组（衍生物算关系、中立算国家）。
+  MZ.SET_ORDER = ["战火号召", "澳新风暴", "国土阵线", "海战", "血与铁", "秘密行动", "冬季战争", "战友", "世纪大战", "军团", "突破", "战区", "忠诚", "基础", "衍生物", "中立"];
   const setRank = (v) => { const i = MZ.SET_ORDER.indexOf(v); return i < 0 ? 99 : i; };
   MZ.facets.series.sort((a, b) => setRank(a.value) - setRank(b.value));
 
@@ -233,7 +235,7 @@
       + (zhong ? natChip(zhong, true) : "")
       + MZ.DIY_NATIONS.map((k) => btn("kz-nation kz-nation-diy", '<i class="kz-none" aria-hidden="true"></i><b>' + esc(String(k).replace(/^\d+/, "")) + "</b>", false, ' data-toggle="flip" data-value="' + k + '" data-label="' + k + '"')).join("");
     const rarity = fc.rarity.map((r) => btn("kz-chip kz-rar", '<u class="kz-dot ' + (RARITY_KEY[r.value] || "") + '"></u>' + esc(r.label) + "<i>" + r.count + "</i>", has("rarity", r.value), ' data-toggle="flip" data-value="' + r.value + '" data-label="' + r.label + '"')).join("");
-    const sets = fc.series.filter((s) => setRank(s.value) < 13).map((s, i) => btn("kz-srow" + (i === 0 ? " kz-srow-new" : ""), "<b>" + esc(s.label) + "</b>" + (i === 0 ? "<em>最新</em>" : "") + "<small>" + s.count + "</small>", has("series", s.value), ' data-toggle="flip" data-value="' + s.value + '" data-label="' + s.label + '"')).join(""); // 第四轮：衍生物 / 中立不是套装，不进这组（关系 / 国家组里还有）
+    const sets = fc.series.filter((s) => s.value !== "衍生物" && s.value !== "中立").map((s, i) => btn("kz-srow" + (i === 0 ? " kz-srow-new" : ""), "<b>" + esc(s.label) + "</b>" + (i === 0 ? "<em>最新</em>" : "") + "<small>" + s.count + "</small>", has("series", s.value), ' data-toggle="flip" data-value="' + s.value + '" data-label="' + s.label + '"')).join(""); // 第四轮：衍生物 / 中立不是套装，不进这组（关系 / 国家组里还有）
     const pool = [{ label: "全部", value: "" }].concat(fc.pool).map((p) => btn("kz-tg", p.label, (on.pool || "") === p.value, ' data-toggle="radio" data-value="' + p.value + '" data-label="' + p.label + '"' + (p.value ? "" : " data-all"))).join("");
     const rel = fc.relation.map((r) => btn("kz-chip", esc(r.label) + "<i>" + r.count + "</i>", has("relation", r.value), ' data-toggle="flip" data-value="' + r.value + '" data-label="' + r.label + '"')).join("");
     // 视图与排序：第三轮起从网格上方挪进左侧筛选栏，作为第一组（st.view === false 可省略）
@@ -555,11 +557,15 @@
       if (!was) el.classList.add("is-open");
       return;
     }
-    // 「精确数值输入」设置：关掉后 DIY 滑杆的数值输入簇整体隐藏（body[data-precise]），状态跨页面保持
+    // 「精确数值输入」设置：关掉后 DIY 滑杆的数值输入簇整体隐藏（body[data-precise]），状态跨页面保持。
+    // 点在文字上时浏览器会给里面的勾选框补发一次 click（一共两次），在这里翻转就会翻回去：所以不翻转，
+    // 等浏览器处理完，按勾选框此刻的实际状态同步
     if ((el = t("[data-precise-toggle]"))) {
-      const on = document.body.dataset.precise !== "off";
-      document.body.dataset.precise = on ? "off" : "on"; store.set("kz.precise", document.body.dataset.precise);
-      el.classList.toggle("on", !on); const box = el.querySelector("input"); if (box) box.checked = !on;
+      setTimeout(() => {
+        const box = el.querySelector("input"), on = box ? box.checked : document.body.dataset.precise !== "off";
+        document.body.dataset.precise = on ? "on" : "off"; store.set("kz.precise", document.body.dataset.precise);
+        el.classList.toggle("on", on);
+      }, 0);
       return;
     }
     // 滑杆的 0.1 加减小按钮：同步数值框和滑杆本体
