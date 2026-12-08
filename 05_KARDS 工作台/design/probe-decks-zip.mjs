@@ -78,7 +78,7 @@ await send('Page.enable'); await send('Runtime.enable');
 await send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: DOWNLOADS, eventsEnabled: false });
 await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
 await send('Page.navigate', { url: 'http://127.0.0.1:' + HTTP + '/#/decks' });
-const ready = await waitFor("document.querySelectorAll('.deck-tile').length > 0 || !!document.querySelector('.e-title')");
+const ready = await waitFor("document.querySelectorAll('[data-deck-card]').length > 0 || !!document.querySelector('.e-title')");
 check('0 卡组库页就绪（有卡组块或空态）', ready);
 
 const statsBefore = await evl("fetch('/api/stats').then(r=>r.json())");
@@ -109,11 +109,12 @@ check('G decks.json 每条带 code', !!(deckEntries && deckEntries.every((d) => 
 // 3) DELETE + purge 临时卡组
 check('H 临时卡组 DELETE+purge', await delPurge(created.id));
 
-// 4a) UI：快捷栏「卡组库压缩包·导出」按钮
-const btnExport = await evl("!!document.querySelector('[data-pack=\"decks-export\"]')");
-check('I 快捷栏导出按钮存在（无 data-soon）', btnExport);
+// 4a) UI：设置页「导入与导出」·导出按钮（快捷栏已退役）
+await evl("location.hash = '#/settings'"); await sleep(2200);
+const btnExport = await evl("!!document.querySelector('#setDecksExport')");
+check('I 设置页导出按钮存在', btnExport);
 if (btnExport) {
-  await evl("document.querySelector('[data-pack=\"decks-export\"]').click()");
+  await evl("document.querySelector('#setDecksExport').click()");
   await sleep(1500);
   let landed = null;
   for (let i = 0; i < 10; i++) {
@@ -126,8 +127,8 @@ if (btnExport) {
 await shot('48-decks-zip-export');
 
 // 4b) UI：导入按钮 → file input + DataTransfer 塞第 2 步的 zip
-const setInput = await evl("(async () => { const bin = atob('" + exp.b64 + "'); const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); const dt = new DataTransfer(); dt.items.add(new File([bytes], 'probe-decks.zip', { type: 'application/zip' })); const input = document.querySelector('#decksPackFile'); if (!input) return { ok: false, why: 'no #decksPackFile' }; input.files = dt.files; input.dispatchEvent(new Event('change', { bubbles: true })); return { ok: true }; })()");
-check('J zip 塞进隐藏 file input 并派发 change', setInput.ok, setInput.why || '');
+const setInput = await evl("(async () => { const fileIn = document.querySelector('#setDecksPackFile'); if (!fileIn) return { ok: false, why: '设置页没有 #setDecksPackFile' }; const bin = atob('" + exp.b64 + "'); const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); const dt = new DataTransfer(); dt.items.add(new File([bytes], 'probe-decks.zip', { type: 'application/zip' })); if (!fileIn.files) return { ok: false, why: 'DataTransfer files 不可用' }; fileIn.files = dt.files; fileIn.dispatchEvent(new Event('change', { bubbles: true })); return { ok: true }; })()");
+check('J zip 塞进设置页 file input 并派发 change', setInput.ok, setInput.why || '');
 let toastText = '';
 for (let i = 0; i < 30; i++) {
   await sleep(400);

@@ -1,4 +1,5 @@
-// decks.js —— P4 卡组库
+// decks.js —— 卡组库（重做版）：卡牌比例卡组卡 + 向下伸展操作、筛选下拉（先主国后盟国）、
+// 设置封面、新建卡组浮层（沿用产品两步点选）。真实接口与管理逻辑不变。
 import { api } from "../api.js";
 import { store } from "../store.js";
 import { toast } from "../ui/toast.js";
@@ -29,87 +30,65 @@ export function nationIcon(nation, variant = "k") {
   return "/assets/nations/" + info.icon + "_" + variant + ".png";
 }
 
+const DECK_ACTS = [
+  { key: "edit", label: "编辑卡组", primary: true },
+  { key: "cover", label: "设置封面" },
+  { key: "analysis", label: "数据分析" },
+  { key: "copy", label: "复制代码" },
+  { key: "image", label: "导出图片" },
+  { key: "clone", label: "克隆" },
+  { key: "highlight", label: "高亮卡牌" },
+  { key: "delete", label: "删除", danger: true }
+];
+
 const state = {
   mode: "official",
   view: "grid",
-  main: null,
-  ally: null,
-  pool: null,
-  inverse: false,
-  highlighted: false,
   items: [],
   selected: null,
   deleting: false,
   trashCount: 0,
-  loading: false
+  loading: false,
+  // 筛选面板（客户端过滤）：主国 → 盟国两步点选；现役状态 / 张数 / 星标
+  df: { main: "", ally: "", status: "", count: "", star: "" },
+  covers: {},
+  // 新建浮层
+  dn: { open: false, mode: "official", main: null, ally: null, hq: null, saving: false }
 };
 
 let page = null;
 let refs = {};
+let detailsToken = 0;
+let loadToken = 0;
 
-function modeSeg() {
-  return [
-    { id: "official", label: "官方" },
-    { id: "diy", label: "DIY" }
-  ];
+function shortOf(nation) {
+  const info = NATIONS.find((n) => n.nation === nation);
+  return info ? info.short : nation;
 }
 
-function renderChrome() {
-  refs.modeSeg.innerHTML = "";
-  for (const item of modeSeg()) {
-    const btn = el("button", "segbtn" + (item.id === state.mode ? " on" : ""), item.label);
-    btn.type = "button";
-    btn.dataset.mode = item.id;
-    refs.modeSeg.appendChild(btn);
-  }
-  refs.viewSeg.innerHTML = "";
-  for (const item of [{ id: "grid", label: "卡图形式" }, { id: "list", label: "列表" }]) {
-    const btn = el("button", "segbtn" + (item.id === state.view ? " on" : ""), item.label);
-    btn.type = "button";
-    btn.dataset.view = item.id;
-    refs.viewSeg.appendChild(btn);
-  }
-  if (refs.poolBox) {
-    for (const btn of refs.poolBox.querySelectorAll("[data-pool]")) {
-      btn.classList.toggle("on", btn.dataset.pool === state.pool);
-      btn.setAttribute("aria-pressed", btn.dataset.pool === state.pool ? "true" : "false");
-    }
-  }
-  if (refs.inverseBtn) {
-    refs.inverseBtn.classList.toggle("on", state.inverse);
-    refs.inverseBtn.textContent = state.inverse ? "反选：开" : "反选";
-    refs.inverseBtn.setAttribute("aria-pressed", state.inverse ? "true" : "false");
-  }
-  for (const btn of page.querySelectorAll("[data-main]")) {
-    btn.classList.toggle("on", btn.dataset.main === state.main);
-  }
-  for (const btn of page.querySelectorAll("[data-ally]")) {
-    btn.classList.toggle("on", btn.dataset.ally === state.ally);
-    btn.disabled = !state.main || btn.dataset.ally === state.main;
-  }
-  refs.highlightBtn.classList.toggle("on", state.highlighted);
-  refs.trashBtn.querySelectorAll("span")[1].textContent = "回收站" + (state.trashCount ? "（" + state.trashCount + "）" : "");
-  refs.filterPanel.hidden = Boolean(state.selected);
-  refs.dataPanel.hidden = !state.selected;
-  refs.count.textContent = String(state.items.length);
-  if (state.selected) {
-    refs.dataTitle.textContent = state.selected.name;
-    if (refs.btnHighlight) refs.btnHighlight.lastElementChild.textContent = state.selected.highlighted ? "取消高亮" : "高亮";
+function covers() {
+  return store.get("deckCovers") || {};
+}
+
+async function saveCover(deckId, card) {
+  const next = Object.assign({}, covers());
+  next[deckId] = { id: card.id, name: card.name };
+  store.set({ deckCovers: next });
+  try {
+    await api("/api/settings", { method: "PUT", body: { settings: { deckCovers: next } } });
+    return true;
+  } catch (err) {
+    toast("封面保存失败：" + err.message, "bad");
+    return false;
   }
 }
 
 async function load() {
+  const token = ++loadToken;
   state.loading = true;
-  refs.empty.hidden = true;
   try {
-    const params = new URLSearchParams();
-    params.set("mode", state.mode);
-    if (state.main) params.set("main", state.main);
-    if (state.ally) params.set("ally", state.ally);
-    if (state.pool) params.set("pool", state.pool);
-    if (state.inverse) params.set("inverse", "1");
-    if (state.highlighted) params.set("highlighted", "1");
-    const data = await api("/api/decks?" + params.toString());
+    const data = await api("/api/decks?mode=" + encodeURIComponent(state.mode));
+    if (token !== loadToken) return;
     state.items = data.items || [];
     if (state.selected) {
       state.selected = state.items.find((d) => d.id === state.selected.id) || null;
@@ -118,7 +97,16 @@ async function load() {
       const trash = await api("/api/decks/trash");
       state.trashCount = trash.total || 0;
     } catch (e) { state.trashCount = 0; }
-    renderAll();
+    // 封面图：并行拉每套卡组的详情（本地接口，量小）；只取第一张有缩略图的卡
+    const dtok = ++detailsToken;
+    await Promise.allSettled(state.items.map(async (deck) => {
+      try {
+        const detail = await api("/api/decks/" + encodeURIComponent(deck.id));
+        if (dtok !== detailsToken || token !== loadToken) return;
+        deck._cards = (detail.cards || []).filter((c) => c.card && c.card.thumb);
+      } catch (e) { deck._cards = []; }
+    }));
+    if (dtok === detailsToken && token === loadToken) renderAll();
   } catch (err) {
     toast("卡组加载失败：" + err.message, "bad");
   } finally {
@@ -126,102 +114,217 @@ async function load() {
   }
 }
 
-function renderAll() {
-  renderChrome();
-  renderDecks();
-  renderDataPanel();
-}
-
-function renderDataPanel() {
-  if (!state.selected) return;
-  const deck = state.selected;
-  refs.dataTitle.textContent = deck.name;
-  refs.dataMeta.textContent = (deck.mainName || "") + (deck.allyName ? " · 盟国 " + deck.allyName : "") + (deck.hqName ? " · " + deck.hqName : "");
-}
-
-function deckTile(deck) {
-  const node = el("article", "deck-tile" + (deck.highlighted ? " highlighted" : "") + (state.selected && state.selected.id === deck.id ? " selected" : "") + (deck.mode === "diy" ? " diy" : ""));
-  node.dataset.id = deck.id;
-  node.tabIndex = 0;
-  if (deck.highlighted) {
-    const star = el("button", "dt-star on", "★");
-    star.type = "button";
-    star.title = "取消高亮";
-    star.addEventListener("click", async (ev) => {
-      ev.stopPropagation();
-      await toggleHighlight(deck);
-    });
-    node.appendChild(star);
+function coverCard(deck) {
+  const override = covers()[deck.id];
+  if (override && deck._cards) {
+    const hit = deck._cards.find((c) => c.card && c.card.id === override.id);
+    if (hit) return hit.card;
   }
-  const icon = document.createElement("img");
-  icon.className = "dt-icon";
-  icon.src = nationIcon(deck.mainNation, "k");
-  icon.alt = "";
-  node.appendChild(icon);
-  node.appendChild(el("div", "dt-name", deck.name));
-  const ally = el("div", "dt-ally");
+  if (deck._cards && deck._cards.length) return deck._cards[0].card;
+  return null;
+}
+
+// ---------- 客户端筛选 ----------
+function passesFilter(deck) {
+  const f = state.df;
+  if (f.main && deck.mainNation !== f.main) return false;
+  if (f.ally && deck.allyNation !== f.ally) return false;
+  if (f.status === "reserve" && !deck.hasReserve) return false;
+  if (f.status === "active" && deck.hasReserve) return false;
+  const total = deck.totalWithHq != null ? deck.totalWithHq : (deck.cardCount || 0) + 1;
+  if (f.count === "full" && total < 40) return false;
+  if (f.count === "part" && total >= 40) return false;
+  if (f.star && !deck.highlighted) return false;
+  return true;
+}
+
+function dfActiveCount() {
+  return Object.values(state.df).filter(Boolean).length;
+}
+
+function renderDfBadge() {
+  const n = dfActiveCount();
+  if (refs.dfBadge) {
+    refs.dfBadge.textContent = String(n);
+    refs.dfBadge.hidden = n === 0;
+  }
+  if (refs.dfBtn) refs.dfBtn.classList.toggle("on", n > 0);
+}
+
+function renderDfNations() {
+  const grid = refs.dfNations;
+  if (!grid) return;
+  grid.innerHTML = "";
+  const main = state.df.main, ally = state.df.ally;
+  for (const info of NATIONS) {
+    const isMain = info.nation === main, isAlly = info.nation === ally;
+    const locked = !main && MAIN_NATIONS.indexOf(info) < 0;
+    const cell = el("button", "kz-nation" + (MAIN_NATIONS.indexOf(info) >= 0 ? " major" : " minor") + (isMain ? " is-main" : "") + (isAlly ? " is-ally" : "") + (locked ? " is-locked" : ""));
+    cell.type = "button";
+    cell.dataset.dfN = info.nation;
+    cell.setAttribute("aria-pressed", isMain || isAlly ? "true" : "false");
+    if (locked) cell.disabled = true;
+    const img = document.createElement("img");
+    img.src = nationIcon(info.nation, "k");
+    img.alt = "";
+    cell.appendChild(img);
+    cell.appendChild(el("b", "", info.short));
+    if (isMain || isAlly) cell.appendChild(el("i", "kz-dn-badge", isMain ? "主国" : "盟国"));
+    grid.appendChild(cell);
+  }
+}
+
+function renderDfPanel() {
+  renderDfNations();
+  if (refs.dfStatus) {
+    for (const btn of refs.dfStatus.querySelectorAll("[data-value]")) {
+      btn.classList.toggle("on", btn.dataset.value === state.df.status);
+    }
+  }
+  if (refs.dfCountSeg) {
+    for (const btn of refs.dfCountSeg.querySelectorAll("[data-value]")) {
+      btn.classList.toggle("on", btn.dataset.value === state.df.count);
+    }
+  }
+  if (refs.dfStar) {
+    for (const btn of refs.dfStar.querySelectorAll("[data-value]")) {
+      btn.classList.toggle("on", btn.dataset.value === state.df.star);
+    }
+  }
+  const visible = state.items.filter(passesFilter).length;
+  if (refs.dfCountText) refs.dfCountText.textContent = visible + " / " + state.items.length + " 套";
+  renderDfBadge();
+}
+
+function toggleDfPanel(open) {
+  const panel = refs.dfPanel;
+  if (!panel) return;
+  open = open === undefined ? panel.hidden : open;
+  if (open === !panel.hidden) return;
+  if (open) {
+    renderDfNations();
+    panel.hidden = false;
+    const btn = refs.dfBtn;
+    if (btn) {
+      const r = btn.getBoundingClientRect(), w = panel.offsetWidth, h = panel.offsetHeight;
+      panel.style.left = Math.max(12, Math.min(r.left, window.innerWidth - w - 12)) + "px";
+      panel.style.top = (r.bottom + 8 + h > window.innerHeight ? Math.max(12, r.top - h - 8) : r.bottom + 8) + "px";
+    }
+    void panel.offsetWidth;
+    panel.classList.add("is-in");
+    if (refs.dfBtn) refs.dfBtn.setAttribute("aria-expanded", "true");
+  } else {
+    panel.classList.remove("is-in");
+    if (refs.dfBtn) refs.dfBtn.setAttribute("aria-expanded", "false");
+    setTimeout(() => { if (!panel.classList.contains("is-in")) panel.hidden = true; }, 380);
+  }
+}
+
+function dfClearAll() {
+  state.df = { main: "", ally: "", status: "", count: "", star: "" };
+  renderDfPanel();
+  renderDecks();
+}
+
+// ---------- 卡组卡 ----------
+function deckCountText(deck) {
+  return (deck.totalWithHq != null ? deck.totalWithHq : (deck.cardCount || 0) + 1) + " / 40";
+}
+
+function deckCard(deck) {
+  const open = state.selected && state.selected.id === deck.id;
+  const node = el("article", "kz-dcard" + (deck.highlighted ? " highlighted" : "") + (open ? " is-open" : "") + (deck.mode === "diy" ? " kz-dcard-diy" : ""));
+  node.dataset.id = deck.id;
+  node.dataset.deckCard = "";
+  node.tabIndex = 0;
+
+  const cover = coverCard(deck);
+  const art = el("figure", "kz-dc-art");
+  if (cover) {
+    const img = document.createElement("img");
+    img.src = cover.thumb;
+    img.alt = "";
+    img.loading = "lazy";
+    art.appendChild(img);
+  } else {
+    const icon = document.createElement("img");
+    icon.className = "kz-dc-fallback";
+    icon.src = nationIcon(deck.mainNation, "w");
+    icon.alt = "";
+    art.appendChild(icon);
+  }
+  node.appendChild(art);
+
+  const body = el("span", "kz-dc-body");
+  body.appendChild(el("b", "kz-dc-name", deck.name));
+  const meta = el("span", "kz-dc-meta");
+  const mi = document.createElement("img");
+  mi.src = nationIcon(deck.mainNation, "k");
+  mi.alt = "";
+  meta.appendChild(mi);
   if (deck.allyNation) {
     const ai = document.createElement("img");
     ai.src = nationIcon(deck.allyNation, "k");
     ai.alt = "";
-    ally.appendChild(ai);
-    ally.appendChild(el("span", "", "盟国 · " + (deck.allyName || "")));
+    meta.appendChild(ai);
   }
-  node.appendChild(ally);
-  node.appendChild(el("div", "dt-count", ((deck.totalWithHq != null ? deck.totalWithHq : deck.cardCount + 1)) + " / 40"));
-  if (deck.mode === "diy") node.appendChild(el("span", "dt-diy", "DIY"));
-  node.addEventListener("click", () => selectDeck(deck));
-  node.addEventListener("dblclick", () => editDeck(deck));
+  meta.appendChild(el("span", "", shortOf(deck.mainNation) + (deck.allyNation ? " + " + shortOf(deck.allyNation) : "")));
+  body.appendChild(meta);
+  const count = el("span", "kz-dc-count");
+  count.appendChild(el("b", "", String(deck.totalWithHq != null ? deck.totalWithHq : (deck.cardCount || 0) + 1)));
+  count.appendChild(el("span", "", " / 40"));
+  count.appendChild(Object.assign(document.createElement("time"), { textContent: String(deck.updatedAt || "").slice(5, 10) }));
+  body.appendChild(count);
+  node.appendChild(body);
+
+  if (deck.highlighted) node.appendChild(el("i", "kz-dc-star", "★"));
+
+  const acts = el("span", "kz-dc-acts");
+  DECK_ACTS.forEach((act, index) => {
+    const btn = el("button", "kz-btn" + (act.primary ? " kz-pri" : "") + (act.danger ? " kz-danger" : ""), act.label);
+    btn.type = "button";
+    btn.dataset.deckAct = act.key;
+    btn.style.setProperty("--n", String(index));
+    acts.appendChild(btn);
+  });
+  node.appendChild(acts);
+
   node.addEventListener("keydown", (ev) => {
-    if (ev.key === "Enter") { ev.preventDefault(); selectDeck(deck); }
+    if (ev.key === "Enter") { ev.preventDefault(); toggleOpen(deck); }
   });
   return node;
 }
 
+function toggleOpen(deck) {
+  state.selected = state.selected && state.selected.id === deck.id ? null : deck;
+  renderDecks();
+}
+
 function newTile() {
-  const node = el("button", "deck-tile deck-new-tile");
+  const node = el("button", "kz-dcard kz-dc-new");
   node.type = "button";
-  node.innerHTML = '<span class="plus">+</span><span>新建卡组</span>';
-  node.addEventListener("click", () => {
-    store.set({ deckNewMode: state.mode });
-    location.hash = "#/decks/new";
-  });
+  node.innerHTML = '<i>+</i><b>新建卡组</b><small>选主国与盟国</small>';
+  node.addEventListener("click", () => openNewDeck());
   return node;
 }
 
 function renderDecks() {
-  const grid = refs.grid;
-  grid.innerHTML = "";
+  const visible = state.items.filter(passesFilter);
+  refs.grid.innerHTML = "";
   refs.list.innerHTML = "";
-  grid.hidden = state.view !== "grid";
+  refs.grid.hidden = state.view !== "grid";
   refs.list.hidden = state.view !== "list";
-  refs.grid.appendChild(newTile());
+  refs.empty.hidden = state.items.length > 0 || state.loading;
+  if (refs.headCount) refs.headCount.textContent = visible.length + " / " + state.items.length + " 套";
   if (state.view === "list") {
     const head = el("div", "deck-row deck-row-head");
     head.innerHTML = '<span>#</span><span>主国</span><span class="cell-ally">盟国</span><span>名称</span><span class="cell-count">卡数</span><span class="cell-flags"></span>';
     refs.list.appendChild(head);
   }
-  const items = state.items;
-  if (!items.length) {
-    refs.empty.hidden = false;
-    refs.empty.innerHTML = "";
-    const box = el("div", "empty");
-    box.appendChild(el("div", "e-title", state.mode === "diy" ? "还没有 DIY 卡组" : "还没有卡组"));
-    box.appendChild(el("div", "e-desc", "先新建一套卡组，或在右侧粘贴卡组代码导入。"));
-    const actions = el("div", "e-actions");
-    const create = el("button", "btn primary", "新建卡组");
-    create.type = "button";
-    create.addEventListener("click", () => { store.set({ deckNewMode: state.mode }); location.hash = "#/decks/new"; });
-    actions.appendChild(create);
-    box.appendChild(actions);
-    refs.empty.appendChild(box);
-    return;
-  }
-  refs.empty.hidden = true;
-  items.forEach((deck, idx) => {
-    if (state.view === "grid") grid.appendChild(deckTile(deck));
+  visible.forEach((deck, idx) => {
+    if (state.view === "grid") refs.grid.appendChild(deckCard(deck));
     else {
-      const row = el("div", "deck-row" + (state.selected && state.selected.id === deck.id ? " selected" : ""));
+      const row = el("div", "deck-row");
       row.appendChild(el("span", "num", String(idx + 1)));
       const main = el("span", "cell-nation");
       const mi = document.createElement("img");
@@ -236,23 +339,47 @@ function renderDecks() {
       }
       row.appendChild(ally);
       row.appendChild(el("span", "cell-name", deck.name));
-      row.appendChild(el("span", "cell-count", ((deck.totalWithHq != null ? deck.totalWithHq : deck.cardCount + 1)) + " / 40"));
+      row.appendChild(el("span", "cell-count", deckCountText(deck)));
       const flags = el("span", "cell-flags");
       if (deck.highlighted) flags.appendChild(el("span", "tag", "高亮"));
       if (deck.mode === "diy") flags.appendChild(el("span", "tag tag-diy", "DIY"));
       row.appendChild(flags);
       row.tabIndex = 0;
-      row.addEventListener("click", () => selectDeck(deck));
-      row.addEventListener("keydown", (ev) => { if (ev.key === "Enter") { ev.preventDefault(); selectDeck(deck); } });
       row.addEventListener("dblclick", () => editDeck(deck));
+      row.addEventListener("click", () => editDeck(deck));
+      row.addEventListener("keydown", (ev) => { if (ev.key === "Enter") editDeck(deck); });
       refs.list.appendChild(row);
     }
   });
+  if (state.view === "grid") refs.grid.appendChild(newTile());
+  if (!visible.length && !state.loading) {
+    refs.empty.hidden = false;
+    refs.empty.innerHTML = "";
+    const box = el("div", "empty");
+    if (!state.items.length) {
+      box.appendChild(el("div", "e-title", state.mode === "diy" ? "还没有 DIY 卡组" : "还没有卡组"));
+      box.appendChild(el("div", "e-desc", "先新建一套卡组，或粘贴代码导入。"));
+    } else {
+      box.appendChild(el("div", "e-title", "没有匹配的卡组"));
+      box.appendChild(el("div", "e-desc", "放宽筛选面板里的条件，或点「清除」。"));
+    }
+    refs.empty.appendChild(box);
+  }
 }
 
-function selectDeck(deck) {
-  state.selected = deck;
-  renderAll();
+function renderAll() {
+  renderHead();
+  renderDecks();
+  renderDfPanel();
+}
+
+function renderHead() {
+  if (refs.trashBtn) refs.trashBtn.querySelector("span").textContent = "回收站" + (state.trashCount ? "（" + state.trashCount + "）" : "");
+}
+
+// ---------- 卡组操作 ----------
+function editDeck(deck) {
+  location.hash = "#/decks/" + encodeURIComponent(deck.id) + "/edit";
 }
 
 async function toggleHighlight(deck) {
@@ -263,12 +390,7 @@ async function toggleHighlight(deck) {
   } catch (err) { toast("操作失败：" + err.message, "bad"); }
 }
 
-function editDeck(deck) {
-  location.hash = "#/decks/" + encodeURIComponent(deck.id) + "/edit";
-}
-
-async function deleteDeck() {
-  const deck = state.selected;
+async function deleteDeck(deck) {
   if (!deck || state.deleting) return;
   state.deleting = true;
   try {
@@ -278,31 +400,18 @@ async function deleteDeck() {
       if (!ok) return;
     }
     await api("/api/decks/" + encodeURIComponent(deck.id), { method: "DELETE" });
-    state.selected = null;
     toast("已删除「" + deck.name + "」");
     await load();
   } catch (err) { toast("删除失败：" + err.message, "bad"); }
   finally { state.deleting = false; }
 }
 
-async function cloneDeck() {
-  const deck = state.selected;
-  if (!deck) return;
+async function cloneDeck(deck) {
   try {
     const copy = await api("/api/decks/" + encodeURIComponent(deck.id) + "/clone", { method: "POST" });
     toast("已克隆为「" + copy.name + "」");
-    state.selected = copy;
     await load();
-    selectDeck(copy);
   } catch (err) { toast("克隆失败：" + err.message, "bad"); }
-}
-
-async function toggleHighlightSelected() {
-  if (!state.selected) return;
-  await toggleHighlight(state.selected);
-  const fresh = state.items.find((d) => d.id === state.selected.id);
-  if (fresh) state.selected = fresh;
-  renderAll();
 }
 
 async function copyText(text) {
@@ -314,31 +423,27 @@ async function copyText(text) {
   }
 }
 
-async function exportSelected() {
-  const deck = state.selected;
-  if (!deck) return;
-  // 直链下载无法感知 404（错误体会被浏览器存成 .png），先确认卡组还在列表里
+async function deckExportImage(deck) {
   if (!state.items.some((d) => d.id === deck.id)) {
     toast("卡组已不存在，请刷新列表", "bad");
-    state.selected = null;
-    renderAll();
+    await load();
     return;
   }
+  const a = document.createElement("a");
+  a.href = "/api/decks/" + encodeURIComponent(deck.id) + "/export?format=image";
+  a.download = deck.name + "-" + new Date().toISOString().slice(0, 10) + ".png";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  toast("已导出卡组图片");
+}
+
+async function exportSelected(deck) {
   const mode = (store.get("settings") || {}).exportDefault || "code";
-  // 图片走直接锚点：必须在点击手势内同步触发下载（服务端已带
-  // Content-Disposition: attachment）。fetch→blob 的程序化下载首个会消耗
-  // 手势授权，后续下载被浏览器「自动下载多个文件」拦截而静默丢失。
   if (mode === "image" || mode === "both") {
-    const a = document.createElement("a");
-    a.href = "/api/decks/" + encodeURIComponent(deck.id) + "/export?format=image";
-    a.download = deck.name + "-" + new Date().toISOString().slice(0, 10) + ".png";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    toast("已导出卡组图片");
+    await deckExportImage(deck);
   }
   try {
-    // 剪贴板复制是异步 await，会消耗手势授权，所以放在同步下载之后做
     if (mode === "code" || mode === "both") {
       const data = await api("/api/decks/" + encodeURIComponent(deck.id) + "/export?format=code");
       if (!data.content) throw new Error("卡组代码为空");
@@ -348,6 +453,86 @@ async function exportSelected() {
   } catch (err) { toast("导出失败：" + err.message, "bad"); }
 }
 
+async function deckAnalysis(deck) {
+  store.set({ analysisDeckId: deck.id, analysisDeckName: deck.name });
+  toast("已选择卡组「" + deck.name + "」，可在数据分析页使用");
+  location.hash = "#/analysis";
+}
+
+async function deckCopyCode(deck) {
+  try {
+    const data = await api("/api/decks/" + encodeURIComponent(deck.id) + "/export?format=code");
+    if (!data.content) throw new Error("卡组代码为空");
+    const ok = await copyText(data.content);
+    toast(ok ? "已复制卡组代码：" + data.content.slice(0, 18) + "…" : "复制失败，代码：" + data.content, ok ? "ok" : "warn");
+  } catch (err) { toast("复制失败：" + err.message, "bad"); }
+}
+
+async function runDeckAct(key, deck) {
+  if (key === "edit") editDeck(deck);
+  else if (key === "cover") openCover(deck);
+  else if (key === "analysis") deckAnalysis(deck);
+  else if (key === "copy") deckCopyCode(deck);
+  else if (key === "image") deckExportImage(deck);
+  else if (key === "clone") cloneDeck(deck);
+  else if (key === "highlight") toggleHighlight(deck);
+  else if (key === "delete") deleteDeck(deck);
+}
+
+// ---------- 设置封面 ----------
+function openCover(deck) {
+  const cards = deck._cards || [];
+  if (!cards.length) { toast("先在编辑器里给这套卡组加几张卡，再来设封面。", "warn"); return; }
+  const current = covers()[deck.id];
+  const body = el("div", "kz-cover-body");
+  body.appendChild(el("p", "kz-cv-sub", shortOf(deck.mainNation) + (deck.allyNation ? " + " + shortOf(deck.allyNation) : "") + " · " + cards.length + " 种卡牌 · 按费用从低到高"));
+  const sorted = cards.slice().sort((a, b) => ((a.card.cost == null ? 99 : a.card.cost) - (b.card.cost == null ? 99 : b.card.cost)) || String(a.card.name).localeCompare(String(b.card.name), "zh"));
+  const grid = el("div", "kz-cv-grid");
+  grid.setAttribute("data-scroll", "");
+  let chosen = current ? current.id : (sorted[0].card.id);
+  for (const line of sorted) {
+    const on = line.card.id === chosen;
+    const pick = el("button", "kz-cv-card" + (on ? " is-on" : ""));
+    pick.type = "button";
+    pick.dataset.cardId = line.card.id;
+    pick.dataset.cardName = line.card.name;
+    const img = document.createElement("img");
+    img.src = line.card.thumb;
+    img.alt = line.card.name;
+    pick.appendChild(img);
+    pick.appendChild(el("span", "kz-cv-cost", (line.card.cost == null ? "—" : line.card.cost) + "K"));
+    pick.appendChild(el("span", "kz-cv-name", line.card.name));
+    pick.appendChild(el("i", "kz-cv-n", "×" + line.count));
+    pick.addEventListener("click", () => {
+      chosen = line.card.id;
+      for (const other of grid.querySelectorAll(".kz-cv-card")) other.classList.toggle("is-on", other === pick);
+    });
+    grid.appendChild(pick);
+  }
+  body.appendChild(grid);
+  openModal({
+    title: "设置卡组封面",
+    body,
+    className: "kz-cover-modal",
+    footer: [
+      { label: "取消", onClick: (close) => close() },
+      {
+        label: "确认", primary: true, onClick: async (close) => {
+          const card = sorted.find((line) => line.card.id === chosen);
+          if (!card) { close(); return; }
+          const ok = await saveCover(deck.id, card.card);
+          if (ok) {
+            close();
+            toast("封面已换成「" + card.card.name + "」");
+            await load();
+          }
+        }
+      }
+    ]
+  });
+}
+
+// ---------- 粘贴代码导入 / 回收站（保持原有行为） ----------
 function openImportModal() {
   const body = el("div", "import-body");
   body.appendChild(el("p", "tiny", "支持官方卡组代码 %%…、文本卡表（Major power / Ally / 1x (3K) 名称…），可含 |DIY| 段。"));
@@ -419,200 +604,371 @@ async function openTrash() {
   } catch (err) { toast("回收站读取失败：" + err.message, "bad"); }
 }
 
-function renderDataButtons() {
-  const buttons = [
-    { key: "delete", label: "删除", icon: "×", run: deleteDeck },
-    { key: "clone", label: "克隆", icon: "⧉", run: cloneDeck },
-    { key: "import", label: "导入", icon: "↧", run: openImportModal },
-    { key: "export", label: "导出", icon: "↥", run: exportSelected },
-    { key: "highlight", label: "☆ 高亮", icon: "★", run: toggleHighlightSelected },
-    { key: "edit", label: "编辑", icon: "✎", run: () => state.selected && editDeck(state.selected) },
-    { key: "data", label: "数据", icon: "▤", run: () => {
-      if (!state.selected) return;
-      store.set({ analysisDeckId: state.selected.id, analysisDeckName: state.selected.name });
-      toast("已选择卡组「" + state.selected.name + "」，可在数据分析页使用");
-      location.hash = "#/analysis";
-    } }
-  ];
-  refs.dataPanel.innerHTML = "";
-  const head = el("div", "dp-head");
-  const back = el("button", "btn", "← 返回筛选");
-  back.type = "button";
-  back.addEventListener("click", () => { state.selected = null; renderAll(); });
-  head.appendChild(back);
-  refs.dataTitle = el("div", "dp-title");
-  head.appendChild(refs.dataTitle);
-  refs.dataMeta = el("div", "dp-meta");
-  head.appendChild(refs.dataMeta);
-  refs.dataPanel.appendChild(head);
-  refs.btnHighlight = null;
-  for (const item of buttons) {
-    const btn = el("button", "dp-btn dp-" + item.key);
-    btn.type = "button";
-    btn.appendChild(el("span", "dp-ico", item.icon));
-    btn.appendChild(el("span", "", item.label));
-    btn.addEventListener("click", item.run);
-    refs.dataPanel.appendChild(btn);
-    if (item.key === "highlight") refs.btnHighlight = btn;
+// ---------- 新建卡组浮层（沿用产品两步点选） ----------
+function defaultName() {
+  if (!state.dn.main) return "";
+  let max = 0;
+  const prefix = shortOf(state.dn.main) + "卡组 ";
+  for (const deck of state.items) {
+    if (deck.mode !== state.dn.mode) continue;
+    const m = String(deck.name || "").match(new RegExp("^" + prefix + "(\\d+)$"));
+    if (m) max = Math.max(max, Number(m[1]));
+  }
+  return prefix + (max + 1);
+}
+
+function renderNewDeck() {
+  const ov = refs.dnOverlay;
+  if (!ov) return;
+  const main = state.dn.main, ally = state.dn.ally;
+  const grid = ov.querySelector("[data-nation-grid]");
+  grid.innerHTML = "";
+  for (const info of NATIONS) {
+    const major = MAIN_NATIONS.indexOf(info) >= 0;
+    const isMain = info.nation === main, isAlly = info.nation === ally;
+    const locked = !main && !major;
+    const cell = el("button", "kz-dn-nation" + (isMain ? " is-main" : "") + (isAlly ? " is-ally" : "") + (locked ? " is-locked" : ""));
+    cell.type = "button";
+    cell.dataset.nation = info.nation;
+    cell.setAttribute("aria-pressed", isMain || isAlly ? "true" : "false");
+    if (locked) cell.disabled = true;
+    const img = document.createElement("img");
+    img.src = nationIcon(info.nation, "k");
+    img.alt = "";
+    cell.appendChild(img);
+    cell.appendChild(el("span", "kz-dn-name", info.short));
+    cell.appendChild(el("span", "kz-dn-en", info.en));
+    if (isMain || isAlly) cell.appendChild(el("i", "kz-dn-badge", isMain ? "主国" : "盟国"));
+    grid.appendChild(cell);
+  }
+  const hq = state.dn.hq;
+  ov.querySelector("[data-dn-name]").textContent = defaultName() || "先选主国";
+  ov.querySelector("[data-dn-hq]").textContent = hq ? hq.name + "（自动）" : "—";
+  ov.querySelector("[data-dn-hint]").textContent = !main ? "请选择主国" : !ally ? "请选择盟国" : "主国：" + shortOf(main) + " · 盟国：" + shortOf(ally);
+  const create = ov.querySelector("[data-dn-create]");
+  const ok = !!(main && ally) && !state.dn.saving;
+  create.disabled = !ok;
+  create.setAttribute("aria-disabled", ok ? "false" : "true");
+  const isDiy = state.dn.mode === "diy";
+  ov.querySelector("[data-dn-caps]").hidden = !isDiy;
+  ov.querySelector("[data-dn-mode]").textContent = isDiy ? "DIY 卡组" : "官方卡组";
+}
+
+function resetNewDeck() {
+  state.dn.main = null;
+  state.dn.ally = null;
+  state.dn.hq = null;
+  renderNewDeck();
+}
+
+async function openNewDeck() {
+  state.dn.mode = state.mode;
+  state.dn.open = true;
+  resetNewDeck();
+  const ov = refs.dnOverlay;
+  ov.hidden = false;
+  requestAnimationFrame(() => ov.classList.add("is-in"));
+}
+
+function closeNewDeck() {
+  const ov = refs.dnOverlay;
+  if (!ov || ov.hidden) return;
+  ov.classList.remove("is-in");
+  state.dn.open = false;
+  setTimeout(() => { if (!ov.classList.contains("is-in")) ov.hidden = true; }, 380);
+  if ((location.hash || "").startsWith("#/decks/new")) location.hash = "#/decks";
+}
+
+async function loadHq() {
+  if (!state.dn.main) { state.dn.hq = null; return; }
+  try {
+    const data = await api("/api/hqs?nation=" + encodeURIComponent(state.dn.main));
+    state.dn.hq = data.default || (data.items && data.items[0]) || null;
+  } catch (e) { state.dn.hq = null; }
+}
+
+async function createDeck() {
+  if (!state.dn.main || !state.dn.ally || state.dn.saving) return;
+  state.dn.saving = true;
+  renderNewDeck();
+  try {
+    const payload = { mode: state.dn.mode, mainNation: state.dn.main, allyNation: state.dn.ally };
+    if (state.dn.mode === "diy") {
+      payload.mainCap = Number(refs.dnMainCap.value) || 28;
+      payload.allyCap = Number(refs.dnAllyCap.value) || 12;
+    }
+    const deck = await api("/api/decks", { method: "POST", body: payload });
+    toast("已新建「" + deck.name + "」");
+    location.hash = "#/decks/" + encodeURIComponent(deck.id) + "/edit";
+  } catch (err) {
+    toast("创建失败：" + err.message, "bad");
+  } finally {
+    state.dn.saving = false;
+    renderNewDeck();
   }
 }
 
-export default async function render({ view }) {
-  view.innerHTML = "";
-  page = el("section", "decks-page");
-  page.innerHTML = `
-    <aside class="filter-panel deck-filter" id="deckFilter">
-      <div class="fp-head"><span class="fp-title">卡组库</span><div class="fp-filter-actions"><button class="linkbtn" id="deckInverse" type="button" aria-pressed="false">反选</button><button class="linkbtn" id="deckReset" type="button">重置</button></div></div>
-      <div class="fp-body" id="deckFilterPanel">
-        <div class="fp-section"><div class="fp-label">模式与呈现</div><div class="seg" id="deckModeSeg"></div><div class="seg" id="deckViewSeg"></div></div>
-        <div class="fp-section">
-          <div class="fp-filter-head"><span class="fp-label">主国</span><span class="tiny">5 选 1</span></div>
-          <div class="nation-grid main-grid" id="mainNations"></div>
-        </div>
-        <div class="fp-section">
-          <div class="fp-filter-head"><span class="fp-label">盟国</span><span class="tiny">主国除外</span></div>
-          <div class="nation-grid ally-grid" id="allyNations"></div>
-          <div class="tiny">先选主国后选盟国；主国格置灰。</div>
-        </div>
-        <div class="fp-section">
-          <div class="fp-filter-head"><span class="fp-label">卡池</span><span class="tiny">按卡组内卡牌</span></div>
-          <div class="seg" id="deckPools">
-            <button class="segbtn" type="button" data-pool="活跃">现役</button>
-            <button class="segbtn" type="button" data-pool="预备">预备</button>
-          </div>
-        </div>
-        <div class="fp-section">
-          <button class="fp-link" id="deckHighlight"><span>★</span> 只看高亮</button>
-          <button class="fp-link" id="deckTrash"><span>♻</span> <span>回收站</span></button>
-        </div>
-        <div class="fp-foot"><b id="deckCount">0</b> 套命中</div>
-      </div>
-      <div class="fp-body data-panel" id="deckDataPanel" hidden></div>
-    </aside>
-    <div class="decks-main">
-      <div class="cards-toolbar">
-        <div class="ct-left"><h1>卡组库</h1><span class="ct-count" id="deckTotal">—</span></div>
-        <div class="ct-actions">
-          <button class="btn primary" id="btnNewDeck" type="button">＋ 新建卡组</button>
-          <button class="btn" id="btnImportDeck" type="button">粘贴代码导入</button>
-        </div>
-      </div>
-      <div class="deck-scroll">
-        <div class="deck-grid" id="deckGrid"></div>
-        <div class="deck-list" id="deckList" hidden></div>
-        <div class="cards-empty" id="deckEmpty" hidden></div>
-      </div>
-    </div>`;
-  view.appendChild(page);
-  refs = {
-    modeSeg: page.querySelector("#deckModeSeg"),
-    viewSeg: page.querySelector("#deckViewSeg"),
-    filterPanel: page.querySelector("#deckFilterPanel"),
-    dataPanel: page.querySelector("#deckDataPanel"),
-    count: page.querySelector("#deckCount"),
-    total: page.querySelector("#deckTotal"),
-    grid: page.querySelector("#deckGrid"),
-    list: page.querySelector("#deckList"),
-    empty: page.querySelector("#deckEmpty"),
-    highlightBtn: page.querySelector("#deckHighlight"),
-    trashBtn: page.querySelector("#deckTrash"),
-    inverseBtn: page.querySelector("#deckInverse"),
-    resetBtn: page.querySelector("#deckReset"),
-    poolBox: page.querySelector("#deckPools"),
-    dataTitle: null,
-    dataMeta: null,
-    btnHighlight: null
-  };
-  // 主国按钮
-  const mainBox = page.querySelector("#mainNations");
-  for (const info of MAIN_NATIONS) {
-    const btn = el("button", "nation-btn");
-    btn.type = "button";
-    btn.dataset.main = info.nation;
-    const img = document.createElement("img");
-    img.src = nationIcon(info.nation, "k"); img.alt = "";
-    btn.appendChild(img);
-    btn.appendChild(el("span", "nb-name", info.short));
-    btn.addEventListener("click", () => {
-      state.main = state.main === info.nation ? null : info.nation;
-      if (state.main && state.ally === state.main) state.ally = null;
-      if (!state.main) state.ally = null;
-      renderChrome();
-      load();
-    });
-    mainBox.appendChild(btn);
-  }
-  // 盟国两行（10 格）
-  const allyBox = page.querySelector("#allyNations");
-  for (const info of NATIONS) {
-    const btn = el("button", "nation-btn");
-    btn.type = "button";
-    btn.dataset.ally = info.nation;
-    const img = document.createElement("img");
-    img.src = nationIcon(info.nation, "k"); img.alt = "";
-    btn.appendChild(img);
-    btn.appendChild(el("span", "nb-name", info.short));
-    btn.addEventListener("click", () => {
-      if (!state.main || info.nation === state.main) return;
-      state.ally = state.ally === info.nation ? null : info.nation;
-      renderChrome();
-      load();
-    });
-    allyBox.appendChild(btn);
-  }
-  refs.modeSeg.addEventListener("click", (ev) => {
-    const btn = ev.target.closest("[data-mode]");
-    if (!btn) return;
-    state.mode = btn.dataset.mode;
-    state.selected = null;
-    renderChrome();
-    load();
-  });
+// ---------- 装配 ----------
+function bindEvents(abort) {
   refs.viewSeg.addEventListener("click", (ev) => {
     const btn = ev.target.closest("[data-view]");
     if (!btn) return;
     state.view = btn.dataset.view;
-    renderChrome();
+    for (const b of refs.viewSeg.querySelectorAll("[data-view]")) {
+      b.classList.toggle("on", b === btn);
+    }
     renderDecks();
   });
-  refs.poolBox.addEventListener("click", (ev) => {
-    const btn = ev.target.closest("[data-pool]");
+  refs.modeSeg.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("[data-mode]");
     if (!btn) return;
-    state.pool = state.pool === btn.dataset.pool ? null : btn.dataset.pool;
-    renderChrome();
-    load();
-  });
-  refs.inverseBtn.addEventListener("click", () => {
-    state.inverse = !state.inverse;
-    renderChrome();
-    load();
-  });
-  refs.resetBtn.addEventListener("click", () => {
-    state.main = null;
-    state.ally = null;
-    state.pool = null;
-    state.inverse = false;
-    state.highlighted = false;
+    state.mode = btn.dataset.mode;
+    for (const b of refs.modeSeg.querySelectorAll("[data-mode]")) {
+      b.classList.toggle("on", b === btn);
+    }
     state.selected = null;
-    renderChrome();
     load();
   });
-  refs.highlightBtn.addEventListener("click", () => {
-    state.highlighted = !state.highlighted;
-    renderChrome();
-    load();
-  });
+  refs.btnImport.addEventListener("click", openImportModal);
   refs.trashBtn.addEventListener("click", openTrash);
-  page.querySelector("#btnNewDeck").addEventListener("click", () => {
-    store.set({ deckNewMode: state.mode });
-    location.hash = "#/decks/new";
+
+  refs.dfBtn.addEventListener("click", () => toggleDfPanel());
+  refs.dfPanel.addEventListener("click", (ev) => {
+    const nation = ev.target.closest("[data-df-n]");
+    if (nation && nation.closest("[data-df-nations]")) {
+      const n = nation.dataset.dfN;
+      if (!state.df.main) {
+        if (MAIN_NATIONS.some((info) => info.nation === n)) state.df.main = n;
+      } else if (n === state.df.main) {
+        state.df.main = "";
+        state.df.ally = "";
+      } else {
+        state.df.ally = state.df.ally === n ? "" : n;
+      }
+      renderDfPanel();
+      renderDecks();
+      return;
+    }
+    const opt = ev.target.closest("[data-df-key]");
+    if (opt) {
+      const key = opt.dataset.dfKey;
+      const value = opt.dataset.value || "";
+      state.df[key] = state.df[key] === value && value !== "" ? "" : value;
+      renderDfPanel();
+      renderDecks();
+      return;
+    }
+    if (ev.target.closest("[data-df-done]")) { toggleDfPanel(false); return; }
+    if (ev.target.closest("[data-df-clear-all]")) { dfClearAll(); return; }
   });
-  page.querySelector("#btnImportDeck").addEventListener("click", openImportModal);
-  renderDataButtons();
-  // 快捷栏导入卡组包成功后会派发 kz:data；本页开着时跟随刷新（同 home.js 约定）
-  const onData = () => { if (!state.loading) load(); };
-  window.addEventListener("kz:data", onData);
+  document.addEventListener("click", (ev) => {
+    if (!page || !page.isConnected) return;
+    if (!ev.target.closest("[data-df-panel], [data-deck-filter]")) toggleDfPanel(false);
+  }, { signal: abort.signal });
+
+  refs.grid.addEventListener("click", (ev) => {
+    const act = ev.target.closest("[data-deck-act]");
+    if (act) {
+      const card = act.closest("[data-deck-card]");
+      const deck = state.items.find((d) => d.id === (card && card.dataset.id));
+      if (deck) runDeckAct(act.dataset.deckAct, deck);
+      return;
+    }
+    if (ev.target.closest(".kz-dc-acts")) return;
+    const card = ev.target.closest("[data-deck-card]");
+    if (card) {
+      const deck = state.items.find((d) => d.id === card.dataset.id);
+      if (deck) toggleOpen(deck);
+    }
+  });
+  refs.grid.addEventListener("keydown", (ev) => {
+    if (ev.key !== "Enter") return;
+    const card = ev.target.closest("[data-deck-card]");
+    if (card) {
+      const deck = state.items.find((d) => d.id === card.dataset.id);
+      if (deck) toggleOpen(deck);
+    }
+  });
+
+  // 新建浮层
+  refs.dnOverlay.addEventListener("click", (ev) => {
+    if (ev.target === refs.dnOverlay || ev.target.closest("[data-overlay-close]")) { closeNewDeck(); return; }
+    if (ev.target.closest("[data-dn-mode]")) {
+      state.dn.mode = state.dn.mode === "diy" ? "official" : "diy";
+      renderNewDeck();
+      return;
+    }
+    const nation = ev.target.closest("[data-nation]");
+    if (nation) {
+      const n = nation.dataset.nation;
+      if (!state.dn.main) {
+        if (MAIN_NATIONS.some((info) => info.nation === n)) {
+          state.dn.main = n;
+          state.dn.ally = null;
+          loadHq().then(renderNewDeck);
+        }
+      } else if (n === state.dn.main) {
+        state.dn.main = null;
+        state.dn.ally = null;
+        state.dn.hq = null;
+      } else {
+        state.dn.ally = state.dn.ally === n ? null : n;
+      }
+      renderNewDeck();
+      return;
+    }
+    if (ev.target.closest("[data-dn-create]")) createDeck();
+  });
+  refs.dnMainCap.addEventListener("change", renderNewDeck);
+  refs.dnAllyCap.addEventListener("change", renderNewDeck);
+
+  document.addEventListener("keydown", onKeydown, { signal: abort.signal });
+}
+
+function onKeydown(ev) {
+  if (!page || !page.isConnected) {
+    document.removeEventListener("keydown", onKeydown);
+    return;
+  }
+  if (ev.key === "Escape") {
+    const panel = refs.dfPanel;
+    if (panel && !panel.hidden) { toggleDfPanel(false); return; }
+    if (refs.dnOverlay && !refs.dnOverlay.hidden) { closeNewDeck(); return; }
+  }
+}
+
+export default async function render({ view, path }) {
+  view.innerHTML = "";
+  page = el("div", "decks-page kz-decks");
+  page.innerHTML = `
+    <div class="kz-decks-head">
+      <h1>卡组库</h1>
+      <button class="kz-dfbtn" id="deckDfBtn" type="button" data-deck-filter aria-expanded="false">筛选<i data-df-badge hidden></i></button>
+      <span class="kz-decks-hint">点击卡组展开操作</span>
+      <span class="sp"></span>
+      <span class="kz-decks-count" id="deckHeadCount">—</span>
+      <div class="kz-seg" id="deckModeSeg"></div>
+      <div class="kz-seg" id="deckViewSeg"></div>
+      <button class="linkbtn" id="deckImport" type="button">粘贴代码导入</button>
+      <button class="linkbtn" id="deckTrashBtn" type="button"><span>回收站</span></button>
+    </div>
+    <div class="deck-scroll" data-scroll>
+      <div class="kz-dcards" id="deckGrid"></div>
+      <div class="deck-list" id="deckList" hidden></div>
+      <div class="cards-empty" id="deckEmpty" hidden></div>
+    </div>
+    <div class="kz-df" id="deckDfPanel" data-df-panel hidden>
+      <section class="kz-fg">
+        <h4>国家<small>先点主国，再点盟国</small></h4>
+        <div class="kz-df-nations" data-df-nations id="deckDfNations"></div>
+      </section>
+      <section class="kz-fg">
+        <h4>现役状态</h4>
+        <div class="kz-df-opts" id="deckDfStatus">
+          <button class="kz-df-o on" type="button" data-df-key="status" data-value="">全部</button>
+          <button class="kz-df-o" type="button" data-df-key="status" data-value="active">现役</button>
+          <button class="kz-df-o" type="button" data-df-key="status" data-value="reserve">预备</button>
+        </div>
+      </section>
+      <section class="kz-fg">
+        <h4>张数</h4>
+        <div class="kz-df-opts" id="deckDfCount">
+          <button class="kz-df-o on" type="button" data-df-key="count" data-value="">全部</button>
+          <button class="kz-df-o" type="button" data-df-key="count" data-value="full">已满</button>
+          <button class="kz-df-o" type="button" data-df-key="count" data-value="part">未满</button>
+        </div>
+      </section>
+      <section class="kz-fg">
+        <h4>星标</h4>
+        <div class="kz-df-opts" id="deckDfStar">
+          <button class="kz-df-o on" type="button" data-df-key="star" data-value="">全部</button>
+          <button class="kz-df-o" type="button" data-df-key="star" data-value="on">已标星</button>
+        </div>
+      </section>
+      <footer class="kz-df-foot"><span id="deckDfCountText">— 套</span><button class="linkbtn" id="deckDfClear" type="button" data-df-clear-all>清除</button><button class="btn primary" type="button" data-df-done>完成</button></footer>
+    </div>
+    <div class="kz-ov kz-dn-ov" id="deckNewOverlay" hidden>
+      <div class="kz-ov-back" data-overlay-close></div>
+      <section class="kz-ov-panel kz-dn" role="dialog" aria-label="新建卡组">
+        <button type="button" class="kz-x" data-overlay-close aria-label="关闭">×</button>
+        <header class="kz-dn-head">
+          <span class="kz-eyebrow">卡组 · 新建</span>
+          <h2>新建卡组 · 选择主国与盟国</h2>
+          <p>点一个国家作主国，其余国家随即解锁；再点一国即作盟国。小国不能作主国，主国不能兼作盟国。</p>
+          <button type="button" class="kz-dn-mode" data-dn-mode title="切换卡组类型">官方卡组</button>
+        </header>
+        <div class="kz-dn-grid" data-nation-grid></div>
+        <footer class="kz-dn-foot">
+          <div class="kz-dn-default">
+            <span>默认名称 <b data-dn-name>先选主国</b></span>
+            <span>HQ <b data-dn-hq>—</b></span>
+            <span class="kz-dn-hint" data-dn-hint>请选择主国</span>
+          </div>
+          <div class="kz-dn-caps" data-dn-caps hidden>
+            <label>主国上限 <input class="textinput" id="dnMainCap" type="number" min="0" max="40" value="28"></label>
+            <label>盟国上限 <input class="textinput" id="dnAllyCap" type="number" min="0" max="40" value="12"></label>
+          </div>
+          <div class="kz-dn-actions">
+            <button class="kz-btn" type="button" data-overlay-close>取消</button>
+            <button class="kz-btn kz-pri" type="button" data-dn-create disabled aria-disabled="true">创建并进入编辑器</button>
+          </div>
+        </footer>
+      </section>
+    </div>`;
+  view.appendChild(page);
+
+  refs = {
+    headCount: page.querySelector("#deckHeadCount"),
+    modeSeg: page.querySelector("#deckModeSeg"),
+    viewSeg: page.querySelector("#deckViewSeg"),
+    btnImport: page.querySelector("#deckImport"),
+    trashBtn: page.querySelector("#deckTrashBtn"),
+    btnNew: page.querySelector("#btnNewDeck"),
+    grid: page.querySelector("#deckGrid"),
+    list: page.querySelector("#deckList"),
+    empty: page.querySelector("#deckEmpty"),
+    dfBtn: page.querySelector("#deckDfBtn"),
+    dfBadge: page.querySelector("[data-df-badge]"),
+    dfPanel: page.querySelector("#deckDfPanel"),
+    dfNations: page.querySelector("#deckDfNations"),
+    dfStatus: page.querySelector("#deckDfStatus"),
+    dfCountSeg: page.querySelector("#deckDfCount"),
+    dfStar: page.querySelector("#deckDfStar"),
+    dfCountText: page.querySelector("#deckDfCountText"),
+    dnOverlay: page.querySelector("#deckNewOverlay"),
+    dnMainCap: page.querySelector("#dnMainCap"),
+    dnAllyCap: page.querySelector("#dnAllyCap")
+  };
+
+  for (const item of [{ id: "official", label: "官方" }, { id: "diy", label: "DIY" }]) {
+    const btn = el("button", "kz-tg" + (item.id === state.mode ? " on" : ""), item.label);
+    btn.type = "button";
+    btn.dataset.mode = item.id;
+    refs.modeSeg.appendChild(btn);
+  }
+  for (const item of [{ id: "grid", label: "卡图" }, { id: "list", label: "列表" }]) {
+    const btn = el("button", "kz-tg" + (item.id === state.view ? " on" : ""), item.label);
+    btn.type = "button";
+    btn.dataset.view = item.id;
+    refs.viewSeg.appendChild(btn);
+  }
+  // 顶栏的「新建卡组」在本页时直接开浮层（别的页面让它跳深链 #/decks/new，进页自动开）
+  // 顶栏「新建卡组」：本页时开浮层（别的页面让它跳深链 #/decks/new，进页自动开）。
+  // 用 AbortController：页面卸载时一次性移除 document 级监听，防泄漏（评审 P2-3）
+  const abort = new AbortController();
+  const topNew = document.querySelector("#btnNewDeck");
+  if (topNew) {
+    topNew.addEventListener("click", (ev) => {
+      if (location.hash && location.hash.startsWith("#/decks")) {
+        ev.preventDefault();
+        openNewDeck();
+      }
+    }, { signal: abort.signal });
+  }
+
+  bindEvents(abort);
   await load();
-  renderAll();
-  return () => window.removeEventListener("kz:data", onData);
+  // 深链 #/decks/new：进卡组库并自动打开浮层
+  if (path === "/decks/new") openNewDeck();
+  return () => abort.abort();
 }

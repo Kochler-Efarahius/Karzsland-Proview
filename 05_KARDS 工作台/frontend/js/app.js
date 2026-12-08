@@ -1,21 +1,22 @@
-// app.js —— 外壳装配：主题、顶栏、统计、快捷栏、路由、设置同步
+// app.js —— 外壳装配：外观方案、顶栏（收起细条 + 面包屑）、统计、路由、设置同步
 import { api, getHealth, getMeta, getSettings, putSettings } from "./api.js";
 import { store } from "./store.js";
 import { Router } from "./router.js";
 import { toast } from "./ui/toast.js";
 import { el } from "./ui/empty.js";
 import { openModal } from "./ui/modal.js";
-import { THEME_LIST } from "./themes.js";
+import { SCHEME_LIST, SCHEME_IDS, DEFAULT_SCHEME } from "./schemes.js";
 import "./ui/num-field.js";
 
-const THEMES = THEME_LIST.map((t) => t.id);
-const UI_KEYS = ["topbarCollapsed", "quickbarWidth", "quickbarHidden"];
+const UI_KEYS = ["topbarCollapsed"];
 const STAT_DEFS = [
   { key: "cards", field: "cards", label: "总卡牌数" },
   { key: "diy", field: "diyCards", label: "DIY 卡牌数" },
   { key: "decks", field: "decks", label: "卡组数" },
   { key: "boards", field: "boards", label: "白板数" }
 ];
+// 顶栏收起细条的面包屑：当前功能区名；卡牌库页多一个「N 张 · 官方」
+const NAV_TITLES = { "/": "首页", "/cards": "卡牌库", "/decks": "卡组库", "/boards": "测评白板", "/analysis": "数据分析", "/diy": "DIY 编辑器", "/settings": "设置" };
 const $ = (sel, root = document) => root.querySelector(sel);
 
 let syncTimer = null;
@@ -26,32 +27,40 @@ function loadLocal() {
   try {
     const ui = JSON.parse(localStorage.getItem("kz.ui") || "{}");
     if (ui.topbarCollapsed) patch.topbarCollapsed = true;
-    if (ui.quickbarHidden) patch.quickbarHidden = true;
-    if (Number.isFinite(ui.quickbarWidth)) patch.quickbarWidth = Math.min(280, Math.max(160, ui.quickbarWidth));
   } catch (e) { /* 忽略损坏的本地数据 */ }
   try {
-    const theme = localStorage.getItem("kz.theme");
-    if (theme && THEMES.includes(theme)) patch.theme = theme;
+    const scheme = localStorage.getItem("kz.scheme");
+    if (scheme && SCHEME_IDS.includes(scheme)) patch.scheme = scheme;
+  } catch (e) { /* ignore */ }
+  try {
+    if ((localStorage.getItem("kz.precise") || "on") === "off") document.documentElement.dataset.precise = "off";
   } catch (e) { /* ignore */ }
   if (Object.keys(patch).length) store.set(patch);
 }
 
+function applyScheme(id) {
+  document.documentElement.dataset.scheme = id;
+  const link = $("#schemeCss");
+  if (link) link.href = "/css/schemes/" + id + ".css";
+  for (const btn of document.querySelectorAll("[data-scheme-opt]")) {
+    btn.setAttribute("aria-checked", btn.dataset.schemeOpt === id ? "true" : "false");
+  }
+}
+
 function applyDom() {
   const s = store.get();
-  document.documentElement.dataset.theme = s.theme;
+  applyScheme(s.scheme);
   document.documentElement.dataset.topbar = s.topbarCollapsed ? "collapsed" : "";
-  document.documentElement.dataset.quick = s.quickbarHidden ? "hidden" : "";
-  document.documentElement.style.setProperty("--quick-w", s.quickbarWidth + "px");
-  const collapse = $("#btnCollapse");
-  if (collapse) collapse.title = (s.topbarCollapsed ? "展开顶栏" : "收起顶栏") + "（Ctrl+Shift+B）";
-  for (const btn of document.querySelectorAll("[data-theme-opt]")) {
-    btn.setAttribute("aria-checked", btn.dataset.themeOpt === s.theme ? "true" : "false");
+  const toggle = $("[data-bar-toggle]");
+  for (const btn of document.querySelectorAll("[data-bar-toggle]")) {
+    btn.setAttribute("aria-label", s.topbarCollapsed ? "展开顶栏" : "收起顶栏");
   }
+  if (toggle && !s.topbarCollapsed) toggle.title = "收起顶栏（Ctrl+Shift+B）";
 }
 
 function persist(patch) {
   try {
-    if ("theme" in patch) localStorage.setItem("kz.theme", patch.theme);
+    if ("scheme" in patch) localStorage.setItem("kz.scheme", patch.scheme);
     const ui = {};
     for (const key of UI_KEYS) if (key in patch) ui[key] = patch[key];
     if (Object.keys(ui).length) {
@@ -67,13 +76,7 @@ function scheduleSync() {
   syncTimer = setTimeout(async () => {
     const s = store.get();
     try {
-      await putSettings({
-        theme: s.theme,
-        topbarCollapsed: s.topbarCollapsed,
-        quickbarWidth: s.quickbarWidth,
-        quickbarHidden: s.quickbarHidden,
-        topbarStats: s.topbarStats
-      });
+      await putSettings({ scheme: s.scheme, topbarCollapsed: s.topbarCollapsed, topbarStats: s.topbarStats });
     } catch (err) {
       console.warn("设置同步失败", err);
     }
@@ -104,6 +107,34 @@ function renderStatus() {
   }
 }
 
+// 面包屑：字标右侧显示当前功能区；卡牌库另带「N 张 · 官方」（只在收起细条里，页头不再重复）
+function renderCrumb(nav) {
+  const mini = $(".bar-mini");
+  if (!mini) return;
+  const brand = mini.querySelector(".brand");
+  if (!brand) return;
+  let crumb = mini.querySelector(".bar-sec");
+  if (!crumb) {
+    crumb = document.createElement("b");
+    crumb.className = "bar-sec";
+    brand.after(crumb);
+  }
+  crumb.textContent = NAV_TITLES[nav] || "";
+  if (nav === "/cards") {
+    let sub = mini.querySelector(".bar-sub");
+    if (!sub) {
+      sub = document.createElement("span");
+      sub.className = "bar-sub";
+      crumb.after(sub);
+    }
+    const stats = store.get("stats");
+    sub.textContent = (stats && stats.cards ? Number(stats.cards).toLocaleString("zh") : "1,646") + " 张 · 官方";
+  } else {
+    const sub = mini.querySelector(".bar-sub");
+    if (sub) sub.remove();
+  }
+}
+
 function focusCardSearch() {
   if (location.hash === "#/cards") {
     window.dispatchEvent(new Event("kz:focus-search"));
@@ -114,11 +145,11 @@ function focusCardSearch() {
 }
 
 function closeMenus() {
-  for (const id of ["themeMenu", "statMenu"]) {
+  for (const id of ["schemeMenu", "statMenu"]) {
     const menu = $("#" + id);
     if (menu) menu.hidden = true;
   }
-  for (const id of ["btnTheme", "statsBtn"]) {
+  for (const id of ["btnScheme", "statsBtn"]) {
     const btn = $("#" + id);
     if (btn) btn.setAttribute("aria-expanded", "false");
   }
@@ -134,30 +165,28 @@ function toggleMenu(menuId, btnId) {
   btn.setAttribute("aria-expanded", open ? "true" : "false");
 }
 
-function buildThemeMenu() {
-  const menu = $("#themeMenu");
+function buildSchemeMenu() {
+  const menu = $("#schemeMenu");
   if (!menu) return;
   menu.innerHTML = "";
-  for (const [title, mode] of [["浅色", "light"], ["深色", "dark"]]) {
-    const group = document.createElement("div");
-    group.className = "theme-group";
-    group.textContent = title;
-    menu.appendChild(group);
-    for (const theme of THEME_LIST.filter((t) => t.mode === mode)) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.dataset.themeOpt = theme.id;
-      btn.setAttribute("role", "menuitemradio");
-      btn.setAttribute("aria-checked", "false");
-      const swatch = document.createElement("span");
-      swatch.className = "sw";
-      swatch.style.background = "linear-gradient(135deg, " + theme.base + " 50%, " + theme.accent + " 50%)";
-      const label = document.createElement("span");
-      label.textContent = theme.name;
-      btn.appendChild(swatch);
-      btn.appendChild(label);
-      menu.appendChild(btn);
-    }
+  const title = document.createElement("div");
+  title.className = "menu-title";
+  title.textContent = "外观方案";
+  menu.appendChild(title);
+  for (const scheme of SCHEME_LIST) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.dataset.schemeOpt = scheme.id;
+    btn.setAttribute("role", "menuitemradio");
+    btn.setAttribute("aria-checked", "false");
+    const swatch = document.createElement("span");
+    swatch.className = "sw";
+    swatch.style.background = "linear-gradient(135deg, " + scheme.base + " 50%, " + scheme.accent + " 50%)";
+    const label = document.createElement("span");
+    label.textContent = scheme.name + " · " + scheme.tagline;
+    btn.appendChild(swatch);
+    btn.appendChild(label);
+    menu.appendChild(btn);
   }
 }
 
@@ -225,72 +254,12 @@ function renderStats() {
   }
 }
 
-// ---- 快捷栏 · 压缩包四按钮（DIY / 卡组库）----
-// 直接锚点下载：必须在点击手势内同步触发（fetch→blob 的程序化下载会被
-// 浏览器「自动下载多个文件」拦截）；文件名取服务端 Content-Disposition。
-function downloadPack(path) {
-  const a = document.createElement("a");
-  a.href = path;
-  // 兜底文件名：成功路径以服务端 Content-Disposition 为准；失败（无该头）
-  // 时触发下载而非整页导航到错误 JSON
-  a.download = "kards-pack.zip";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-}
-
-function showPackReport(data) {
-  const body = el("div", "trash-list");
-  const groups = [
-    ["已导入（" + ((data.decks || []).length) + "）", data.decks || [], (d) => [d.name, d.cards + " 张"]],
-    ["跳过（" + ((data.skipped || []).length) + "）", data.skipped || [], (s) => [s.name || "（未命名）", s.reason || ""]],
-    ["失败（" + ((data.errors || []).length) + "）", data.errors || [], (e) => [e.name || "（未命名）", e.error || ""]]
-  ];
-  for (const [heading, rows, fmt] of groups) {
-    if (!rows.length) continue;
-    body.appendChild(el("div", "menu-title", heading));
-    for (const row of rows) {
-      const [left, right] = fmt(row);
-      const line = el("div", "trash-row");
-      line.appendChild(el("span", "", left));
-      line.appendChild(el("span", "tiny", right));
-      body.appendChild(line);
-    }
-  }
-  openModal({
-    title: "卡组库导入报告",
-    body,
-    footer: [{ label: "关闭", onClick: (close) => close() }]
-  });
-}
-
-function importDecksPack(file) {
-  if (!file) return;
-  if (!/\.zip$/i.test(file.name)) { toast("请选择 .zip 压缩包", "warn"); return; }
-  const reader = new FileReader();
-  reader.onload = async () => {
-    try {
-      const data = await api("/api/import/decks", { method: "POST", body: { data: String(reader.result || "").split(",")[1] || "" } });
-      const skipped = data.skipped || [];
-      const errors = data.errors || [];
-      toast(
-        "已导入 " + data.imported + " 套卡组"
-        + (skipped.length ? "，跳过 " + skipped.length + " 条" : "")
-        + (errors.length ? "，失败 " + errors.length + " 条" : ""),
-        data.imported ? "ok" : "warn"
-      );
-      if (skipped.length || errors.length) showPackReport(data);
-      // 卡组库页若开着会响应 kz:data 刷新列表；不在本页则下次进入自然重载
-      window.dispatchEvent(new Event("kz:data"));
-    } catch (err) { toast("导入失败：" + err.message, "bad"); }
-  };
-  reader.readAsDataURL(file);
-}
-
 function bindChrome() {
-  $("#btnCollapse").addEventListener("click", () => {
-    store.set({ topbarCollapsed: !store.get("topbarCollapsed") });
-  });
+  for (const btn of document.querySelectorAll("[data-bar-toggle]")) {
+    btn.addEventListener("click", () => {
+      store.set({ topbarCollapsed: !store.get("topbarCollapsed") });
+    });
+  }
 
   const searchmini = $(".searchmini");
   if (searchmini) {
@@ -298,16 +267,17 @@ function bindChrome() {
     searchmini.addEventListener("click", focusCardSearch);
   }
 
-  $("#btnTheme").addEventListener("click", (ev) => {
+  $("#btnScheme").addEventListener("click", (ev) => {
     ev.stopPropagation();
-    toggleMenu("themeMenu", "btnTheme");
+    toggleMenu("schemeMenu", "btnScheme");
   });
-  $("#themeMenu").addEventListener("click", (ev) => {
-    const btn = ev.target.closest("[data-theme-opt]");
+  $("#schemeMenu").addEventListener("click", (ev) => {
+    const btn = ev.target.closest("[data-scheme-opt]");
     if (!btn) return;
-    store.set({ theme: btn.dataset.themeOpt });
+    const info = SCHEME_LIST.find((s) => s.id === btn.dataset.schemeOpt);
+    store.set({ scheme: btn.dataset.schemeOpt });
     closeMenus();
-    toast("主题已切换：" + btn.textContent.trim());
+    toast("外观方案：" + (info ? info.name + " · " + info.tagline : btn.dataset.schemeOpt));
   });
 
   $("#statsBtn").addEventListener("click", (ev) => {
@@ -316,55 +286,10 @@ function bindChrome() {
   });
 
   document.addEventListener("click", (ev) => {
-    if (!ev.target.closest(".menu") && !ev.target.closest("#btnTheme") && !ev.target.closest("#statsBtn")) {
+    if (!ev.target.closest(".menu") && !ev.target.closest("#btnScheme") && !ev.target.closest("#statsBtn")) {
       closeMenus();
     }
   });
-
-  const quick = $("#quick");
-  const grip = $("#quickGrip");
-  let dragging = false;
-  grip.addEventListener("pointerdown", (ev) => {
-    dragging = true;
-    grip.setPointerCapture(ev.pointerId);
-    document.body.style.cursor = "col-resize";
-    document.body.style.userSelect = "none";
-  });
-  grip.addEventListener("pointermove", (ev) => {
-    if (!dragging) return;
-    const width = Math.min(280, Math.max(160, ev.clientX));
-    store.set({ quickbarWidth: Math.round(width) });
-  });
-  const stopDrag = () => {
-    dragging = false;
-    document.body.style.cursor = "";
-    document.body.style.userSelect = "";
-  };
-  grip.addEventListener("pointerup", stopDrag);
-  grip.addEventListener("pointercancel", stopDrag);
-  grip.addEventListener("dblclick", () => {
-    store.set({ quickbarHidden: !store.get("quickbarHidden") });
-  });
-  const restore = $("#quickRestore");
-  if (restore) restore.addEventListener("click", () => store.set({ quickbarHidden: false }));
-
-  const decksPackFile = $("#decksPackFile");
-  if (decksPackFile) {
-    decksPackFile.addEventListener("change", () => {
-      const file = decksPackFile.files && decksPackFile.files[0];
-      decksPackFile.value = "";
-      importDecksPack(file);
-    });
-  }
-  for (const btn of document.querySelectorAll("[data-pack]")) {
-    btn.addEventListener("click", () => {
-      const kind = btn.dataset.pack;
-      if (kind === "decks-export") downloadPack("/api/export/decks");
-      else if (kind === "diy-export") downloadPack("/api/export/diy");
-      else if (kind === "decks-import") { if (decksPackFile) decksPackFile.click(); }
-      else if (kind === "diy-import") { location.hash = "#/diy"; toast("请在 DIY 页导入"); }
-    });
-  }
 
   document.addEventListener("keydown", (ev) => {
     const mod = ev.ctrlKey || ev.metaKey;
@@ -375,12 +300,6 @@ function bindChrome() {
     } else if (mod && ev.shiftKey && ev.key.toLowerCase() === "b") {
       ev.preventDefault();
       store.set({ topbarCollapsed: !store.get("topbarCollapsed") });
-    } else if (mod && ev.shiftKey && ev.key.toLowerCase() === "l") {
-      ev.preventDefault();
-      store.set({ quickbarHidden: !store.get("quickbarHidden") });
-    } else if (mod && ev.key.toLowerCase() === "b") {
-      ev.preventDefault();
-      store.set({ quickbarHidden: !store.get("quickbarHidden") });
     } else if (mod && ev.key === ",") {
       ev.preventDefault();
       location.hash = "#/settings";
@@ -393,9 +312,10 @@ function bindChrome() {
 }
 
 function updateNav(nav) {
-  for (const btn of document.querySelectorAll(".navbtn[data-route]")) {
-    btn.classList.toggle("active", btn.dataset.route === nav);
+  for (const a of document.querySelectorAll(".bar nav a[data-route]")) {
+    a.classList.toggle("on", a.dataset.route === nav);
   }
+  renderCrumb(nav);
 }
 
 async function loadHealth() {
@@ -445,16 +365,15 @@ async function loadSettings() {
     const settings = (data && data.settings) || {};
     store.set({ settings });
     const patch = {};
-    const localTheme = localStorage.getItem("kz.theme");
-    if (!localTheme && settings.theme && THEMES.includes(settings.theme)) patch.theme = settings.theme;
+    const localScheme = localStorage.getItem("kz.scheme");
+    if (!localScheme && settings.scheme && SCHEME_IDS.includes(settings.scheme)) patch.scheme = settings.scheme;
     if (!localStorage.getItem("kz.ui")) {
       if (settings.topbarCollapsed) patch.topbarCollapsed = true;
-      if (settings.quickbarHidden) patch.quickbarHidden = true;
-      if (Number.isFinite(settings.quickbarWidth)) patch.quickbarWidth = settings.quickbarWidth;
     }
     if (Array.isArray(settings.topbarStats)) {
       patch.topbarStats = STAT_DEFS.map((d) => d.key).filter((k) => settings.topbarStats.includes(k));
     }
+    if (settings.deckCovers && typeof settings.deckCovers === "object") patch.deckCovers = settings.deckCovers;
     if (Object.keys(patch).length) store.set(patch);
   } catch (err) {
     console.warn("设置读取失败", err);
@@ -464,14 +383,14 @@ async function loadSettings() {
 async function boot() {
   loadLocal();
   applyDom();
-  buildThemeMenu();
+  buildSchemeMenu();
   buildStatMenu();
   renderStats();
   store.subscribe((_state, patch) => {
-    if ("theme" in patch || "topbarCollapsed" in patch || "quickbarWidth" in patch || "quickbarHidden" in patch) applyDom();
+    if ("scheme" in patch || "topbarCollapsed" in patch) applyDom();
     if ("stats" in patch || "topbarStats" in patch) renderStats();
     if ("cardsSelection" in patch || "statusOverride" in patch) renderStatus();
-    if ("theme" in patch || "topbarStats" in patch || UI_KEYS.some((key) => key in patch)) persist(patch);
+    if ("scheme" in patch || "topbarStats" in patch || UI_KEYS.some((key) => key in patch)) persist(patch);
   });
   bindChrome();
   const router = new Router({
@@ -484,6 +403,7 @@ async function boot() {
   });
   router.start();
   await Promise.allSettled([loadHealth(), loadMeta(), loadStats(), loadSettings()]);
+  renderCrumb(router.current ? router.current.path : "/");
   if (!router.current) updateNav("/");
 }
 

@@ -205,6 +205,12 @@ def list_decks(query):
         "SELECT d.* FROM decks d WHERE " + " AND ".join(where) + " ORDER BY " + order, tuple(args)
     )
     items = [_summary_row(r) for r in rows]
+    # hasReserve：卡组里是否含预备池卡（前端「现役 / 预备」筛选用）。走官方卡索引的
+    # python 侧判定（同 pool 过滤的既有模式），不在 SQL 里 JOIN 官方表
+    by_id = _card_index()
+    for item in items:
+        used = store.query("SELECT card_id FROM deck_cards WHERE deck_id=?", (item["id"],))
+        item["hasReserve"] = any((by_id.get(r["card_id"]) or {}).get("pool") == "预备" for r in used)
     if pool:
         by_id = _card_index()
         kept = []

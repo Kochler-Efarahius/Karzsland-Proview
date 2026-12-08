@@ -1,0 +1,110 @@
+/* struct.css —— 与方案无关的结构契约（第四轮重做：外壳 = bar-full/bar-mini 交叉淡换的文档流顶栏）。
+   配色、版式、字体全部在 css/schemes/<方案>.css；本文件只保证交互契约成立。 */
+
+[hidden] { display: none !important; }
+
+/* 可滚动面板：滚轮在面板内滚这个面板，滚到头不带动外层。会溢出内容的面板都要加 data-scroll。 */
+[data-scroll] { overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+
+/* 细滚动条（默认中性灰；各方案覆盖 --kz-sb 换颜色） */
+:root { --kz-sb: rgba(128, 128, 128, 0.42); }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: var(--kz-sb); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-corner { background: transparent; }
+
+/* ---------- 外壳：顶栏收起 = 文档流里的细条，结构上压不住任何元素 ---------- */
+.app { display: flex; flex-direction: column; height: 100vh; }
+.bar { position: relative; overflow: hidden; flex: none; }
+.bar-full, .bar-mini { position: absolute; inset: 0 24px; display: flex; align-items: center; gap: 18px; transition: opacity .16s ease, visibility .16s; }
+.bar .sp { flex: 1; }
+.bar a { color: inherit; text-decoration: none; }
+.bar nav a { white-space: nowrap; }
+.bar .stat span, .bar .stat b { white-space: nowrap; }
+.bar .status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px; }
+.bar-mini { opacity: 0; visibility: hidden; pointer-events: none; }
+html[data-topbar="collapsed"] .bar-mini { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: .12s; }
+html[data-topbar="collapsed"] .bar-full { opacity: 0; visibility: hidden; pointer-events: none; }
+.view { flex: 1; min-width: 0; min-height: 0; overflow: auto; }
+.view:focus { outline: none; }
+/* 面包屑（base.js 注入）：字标右侧的当前功能区名 + 卡牌库的「N 张 · 官方」 */
+.bar-sec { font-weight: 700; }
+.bar-sub { font-size: 12px; opacity: .78; }
+
+/* ---------- 筛选栏通用 ---------- */
+/* 视图条里的排序控件：不参与横向压缩，两字标签不折成竖排 */
+.kz-viewbar .kz-sort { flex: none; white-space: nowrap; }
+/* 页头/视图条里的分段按钮：不折行不收缩（卡组库页头控件多，窄窗换行而不是压字） */
+.kz-seg .kz-tg { white-space: nowrap; flex: none; padding: 0 10px; }
+.kz-decks-head { flex-wrap: wrap; }
+/* 视图与排序的两行网格：第一行 [卡片|列表]，第二行 [官方|混合|DIY]，第三行排序（第四轮） */
+.kz-filters .kz-viewbar { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: center; }
+.kz-viewbar .kz-seg-pool { grid-column: 1 / -1; }
+.kz-filters .kz-viewbar .kz-sort { grid-column: 1 / -1; }
+/* 命中数行：在「视图与排序」和「类别」之间 */
+.kz-fcount { padding: 10px 16px; font-size: 12px; border-bottom: 1px solid rgba(128, 128, 128, 0.25); }
+.kz-fcount b { font-size: 14px; margin-right: 2px; }
+/* 国家组：中立独占一行（长条），其下是 DIY 自定义国家（有才渲染） */
+.kz-ngrid .kz-span { grid-column: 1 / -1; flex-direction: row; justify-content: center; gap: 8px; }
+
+/* ---------- 卡组网格：展开只自己向下长 ---------- */
+.kz-dcards { align-items: start; }
+[data-scroll]:has(.kz-dcards), main:has(.kz-dcards), .view:has(.kz-dcards) { scrollbar-gutter: stable; }
+
+/* ---------- 设置卡组封面（需求方点名的排版） ---------- */
+.kz-cv-title { text-align: center; font-weight: 700; }
+.kz-cv-sub { text-align: center; }
+.kz-cv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; max-height: min(52vh, 480px); }
+.kz-cv-card { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.kz-cv-card img { display: block; width: 100%; height: auto; }
+.kz-cv-act { display: flex; justify-content: center; gap: 12px; }
+
+/* ---------- 卡组筛选下拉面板：贴着「筛选」按钮的 fixed 定位层（base.js 按按钮位置摆） ---------- */
+.kz-df { position: fixed; z-index: 60; width: 340px; max-height: calc(100vh - 24px); overflow-y: auto; }
+.kz-df-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.kz-df-foot { display: flex; align-items: center; gap: 10px; }
+.kz-df-foot .kz-btn { margin-left: auto; }
+.kz-df-nations { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.kz-df-nations .kz-nation { position: relative; height: 46px; padding: 4px 2px 3px; gap: 1px; }
+.kz-df-nations .kz-nation small { display: none; }
+/* 「主国 / 盟国」徽标放在角上，不压国名（位置是结构性的，优先级高于各方案） */
+.kz-df-nations .kz-nation .kz-dn-badge { top: 2px; right: 2px; bottom: auto; left: auto; padding: 0 5px; border-radius: 7px; font-size: 9px; line-height: 14px; animation: none; }
+
+/* ---------- DIY 滑杆的精确数值输入 ---------- */
+.kz-num { display: flex; align-items: center; gap: 4px; margin-top: 4px; }
+.kz-num button { flex: none; width: 24px; height: 22px; padding: 0; border: 1px solid rgba(128, 128, 128, 0.5); border-radius: 4px; background: none; font-weight: 700; font-size: 12px; line-height: 1; cursor: pointer; }
+.kz-num input[type="number"] { flex: 1; min-width: 0; width: auto; height: 24px; padding: 0 6px; border: 1px solid rgba(128, 128, 128, 0.5); border-radius: 4px; font: inherit; font-size: 12px; }
+html[data-precise="off"] .kz-num { display: none; }
+/* 真程序 DIY 页的数值控件是 num-field（.nf，自带步进 + 数值框）：设置里「精确数值输入」关掉时同样只留滑杆 */
+html[data-precise="off"] .nf-row { visibility: hidden; height: 0; margin: 0; overflow: hidden; }
+
+/* 减弱动效兜底 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---------- 旧版重度页面的颜色令牌兜底（分析 / 白板 / DIY / 编辑器仍在用）----------
+   各方案在 css/schemes/<X>.css 里覆盖这些变量，把自己的配色映射给旧页面。 */
+:root {
+  color-scheme: light;
+  --bg: #F4F1EA;
+  --surface: #FFFFFF;
+  --surface-2: #FBFAF6;
+  --ink: #1B1D19;
+  --ink-2: #3C403A;
+  --muted: #73776D;
+  --muted-2: #9B9F93;
+  --line: #C9C5B8;
+  --line-soft: #E4E0D4;
+  --accent: #A8813A;
+  --accent-soft: #F1E7D0;
+  --accent-line: #DDC9A0;
+  --accent-ink: #6B4E1A;
+  --ok: #3E7D4E;
+  --warn: #B0761F;
+  --bad: #A33B33;
+  --role-light: #F7F5EF;
+  --role-dark: #1E211C;
+  --on-accent: #1B1D19;
+  --bg-blur: rgba(244, 241, 234, .62);
+}

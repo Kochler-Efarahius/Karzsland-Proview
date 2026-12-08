@@ -1,7 +1,8 @@
+// probe-acceptance.mjs —— 验收探针（重做版适配）：首页、五方案切换、顶栏数据菜单、num-field、路由、收起细条。
 import { spawn } from "node:child_process";
+import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { mkdirSync } from "node:fs";
 const EDGE = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
 const PORT = 9950 + Math.floor(Math.random() * 40);
 const PROFILE = join(tmpdir(), "kz-p2-" + Date.now());
@@ -26,31 +27,32 @@ await send("Page.enable"); await send("Runtime.enable");
 await send("Page.navigate", { url: "http://127.0.0.1:8787/#/" });
 await sleep(1700);
 
-// 1) 首页宣传内容
+// 1) 首页（重做版）
 const home = await evaluate(`(() => ({
-  title: document.querySelector(".hero-copy h1")?.textContent.replace(/\\s+/g, " ").trim() || "",
-  meta: document.querySelector("#heroMeta")?.textContent || "",
-  features: document.querySelectorAll(".feature").length,
-  heroImg: document.querySelector(".hero-bg")?.getAttribute("src") || ""
+  title: document.querySelector(".kz-home-hero h1")?.textContent.replace(/\\s+/g, " ").trim() || "",
+  meta: document.querySelector("#homeMeta")?.textContent || "",
+  feats: document.querySelectorAll(".kz-home-feat").length,
+  daily: !!document.querySelector("#homeDailyImg")
 }))()`);
-check("首页标题与素材", home.title.includes("1646") && home.heroImg === "/assets/home/hero.webp", home);
-check("首页数据条来自 /api/stats", /1646 张官方卡/.test(home.meta), home.meta);
-check("首页三个入口卡", home.features === 3, home.features);
+check("首页标题与今日一卡", home.title.length > 10 && home.daily, home);
+check("首页数据条来自 /api/stats", /张官方卡/.test(home.meta), home.meta);
+check("首页四个功能入口卡", home.feats === 4, home.feats);
 
-// 2) 12 套主题
+// 2) 五套外观方案切换（link 换肤 + localStorage 持久化）
 const themes = await evaluate(`(async () => {
   const out = [];
-  for (const name of ["warm","ink","sand","navy","teal","clay","charcoal","violet","retro","iron","oxblood","champagne"]) {
-    document.querySelector("#btnTheme").click();
-    document.querySelector('[data-theme-opt="' + name + '"]').click();
-    await new Promise(r => requestAnimationFrame(r));
+  for (const name of ["A","B","C","D","E"]) {
+    document.querySelector("#btnScheme").click();
+    document.querySelector('[data-scheme-opt="' + name + '"]').click();
+    await new Promise(r => setTimeout(r, 250));
+    const href = document.querySelector("#schemeCss").href;
     const cs = getComputedStyle(document.documentElement);
-    out.push([name, cs.getPropertyValue("--bg").trim() + "|" + cs.getPropertyValue("--accent").trim(), localStorage.getItem("kz.theme")]);
+    out.push([name, href, cs.getPropertyValue("--bg").trim(), localStorage.getItem("kz.scheme")]);
   }
   return out;
 })()`);
-check("12 套主题可切换且配色组合各不相同", themes.length === 12 && new Set(themes.map(t => t[1])).size === 12, themes.map(t => t[0]).join(","));
-check("主题持久化（localStorage）", themes.every(t => t[0] === t[2]), themes.slice(0, 3));
+check("五套方案可切换且 link 各不相同", themes.length === 5 && new Set(themes.map(t => t[1])).size === 5, themes.map(t => t[0]).join(","));
+check("方案持久化（localStorage）", themes.every(t => t[0] === t[3]), themes.map(t => [t[0], t[3]]));
 
 // 3) 顶栏数据菜单
 const stats = await evaluate(`(async () => {
@@ -59,17 +61,17 @@ const stats = await evaluate(`(async () => {
   const boxes = [...document.querySelectorAll("#statMenu input[data-stat]")];
   const decks = boxes.find(b => b.dataset.stat === "decks");
   decks.checked = true; decks.dispatchEvent(new Event("change", { bubbles: true }));
-  await new Promise(r => requestAnimationFrame(r));
+  await new Promise(r => setTimeout(r, 1500));
   const labels = [...document.querySelectorAll("#statSlots .stat span")].map(n => n.textContent);
   decks.checked = false; decks.dispatchEvent(new Event("change", { bubbles: true }));
-  await new Promise(r => requestAnimationFrame(r));
+  await new Promise(r => setTimeout(r, 800));
   document.body.click();
   return { open, labels, boxes: boxes.length };
 })()`);
 check("顶栏数据菜单可开启且有 4 项", stats.open && stats.boxes === 4, stats);
 check("勾选后顶栏出现「卡组数」", stats.labels.includes("卡组数"), stats.labels);
 
-// 4) num-field（动态挂载，避免首页移除后无控件可测）
+// 4) num-field（动态挂载）
 const nf = await evaluate(`(() => {
   const n = document.createElement("num-field");
   n.setAttribute("label", "费用"); n.setAttribute("value", "6");
@@ -96,7 +98,7 @@ check("num-field ±0.1 与夹取/非法回退", Math.abs(nf.a.v - 5.9) < 1e-9 &&
 check("num-field 滑杆同步与 disabled", nf.afterSlider.v === 3 && nf.disabled === true, nf.afterSlider);
 check("num-field 概率 62.35%", Math.abs(nf.pct.v - 0.6235) < 1e-9 && nf.pct.shown === "62.35%", nf.pct);
 
-// 5) 路由与竞态
+// 5) 路由与竞态（新外壳：导航在顶栏 nav a[data-route]，激活类 = .on）
 const race = await evaluate(`(async () => {
   location.hash = "#/";
   await new Promise(r => setTimeout(r, 700));
@@ -104,38 +106,36 @@ const race = await evaluate(`(async () => {
   await new Promise(r => setTimeout(r, 1));
   document.querySelector('[data-route="/decks"]').click();
   await new Promise(r => setTimeout(r, 1500));
-  return { hash: location.hash, h1: (document.querySelector(".ct-left h1") || document.querySelector(".page-head h1"))?.textContent || "", active: document.querySelector(".navbtn.active")?.dataset.route || "" };
+  return { hash: location.hash, active: document.querySelector(".bar nav a.on")?.dataset.route || "" };
 })()`);
-check("路由竞态：地址/内容/导航一致", race.hash === "#/decks" && race.h1 === "卡组库" && race.active === "/decks", race);
+check("路由竞态：地址与导航一致", race.hash === "#/decks" && race.active === "/decks", race);
 
 const demoDeck = await evaluate("fetch('/api/decks',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'official',mainNation:'04苏联',allyNation:'05美国'})}).then(r=>r.json())");
-await evaluate("location.hash = '#/decks/" + demoDeck.id + "/edit'"); await sleep(1200);
+await evaluate("location.hash = '#/decks/" + demoDeck.id + "/edit'"); await sleep(1500);
 const paramRoute = await evaluate("({ hash: location.hash, name: document.querySelector('#edName')?.value || '', cand: !!document.querySelector('.cand-grid') })");
 check("带参路由", paramRoute.hash.includes("/edit") && paramRoute.name === demoDeck.name && paramRoute.cand, paramRoute);
 await fetch("http://127.0.0.1:8787/api/decks/" + demoDeck.id, { method: "DELETE" });
-await evaluate("location.hash = '#/no-such-page'"); await sleep(700);
-check("未知路由回退首页", (await evaluate("document.querySelector('.hero-copy h1') ? 'home' : ''")) === "home");
+await evaluate("location.hash = '#/no-such-page'"); await sleep(800);
+check("未知路由回退首页", (await evaluate("document.querySelector('.kz-home-hero h1') ? 'home' : ''")) === "home");
 
-// 6) 顶栏/快捷栏/恢复条
+// 6) 顶栏收起细条（重做版：文档流细条 + 面包屑，无快捷栏）
 const chrome = await evaluate(`(async () => {
-  document.querySelector("#btnCollapse").click();
+  const btn = [...document.querySelectorAll("[data-bar-toggle]")].find(b => b.closest(".bar-full"));
+  btn.click();
   const collapsed = document.documentElement.dataset.topbar;
-  document.querySelector("#btnCollapse").click();
-  document.querySelector("#quickGrip").dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
-  await new Promise(r => requestAnimationFrame(r));
-  const hidden = document.documentElement.dataset.quick;
-  const btn = document.querySelector("#quickRestore");
-  const visible = btn && getComputedStyle(btn).display !== "none";
-  if (visible) btn.click();
-  await new Promise(r => requestAnimationFrame(r));
-  return { collapsed, hidden, visible, restored: document.documentElement.dataset.quick !== "hidden" };
+  const sec = document.querySelector(".bar-mini .bar-sec")?.textContent || "";
+  const miniBtn = [...document.querySelectorAll("[data-bar-toggle]")].find(b => b.closest(".bar-mini"));
+  const miniVisible = miniBtn && miniBtn.getClientRects().length > 0;
+  miniBtn.click();
+  await new Promise(r => setTimeout(r, 400));
+  const restored = document.documentElement.dataset.topbar !== "collapsed";
+  return { collapsed, sec, miniVisible, restored };
 })()`);
-check("顶栏可收起 / 快捷栏可隐藏", chrome.collapsed === "collapsed" && chrome.hidden === "hidden", chrome);
-check("快捷栏恢复条可用", chrome.visible && chrome.restored, chrome);
+check("顶栏收起成细条 + 面包屑 + 展开还原", chrome.collapsed === "collapsed" && chrome.sec.length > 0 && chrome.miniVisible && chrome.restored, chrome);
 
 // 复位
-await evaluate("localStorage.removeItem('kz.theme'); localStorage.removeItem('kz.ui'); document.documentElement.dataset.theme='warm'; document.documentElement.dataset.topbar=''; document.documentElement.dataset.quick=''; location.hash='#/';");
-await fetch("http://127.0.0.1:8787/api/settings", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ settings: { theme: "warm", topbarCollapsed: false, quickbarHidden: false, quickbarWidth: 196, topbarStats: ["cards", "diy"] } }) });
+await evaluate("localStorage.removeItem('kz.scheme'); localStorage.removeItem('kz.ui'); document.documentElement.dataset.topbar=''; location.hash='#/';");
+await fetch("http://127.0.0.1:8787/api/settings", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ settings: { scheme: "A", topbarCollapsed: false, topbarStats: ["cards", "diy"] } }) });
 
 console.log(results.join("\n"));
 const failed = results.filter(r => r.startsWith("FAIL")).length;

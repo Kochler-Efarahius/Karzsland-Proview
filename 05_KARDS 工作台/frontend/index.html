@@ -1,28 +1,29 @@
 <!doctype html>
-<html lang="zh-Hans" data-theme="warm">
+<html lang="zh-Hans" data-scheme="A">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>卡兹大陆 · 本地卡组工作台</title>
 <link rel="stylesheet" href="/css/tokens.css">
-<link rel="stylesheet" href="/css/themes.css">
 <link rel="stylesheet" href="/css/base.css">
-<link rel="stylesheet" href="/css/layout.css">
 <link rel="stylesheet" href="/css/components.css">
 <link rel="stylesheet" href="/css/pages.css">
+<link rel="stylesheet" href="/css/struct.css">
+<link rel="stylesheet" href="/css/schemes/A.css" id="schemeCss">
 <link rel="icon" href="/favicon.ico">
 <script>
   (function () {
     try {
-      var theme = localStorage.getItem("kz.theme");
-      if (theme) document.documentElement.dataset.theme = theme;
+      // 方案：完整的界面设计（不是换色主题）。首屏先换 link 防白闪；折叠状态沿用 kz.ui。
+      var scheme = localStorage.getItem("kz.scheme");
+      if (scheme && /^[A-E]$/.test(scheme)) {
+        document.documentElement.dataset.scheme = scheme;
+        var link = document.getElementById("schemeCss");
+        if (link) link.href = "/css/schemes/" + scheme + ".css";
+      }
       var ui = JSON.parse(localStorage.getItem("kz.ui") || "{}");
       if (ui.topbarCollapsed) document.documentElement.dataset.topbar = "collapsed";
-      if (ui.quickbarHidden) document.documentElement.dataset.quick = "hidden";
-      if (ui.quickbarWidth) {
-        var w = Math.min(280, Math.max(160, Number(ui.quickbarWidth) || 196));
-        document.documentElement.style.setProperty("--quick-w", w + "px");
-      }
+      if ((localStorage.getItem("kz.precise") || "on") === "off") document.documentElement.dataset.precise = "off";
     } catch (e) { /* 首屏容错：读不到就用默认值 */ }
   })();
 </script>
@@ -45,63 +46,45 @@
 </defs></svg>
 
 <div class="app" id="app">
-  <header class="topbar">
-    <button class="iconbtn collapse-btn" id="btnCollapse" title="收起顶栏（Ctrl+Shift+B）" aria-label="收起顶栏">
-      <svg class="i"><use href="#i-panel"/></svg>
-    </button>
-    <div class="status" id="status">
-      <span class="dot" id="statusDot"></span><span id="statusText">本地模式 · 无网络请求</span>
-    </div>
-    <div class="topbar-right">
+  <header class="bar">
+    <div class="bar-full">
+      <a class="brand" href="#/">卡兹大陆</a>
+      <nav>
+        <a href="#/cards" data-route="/cards">卡牌库</a>
+        <a href="#/decks" data-route="/decks">卡组库</a>
+        <a href="#/boards" data-route="/boards">测评白板</a>
+        <a href="#/analysis" data-route="/analysis">数据分析</a>
+        <a href="#/diy" data-route="/diy">DIY 编辑器</a>
+        <a href="#/settings" data-route="/settings">设置</a>
+      </nav>
+      <span class="sp"></span>
+      <div class="status" id="status">
+        <span class="dot" id="statusDot"></span><span id="statusText">本地模式 · 无网络请求</span>
+      </div>
       <button class="stats-trigger" id="statsBtn" type="button" title="选择顶栏数据" aria-haspopup="true" aria-expanded="false">
         <span class="stat-slots" id="statSlots"></span>
       </button>
       <div class="searchmini" role="search" title="搜索卡牌 / 卡组（Ctrl+K）">
         <svg class="i"><use href="#i-search"/></svg><span>搜索卡牌 / 卡组</span><kbd>Ctrl K</kbd>
       </div>
-      <button class="iconbtn" id="btnTheme" title="切换主题" aria-label="切换主题" aria-haspopup="true" aria-expanded="false">
+      <button class="iconbtn" id="btnScheme" title="切换外观方案" aria-label="切换外观方案" aria-haspopup="true" aria-expanded="false">
         <svg class="i"><use href="#i-theme"/></svg>
       </button>
+      <a class="kz-btn kz-pri" id="btnNewDeck" href="#/decks/new">新建卡组</a>
+      <button type="button" class="bar-toggle" data-bar-toggle aria-label="收起顶栏">收起 ▴</button>
+      <div class="menu scheme-menu" id="schemeMenu" hidden role="menu" aria-label="外观方案"></div>
+      <div class="menu stats-menu" id="statMenu" hidden aria-label="顶栏数据"></div>
     </div>
-    <div class="menu themes-menu" id="themeMenu" hidden role="menu" aria-label="主题"></div>
-    <div class="menu stats-menu" id="statMenu" hidden aria-label="顶栏数据"></div>
+    <div class="bar-mini">
+      <a class="brand" href="#/">卡兹大陆</a>
+      <span class="sp"></span>
+      <button type="button" class="bar-toggle bar-expand" data-bar-toggle aria-label="展开顶栏">展开顶栏 ▾</button>
+    </div>
   </header>
 
-  <div class="shell">
-    <nav class="quick" id="quick" aria-label="快捷栏">
-      <div class="qblock">
-        <div class="lbl">DIY 压缩包</div>
-        <div class="qrow">
-          <button class="qbtn" data-pack="diy-import" title="导入 DIY zip（在 DIY 页内进行）"><svg class="i"><use href="#i-up"/></svg>导入</button>
-          <button class="qbtn" data-pack="diy-export" title="下载全部 DIY 卡牌 zip"><svg class="i"><use href="#i-down"/></svg>导出</button>
-        </div>
-      </div>
-      <div class="qblock">
-        <div class="lbl">卡组库压缩包</div>
-        <div class="qrow">
-          <button class="qbtn" data-pack="decks-import" title="导入卡组库 zip"><svg class="i"><use href="#i-up"/></svg>导入</button>
-          <button class="qbtn" data-pack="decks-export" title="下载全部官方卡组 zip"><svg class="i"><use href="#i-down"/></svg>导出</button>
-        </div>
-      </div>
-      <div class="nav">
-        <a class="navbtn" href="#/cards" data-route="/cards"><svg class="i"><use href="#i-card"/></svg>卡牌库</a>
-        <a class="navbtn" href="#/decks" data-route="/decks"><svg class="i"><use href="#i-deck"/></svg>卡组库</a>
-        <a class="navbtn" href="#/boards" data-route="/boards"><svg class="i"><use href="#i-board"/></svg>卡牌测评白板</a>
-        <a class="navbtn" href="#/analysis" data-route="/analysis"><svg class="i"><use href="#i-chart"/></svg>卡组数据分析</a>
-        <a class="navbtn" href="#/diy" data-route="/diy"><svg class="i"><use href="#i-diy"/></svg>DIY 编辑器</a>
-      </div>
-      <div class="spacer"></div>
-      <a class="navbtn" href="#/settings" data-route="/settings"><svg class="i"><use href="#i-set"/></svg>设置</a>
-      <div class="grip" id="quickGrip" title="拖拽调整快捷栏宽度（双击隐藏）" role="separator" aria-orientation="vertical"></div>
-    </nav>
-    <input type="file" id="decksPackFile" accept=".zip" hidden>
-
-    <main class="view" id="view" tabindex="-1"></main>
-  </div>
-  <button class="quick-restore" id="quickRestore" title="显示快捷栏（Ctrl+Shift+L）" aria-label="显示快捷栏">›</button>
+  <main class="view" id="view" tabindex="-1"></main>
 </div>
 
 <div class="toast-wrap" id="toasts" aria-live="polite"></div>
 <script type="module" src="/js/app.js"></script>
-</body>
-</html>
+</body></html>

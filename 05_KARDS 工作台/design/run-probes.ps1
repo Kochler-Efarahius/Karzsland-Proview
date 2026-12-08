@@ -68,11 +68,12 @@ $expect = @{
   "analysis"   = "summary+console";
   "settings"   = "summary+console";
   "diy"        = "summary+console";
-  "decks"      = "console";
+  "decks"      = "summary";
   "decks-zip"  = "summary+console";
   "audit"      = "audit";
+  "redesign"   = "summary";
 }
-$order = @("acceptance","cards","decks","decks-zip","boards2","analysis","settings","audit","diy")
+$order = @("acceptance","cards","decks","decks-zip","boards2","analysis","settings","audit","diy","redesign")
 
 # Crash = the probe died before producing its verdict marker at all
 # (e.g. "no devtools" while starting headless Edge). True environment

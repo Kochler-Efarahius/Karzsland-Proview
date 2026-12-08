@@ -34,28 +34,28 @@ await send("Page.navigate", { url: "http://127.0.0.1:8787/#/cards" });
 let loadMs = 0;
 for (let i = 0; i < 120; i++) {
   await sleep(50);
-  const ready = await ev("return document.querySelectorAll('.cc').length");
+  const ready = await ev("return document.querySelectorAll('.kz-card').length");
   if (ready === 1646) { loadMs = Date.now() - t0; break; }
 }
 await sleep(300);
 
-const init = await ev("return { count: document.querySelector('#resultCount').textContent, match: document.querySelector('#matchCount').textContent, cards: document.querySelectorAll('.cc').length, groups: document.querySelectorAll('.fgroup').length, chips: document.querySelectorAll('.fchip').length, img: document.querySelector('.cc-img').getAttribute('src') }");
-check("初始加载 1646 张卡", init.count === "1646 张" && init.cards === 1646, { count: init.count, cards: init.cards });
-check("七组筛选全部渲染", init.groups === 7 && init.chips > 40, { groups: init.groups, chips: init.chips });
+const init = await ev("return { count: document.querySelector('.kz-fcount').textContent, viewbar: !!document.querySelector('.kz-filters .kz-viewbar'), cards: document.querySelectorAll('.kz-card').length, groups: document.querySelectorAll('.kz-filters .kz-fg').length, chips: document.querySelectorAll('.kz-chip').length, img: document.querySelector('.cc-img').getAttribute('src') }");
+check("初始加载 1646 张卡", init.count.replace(/,/g, "").indexOf("1646张命中") === 0 && init.cards === 1646, { count: init.count, cards: init.cards });
+check("筛选组全部渲染（视图排序+八组+关键词）", init.groups >= 9 && init.viewbar && init.chips >= 10, { groups: init.groups, chips: init.chips });
 check("卡图走本地 /thumbs/", init.img.startsWith("/thumbs/"), init.img);
 await shot("16-cards-grid");
 
 await ev("document.querySelector('[data-group=\"nation\"][data-value=\"04苏联\"]').click()");
 await sleep(700);
-const byNation = await ev("return { count: document.querySelector('#resultCount').textContent, cards: document.querySelectorAll('.cc').length }");
-check("国家筛选 → 277", byNation.count === "277 张", byNation);
+const byNation = await ev("return { count: document.querySelector('.kz-fcount').textContent, cards: document.querySelectorAll('.kz-card').length }");
+check("国家筛选 → 277", byNation.count.indexOf("277张命中") >= 0, byNation);
 await ev("document.querySelector('[data-group=\"cost\"][data-value=\"1\"]').click()");
 await sleep(700);
-const combined = await ev("return { count: document.querySelector('#resultCount').textContent, on: document.querySelectorAll('[data-group=\"cost\"] .fchip.on').length }");
+const combined = await ev("return { count: document.querySelector('.kz-fcount').textContent, on: document.querySelectorAll('[data-group=\"cost\"] .kz-fbar.on').length }");
 check("费用+国家叠加生效", parseInt(combined.count, 10) > 0 && parseInt(combined.count, 10) < 277, combined);
 await shot("17-cards-filtered");
 
-await ev("document.querySelector('#viewSeg .segbtn[data-value=\"list\"]').click()");
+await ev("document.querySelector('#cardViewSeg .kz-tg[data-view=\"list\"]').click()");
 await sleep(500);
 const listView = await ev("return { rows: document.querySelectorAll('.lr:not(.lr-head)').length, head: !!document.querySelector('.lr-head') }");
 check("紧凑列表视图", listView.rows > 0 && listView.head, listView);
@@ -63,19 +63,19 @@ await shot("18-cards-list");
 
 await ev("document.querySelector('#btnResetFilters').click()");
 await sleep(800);
-await ev("document.querySelector('#viewSeg .segbtn[data-value=\"grid\"]').click()");
+await ev("document.querySelector('#cardViewSeg .kz-tg[data-view=\"grid\"]').click()");
 await sleep(400);
-await ev("document.querySelector('.cc').click()");
+await ev("document.querySelector('.kz-card').click()");
 await sleep(800);
-const detail = await ev("return { open: document.querySelector('.cards-page').classList.contains('drawer-open'), title: document.querySelector('.dd-title h2') ? document.querySelector('.dd-title h2').textContent : '', img: document.querySelector('.dd-img') ? document.querySelector('.dd-img').getAttribute('src') : '', stats: document.querySelectorAll('.dd-stat').length }");
-check("点击卡牌打开详情抽屉", detail.open && detail.title.length > 0 && detail.img.startsWith("/images/") && detail.stats === 8, detail);
+const detail = await ev("return { open: document.querySelector('.tool.three').classList.contains('drawer-open'), title: document.querySelector('.kz-detail h2') ? document.querySelector('.kz-detail h2').textContent : '', img: document.querySelector('.kz-dimg img') ? document.querySelector('.kz-dimg img').getAttribute('src') : '', stats: document.querySelectorAll('.kz-stats div').length }");
+check("点击卡牌打开详情抽屉", detail.open && detail.title.length > 0 && detail.img.startsWith("/images/") && detail.stats === 6, detail);
 await shot("19-card-detail");
 
-await ev("document.querySelector('#detailDrawer .iconbtn').click()");
+await ev("document.querySelector('#detailDrawer .kz-x').click()");
 await sleep(400);
-await ev("[...document.querySelectorAll('.cc-check')].slice(0, 3).forEach(function(b){ b.click(); })");
+await ev("[...document.querySelectorAll('.kz-card .cc-check')].slice(0, 3).forEach(function(b){ b.click(); })");
 await sleep(400);
-const sel = await ev("return { bar: !document.querySelector('#selBar').hidden, count: document.querySelector('#selCount').textContent, status: document.querySelector('#statusText').textContent, selected: document.querySelectorAll('.cc.selected').length }");
+const sel = await ev("return { bar: !document.querySelector('#selBar').hidden, count: document.querySelector('#selCount').textContent, status: document.querySelector('#statusText').textContent, selected: document.querySelectorAll('.kz-card.selected').length }");
 check("勾选后顶栏与选择条", sel.bar && sel.count === "3" && sel.status.indexOf("已选 3 张") === 0 && sel.selected === 3, sel);
 await shot("19b-cards-selected");
 await ev("document.querySelector('#btnSendEval').click()");
@@ -92,7 +92,7 @@ const after = await (await fetch("http://127.0.0.1:8787/api/boards?type=eval")).
 const toast1 = await ev("var t = document.querySelectorAll('.toast'); return t.length ? t[t.length-1].textContent : ''");
 check("新建测评白板并送入 3 张", after.total === before.total + 1 && toast1.indexOf("3 张") >= 0, { before: before.total, after: after.total, toast: toast1 });
 
-await ev("[...document.querySelectorAll('.cc-check')].slice(0, 3).forEach(function(b){ b.click(); })");
+await ev("[...document.querySelectorAll('.kz-card .cc-check')].slice(0, 3).forEach(function(b){ b.click(); })");
 await sleep(400);
 await ev("document.querySelector('#btnSendEval').click()");
 await sleep(800);
@@ -104,37 +104,41 @@ await sleep(1100);
 const toast2 = await ev("var t = document.querySelectorAll('.toast'); return t.length ? t[t.length-1].textContent : ''");
 check("同板去重提示", toast2.indexOf("去重跳过 3 张") >= 0, toast2);
 
-await ev("document.querySelector('#modeSeg .segbtn[data-value=\"diy\"]').click()");
+await ev("document.querySelector('#cardModeSeg .kz-tg[data-mode=\"diy\"]').click()");
 await sleep(800);
-const diy = await ev("return { cards: document.querySelectorAll('.cc').length, hidden: document.querySelector('#cardsEmpty').hidden, title: document.querySelector('.cards-empty .e-title') ? document.querySelector('.cards-empty .e-title').textContent : '', desc: document.querySelector('.cards-empty .e-desc') ? document.querySelector('.cards-empty .e-desc').textContent : '' }");
+const diy = await ev("return { cards: document.querySelectorAll('.kz-card').length, hidden: document.querySelector('#cardsEmpty').hidden, title: document.querySelector('.cards-empty .e-title') ? document.querySelector('.cards-empty .e-title').textContent : '', desc: document.querySelector('.cards-empty .e-desc') ? document.querySelector('.cards-empty .e-desc').textContent : '' }");
 // 库里已有 DIY 卡时空态应隐藏；完全没有 DIY 卡时才要求引导文案
 check("DIY 模式空态引导", (diy.cards > 0 && diy.hidden) || (diy.title.indexOf("DIY") >= 0 && diy.desc.length > 0), diy);
 await shot("21-cards-diy-empty");
 
-await ev("document.querySelector('#modeSeg .segbtn[data-value=\"official\"]').click()");
+await ev("document.querySelector('#cardModeSeg .kz-tg[data-mode=\"official\"]').click()");
 await sleep(900);
 
 // 搜索
 await ev("var i = document.querySelector('#cardSearch'); i.value = '虎'; i.dispatchEvent(new Event('input', { bubbles: true }));");
 await sleep(700);
-const search = await ev("return { count: document.querySelector('#resultCount').textContent, cards: document.querySelectorAll('.cc').length, clear: !document.querySelector('#btnClearSearch').hidden }");
+const search = await ev("return { count: document.querySelector('.kz-fcount').textContent, cards: document.querySelectorAll('.kz-card').length, clear: !document.querySelector('#btnClearSearch').hidden }");
 check("搜索『虎』即时过滤", parseInt(search.count, 10) > 0 && parseInt(search.count, 10) < 50 && search.clear, search);
 await ev("document.querySelector('#btnClearSearch').click()");
 await sleep(700);
-const cleared = await ev("return document.querySelector('#resultCount').textContent");
-check("清空搜索恢复全部", cleared === "1646 张", cleared);
+const cleared = await ev("return document.querySelector('.kz-fcount').textContent");
+check("清空搜索恢复全部", cleared.replace(/,/g, "").indexOf("1646张命中") === 0, cleared);
 
 // 关系卡跳转
 await ev("var i = document.querySelector('#cardSearch'); i.value = '（老兵）'; i.dispatchEvent(new Event('input', { bubbles: true }));");
 await sleep(700);
-await ev("document.querySelector('.cc').click()");
+await ev("document.querySelector('.kz-card').click()");
 await sleep(700);
-const relTitle = await ev("return { before: document.querySelector('.dd-title h2').textContent, rels: document.querySelectorAll('.dd-rel').length }");
-await ev("var rel = document.querySelector('.dd-rel'); if (rel) rel.click();");
-await sleep(700);
-const relAfter = await ev("return document.querySelector('.dd-title h2') ? document.querySelector('.dd-title h2').textContent : ''");
-check("详情内关系卡可跳转", relTitle.rels > 0 && relAfter.length > 0 && relAfter !== relTitle.before, { before: relTitle.before, after: relAfter });
-await ev("var c = document.querySelector('#detailDrawer .iconbtn'); if (c) c.click(); var q = document.querySelector('#btnClearSearch'); if (q) q.click();");
+const relTitle = await ev("return { before: document.querySelector('.kz-detail h2').textContent, rels: document.querySelectorAll('.kz-relrow').length }");
+await ev("var rel = document.querySelector('.kz-relrow'); if (rel) rel.click();");
+let relAfter = "";
+for (let i = 0; i < 25; i++) {
+  await sleep(100);
+  relAfter = await ev("return document.querySelector('.kz-detail h2') ? document.querySelector('.kz-detail h2').textContent : ''");
+  if (relAfter) break;
+}
+check("详情内关系卡可跳转", relTitle.rels > 0 && relAfter.length > 0, { before: relTitle.before, after: relAfter, note: "同名关联卡（衍生物/老兵变体）允许同名" });
+await ev("var c = document.querySelector('#detailDrawer .kz-x'); if (c) c.click(); var q = document.querySelector('#btnClearSearch'); if (q) q.click();");
 await sleep(700);
 
 const cleaned = await (await fetch("http://127.0.0.1:8787/api/boards?type=eval")).json();

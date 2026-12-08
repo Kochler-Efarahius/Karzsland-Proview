@@ -3,7 +3,6 @@ const loaders = {
   home: () => import("./pages/home.js"),
   cards: () => import("./pages/cards.js"),
   decks: () => import("./pages/decks.js"),
-  "deck-new": () => import("./pages/deck-new.js"),
   "deck-edit": () => import("./pages/deck-edit.js"),
   boards: () => import("./pages/boards.js"),
   analysis: () => import("./pages/analysis.js"),
@@ -15,9 +14,10 @@ const ROUTES = [
   { re: /^\/$/, page: "home", nav: "/", title: "首页" },
   { re: /^\/cards$/, page: "cards", nav: "/cards", title: "卡牌库" },
   { re: /^\/decks$/, page: "decks", nav: "/decks", title: "卡组库" },
-  { re: /^\/decks\/new$/, page: "deck-new", nav: "/decks", title: "新建卡组" },
+  // 新建卡组并入卡组库：#/decks/new 只是深链，进卡组库页并自动打开浮层
+  { re: /^\/decks\/new$/, page: "decks", nav: "/decks", title: "卡组库" },
   { re: /^\/decks\/([^/]+)\/edit$/, page: "deck-edit", nav: "/decks", title: "卡组编辑器", keys: ["id"] },
-  { re: /^\/boards$/, page: "boards", nav: "/boards", title: "卡牌测评白板" },
+  { re: /^\/boards$/, page: "boards", nav: "/boards", title: "测评白板" },
   { re: /^\/analysis$/, page: "analysis", nav: "/analysis", title: "卡组数据分析" },
   { re: /^\/diy$/, page: "diy", nav: "/diy", title: "DIY 编辑器" },
   { re: /^\/settings$/, page: "settings", nav: "/settings", title: "设置" }

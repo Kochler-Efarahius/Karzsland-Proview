@@ -1,18 +1,16 @@
 // store.js —— 极简可订阅状态（不做持久化，持久化在 app.js）
 const state = {
-  theme: "warm",
+  scheme: "A",
   topbarCollapsed: false,
-  quickbarWidth: 196,
-  quickbarHidden: false,
   meta: null,
   stats: null,
   health: null,
   settings: null,
+  deckCovers: {},
   topbarStats: ["cards", "diy"],
   cardsSelection: 0,
   focusCardSearch: false,
   statusOverride: null,
-  deckNewMode: "official",
   loading: false
 };
 

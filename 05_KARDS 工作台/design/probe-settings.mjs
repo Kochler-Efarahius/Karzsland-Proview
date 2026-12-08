@@ -1,6 +1,7 @@
+// probe-settings.mjs —— 设置页探针（重做版）：外观方案 / 精确数值输入 / 导入导出 / 导出默认 / DIY 上限 / 备份 / 回收站
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 const EDGE="C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
 const PORT=9851; const PROFILE=join(tmpdir(),"kz-p8-"+Date.now()); mkdirSync(PROFILE,{recursive:true});
@@ -14,20 +15,24 @@ const send=(method,params={})=>new Promise((resolve,reject)=>{const mid=++id;pen
 const evl=async(expression)=>{const r=await send("Runtime.evaluate",{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw new Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
 const check=(n,ok,x)=>results.push((ok?"PASS ":"FAIL ")+n+" :: "+JSON.stringify(x));
 await send("Page.enable");await send("Runtime.enable");await send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
-await send("Page.navigate",{url:"http://127.0.0.1:8787/#/settings"});await sleep(2200);
-// 快照：本探针会改主题/快捷栏/导出默认/上限，结束时恢复，避免污染真实 user.db
+await send("Page.navigate",{url:"http://127.0.0.1:8787/#/settings"});await sleep(2600);
+// 快照：结束时恢复，避免污染真实 user.db
 const settingsBefore = await evl("fetch('/api/settings').then(r=>r.json()).then(d=>d.settings)");
-const base=await evl("({page:!!document.querySelector('.settings-page'),cards:document.querySelectorAll('.settings-grid .set-card').length,themes:document.querySelectorAll('.set-theme').length,stats:document.querySelectorAll('.set-stat-grid [data-stat]').length,backups:document.querySelectorAll('.set-backup-row').length,ver:document.querySelector('.set-about b')?.textContent})");
-check("P8 设置页七张卡片（含数据分析说明）", base.page&&base.cards===7, base);
-check("主题 12 套 / 顶栏统计 4 项 / 备份列表", base.themes===12&&base.stats===4&&base.backups>=1, base);
-// theme
-await evl("document.querySelector('[data-theme-id=\"navy\"]').click()");await sleep(900);
-const theme=await evl("({theme:document.documentElement.dataset.theme,current:document.querySelector('#setThemeName').textContent})");
-check("主题即时切换", theme.theme==="navy", theme);
-// quickbar width + stats
-await evl("(()=>{const i=document.querySelector('#setWidth');i.value=220;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));return 1;})()");await sleep(700);
-const width=await evl("getComputedStyle(document.documentElement).getPropertyValue('--quick-w')");
-check("快捷栏宽度即时生效", width.trim()==="220px", {width});
+const base=await evl("({page:!!document.querySelector('.kz-settings'),sets:document.querySelectorAll('.kz-set').length,schemes:document.querySelectorAll('.set-scheme').length,stats:document.querySelectorAll('.set-stat-grid [data-stat]').length,io:!!document.querySelector('[data-io]'),ioBtns:document.querySelectorAll('[data-io] .kz-io-btns .btn').length,precise:!!document.querySelector('[data-precise-toggle]'),backups:document.querySelectorAll('.set-backup-row').length})");
+check("设置页结构（分区 / 外观方案 5 / io 四按钮）", base.page&&base.sets>=6&&base.schemes===5&&base.io&&base.ioBtns===4, base);
+check("精确数值输入在顶栏节里", base.precise, base);
+// scheme 切换
+await evl("document.querySelector('[data-scheme-id=\"D\"]').click()");await sleep(900);
+const scheme=await evl("({scheme:document.documentElement.dataset.scheme,href:(document.querySelector('#schemeCss')||{href:''}).href,current:document.querySelector('#setSchemeName').textContent,stored:localStorage.getItem('kz.scheme')})");
+check("外观方案即时切换（D）", scheme.scheme==="D"&&scheme.href.indexOf("D.css")>=0&&scheme.stored==="D", scheme);
+await evl("document.querySelector('[data-scheme-id=\"A\"]').click()");await sleep(600);
+// precise toggle
+await evl("document.querySelector('#setPrecise').click()");await sleep(700);
+const preciseOff=await evl("document.documentElement.dataset.precise");
+await evl("document.querySelector('#setPrecise').click()");await sleep(700);
+const preciseOn=await evl("document.documentElement.dataset.precise");
+check("精确数值输入开关生效", preciseOff==="off"&&preciseOn==="on", {preciseOff,preciseOn});
+// stats
 await evl("(()=>{const c=document.querySelector('[data-stat=boards]');c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));return 1;})()");await sleep(900);
 const saved=await evl("fetch('/api/settings').then(r=>r.json())");
 check("顶栏统计写入设置", (saved.settings.topbarStats||[]).includes("boards"), saved.settings.topbarStats);
@@ -45,7 +50,7 @@ await evl("document.querySelector('#setTrash').click()");await sleep(600);
 const trash=await evl("({open:!!document.querySelector('.modal'),text:document.querySelector('.modal-body')?.textContent})");
 check("回收站弹窗", trash.open, {open:trash.open});
 await evl("document.querySelector('.modal .iconbtn').click()");await sleep(300);
-// restore: 设置恢复快照（快照在 node 侧，经 base64 传进页面表达式）
+// restore: 设置恢复快照
 const b64 = Buffer.from(encodeURIComponent(JSON.stringify(settingsBefore)), "utf8").toString("base64");
 const restored = await evl("fetch('/api/settings',{method:'PUT',headers:{'Content-Type':'application/json'},body:decodeURIComponent(atob('" + b64 + "'))}).then(r=>r.status).catch(e=>0)");
 check("设置已恢复快照", restored===200, restored);

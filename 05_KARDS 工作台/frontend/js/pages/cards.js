@@ -1,4 +1,4 @@
-// cards.js —— P3 卡牌库：六组筛选 / 双视图 / 详情抽屉 / 测评白板
+// cards.js —— 卡牌库（重做版）：样机结构的左栏筛选 / 网格 / 详情抽屉 / 放大浮层，真实接口与选卡逻辑不变
 import { api } from "../api.js";
 import { store } from "../store.js";
 import { toast } from "../ui/toast.js";
@@ -10,18 +10,22 @@ const MODES = [
   { id: "diy", label: "DIY" }
 ];
 const VIEWS = [
-  { id: "grid", label: "卡图形式" },
-  { id: "list", label: "紧凑列表" }
+  { id: "grid", label: "卡片" },
+  { id: "list", label: "列表" }
 ];
+// 组与真实 facets 的对应（费用 = 柱状选择器；国家 = 徽标格 + 中立独占一行；套装去掉衍生物 / 中立）
 const GROUPS = [
-  { key: "cost", title: "费用" },
-  { key: "series", title: "套装" },
-  { key: "pool", title: "卡池" },
-  { key: "nation", title: "国家" },
-  { key: "rarity", title: "稀有度" },
-  { key: "type", title: "类型＋类别" },
-  { key: "relation", title: "关系" }
+  { key: "cost", title: "费用", kind: "bars" },
+  { key: "type", title: "类别", kind: "seg" },
+  { key: "type-units", title: "兵种", kind: "chips", from: "type", unit: true },
+  { key: "nation", title: "国家", kind: "nations" },
+  { key: "rarity", title: "稀有度", kind: "chips", dot: true },
+  { key: "series", title: "套装", kind: "sets" },
+  { key: "pool", title: "现役状态", kind: "seg-pool" },
+  { key: "relation", title: "关系", kind: "chips" }
 ];
+const NATION_ICONS = { "01德国": "ger", "02英国": "eng", "03日本": "jap", "04苏联": "sov", "05美国": "usa", "06法国": "fra", "07意大利": "ita", "08波兰": "pol", "09芬兰": "fin", "10澳新": "anz" };
+const POOL_LABEL = { "活跃": "现役", "预备": "预备", "衍生": "衍生", "中立": "中立", "DIY": "DIY" };
 
 const state = {
   mode: "official",
@@ -36,8 +40,7 @@ const state = {
   selectedId: null,
   focusSearch: false,
   token: 0,
-  timer: null,
-  mounted: false
+  timer: null
 };
 
 let page = null;
@@ -52,12 +55,36 @@ function svgIcon(id) {
   return svg;
 }
 
-function selectedInGroup(key) {
-  return state.filters[key];
+function nationIconSrc(value) {
+  const code = NATION_ICONS[value];
+  return code ? "/assets/nations/" + code + "_k.png" : "";
+}
+
+function groupValues(group) {
+  const facets = (state.data && state.data.facets) || {};
+  let values = facets[group.from || group.key] || [];
+  if (group.unit) values = values.filter((v) => /单位$/.test(String(v.value)) && !["单位"].includes(String(v.value)));
+  if (group.key === "type") values = values.filter((v) => !/单位$/.test(String(v.value)) || String(v.value) === "单位");
+  if (group.kind === "sets") values = values.filter((v) => !["衍生物", "中立"].includes(String(v.value)));
+  return values;
 }
 
 function hasFilters() {
-  return Boolean(state.q) || GROUPS.some((g) => state.filters[g.key].length);
+  return Boolean(state.q) || GROUPS.some((g) => state.filters[g.from || g.key] && state.filters[g.from || g.key].length);
+}
+
+function filtersOf(group) {
+  return state.filters[group.from || group.key];
+}
+
+function toggleFilter(group, value) {
+  const list = filtersOf(group);
+  const key = String(value);
+  const index = list.indexOf(key);
+  if (index >= 0) list.splice(index, 1);
+  else list.push(key);
+  renderFilterGroups();
+  scheduleRefresh();
 }
 
 function queryString() {
@@ -66,8 +93,8 @@ function queryString() {
   params.set("limit", "2000");
   if (state.q) params.set("q", state.q);
   for (const group of GROUPS) {
-    const values = state.filters[group.key];
-    if (values.length) params.set(group.key, values.join(","));
+    const values = filtersOf(group) || [];
+    if (values.length) params.set(group.from || group.key, values.join(","));
   }
   if (state.inverse) params.set("inverse", "1");
   return params.toString();
@@ -83,6 +110,7 @@ async function refresh() {
     state.data = data;
     renderFilterGroups();
     renderResults();
+    renderFsum();
   } catch (err) {
     if (token === state.token) toast("卡牌加载失败：" + err.message, "bad");
   } finally {
@@ -98,86 +126,145 @@ function scheduleRefresh() {
   state.timer = setTimeout(refresh, 90);
 }
 
-function renderSegments() {
-  for (const [node, list, active] of [
-    [refs.modeSeg, MODES, state.mode],
-    [refs.viewSeg, VIEWS, state.view]
-  ]) {
-    if (!node) continue;
-    node.innerHTML = "";
-    for (const item of list) {
-      const btn = el("button", "segbtn" + (item.id === active ? " on" : ""), item.label);
-      btn.type = "button";
-      btn.dataset.value = item.id;
-      btn.setAttribute("aria-pressed", item.id === active ? "true" : "false");
-      node.appendChild(btn);
-    }
-  }
-}
-
-function renderInverse() {
-  if (!refs.btnInverse) return;
-  refs.btnInverse.classList.toggle("on", state.inverse);
-  refs.btnInverse.textContent = state.inverse ? "反选：开" : "反选";
-  refs.btnInverse.setAttribute("aria-pressed", state.inverse ? "true" : "false");
-}
-
+// ---------- 左栏筛选（样机结构：kz-filters > kz-fg） ----------
 function renderFilterGroups() {
-  const facets = (state.data && state.data.facets) || {};
   const box = refs.filterGroups;
   if (!box) return;
   box.innerHTML = "";
   for (const group of GROUPS) {
-    const values = facets[group.key] || [];
-    const section = el("div", "fgroup");
-    const head = el("div", "fg-head");
-    head.appendChild(el("span", "fg-title", group.title));
-    const chosen = selectedInGroup(group.key);
-    if (chosen.length) {
-      const clear = el("button", "fg-clear", "清除");
-      clear.type = "button";
-      clear.addEventListener("click", () => {
-        state.filters[group.key] = [];
-        renderFilterGroups();
-        scheduleRefresh();
-      });
-      head.appendChild(clear);
-    }
+    const values = groupValues(group);
+    const section = el("section", "kz-fg");
+    const head = el("h4", "");
+    head.appendChild(document.createTextNode(group.title));
+    const clear = el("button", "kz-link", "清除");
+    clear.type = "button";
+    clear.addEventListener("click", () => {
+      state.filters[group.from || group.key] = [];
+      renderFilterGroups();
+      scheduleRefresh();
+    });
+    head.appendChild(clear);
     section.appendChild(head);
-    const chips = el("div", "fg-chips");
-    for (const facet of values) {
-      const active = chosen.includes(String(facet.value));
-      const chip = el("button", "chip fchip" + (active ? " on" : ""));
-      chip.type = "button";
-      chip.dataset.group = group.key;
-      chip.dataset.value = String(facet.value);
-      chip.setAttribute("aria-pressed", active ? "true" : "false");
-      chip.appendChild(el("span", "fc-label", facet.label));
-      chip.appendChild(el("em", "fc-count", String(facet.count)));
-      chip.addEventListener("click", () => {
-        const list = state.filters[group.key];
-        const value = String(facet.value);
-        const index = list.indexOf(value);
-        if (index >= 0) list.splice(index, 1);
-        else list.push(value);
+
+    if (group.kind === "seg" || group.kind === "seg-pool") {
+      const seg = el("div", "kz-seg");
+      const all = el("button", "kz-tg" + (filtersOf(group).length ? "" : " on"), "全部");
+      all.type = "button";
+      all.addEventListener("click", () => {
+        state.filters[group.from || group.key] = [];
         renderFilterGroups();
         scheduleRefresh();
       });
-      chips.appendChild(chip);
+      seg.appendChild(all);
+      for (const facet of values) {
+        const value = String(facet.value);
+        const on = filtersOf(group).includes(value);
+        const btn = el("button", "kz-tg" + (on ? " on" : ""), group.kind === "seg-pool" ? (POOL_LABEL[value] || facet.label) : facet.label);
+        btn.type = "button";
+        btn.dataset.group = group.from || group.key;
+        btn.dataset.value = value;
+        btn.addEventListener("click", () => {
+          const list = filtersOf(group);
+          const index = list.indexOf(value);
+          if (index >= 0) list.splice(index, 1);
+          else list.push(value);
+          renderFilterGroups();
+          scheduleRefresh();
+        });
+        seg.appendChild(btn);
+      }
+      section.appendChild(seg);
+    } else if (group.kind === "bars") {
+      const maxCount = Math.max(1, ...values.map((v) => v.count || 0));
+      const wrap = el("div", "kz-costbars");
+      for (const facet of values) {
+        const on = filtersOf(group).includes(String(facet.value));
+        const bar = el("button", "kz-fbar" + (on ? " on" : ""));
+        bar.type = "button";
+        bar.dataset.group = "cost";
+        bar.dataset.value = String(facet.value);
+        bar.style.setProperty("--h", Math.max(9, Math.round((facet.count || 0) / maxCount * 100)) + "%");
+        bar.innerHTML = "<i></i><b>" + facet.label + "</b><small>" + (facet.count || 0) + "</small>";
+        bar.addEventListener("click", () => toggleFilter(group, facet.value));
+        wrap.appendChild(bar);
+      }
+      section.appendChild(wrap);
+    } else if (group.kind === "nations") {
+      const wrap = el("div", "kz-ngrid");
+      const zhong = values.filter((v) => String(v.value) === "11中立")[0];
+      for (const facet of values.filter((v) => String(v.value) !== "11中立")) {
+        wrap.appendChild(nationChip(group, facet));
+      }
+      if (zhong) wrap.appendChild(nationChip(group, zhong, true));
+      section.appendChild(wrap);
+    } else if (group.kind === "sets") {
+      const wrap = el("div", "kz-setlist");
+      values.forEach((facet, i) => {
+        const on = filtersOf(group).includes(String(facet.value));
+        const row = el("button", "kz-srow" + (on ? " on" : "") + (i === 0 ? " kz-srow-new" : ""));
+        row.type = "button";
+        row.dataset.group = "series";
+        row.dataset.value = String(facet.value);
+        row.innerHTML = "<b>" + facet.label + "</b>" + (i === 0 ? "<em>最新</em>" : "") + "<small>" + (facet.count || 0) + "</small>";
+        row.addEventListener("click", () => toggleFilter(group, facet.value));
+        wrap.appendChild(row);
+      });
+      section.appendChild(wrap);
+    } else {
+      const wrap = el("div", "kz-chips");
+      if (!values.length) wrap.appendChild(el("span", "tiny", "无可用选项"));
+      for (const facet of values) {
+        const on = filtersOf(group).includes(String(facet.value));
+        const chip = el("button", "kz-chip" + (on ? " on" : ""));
+        chip.type = "button";
+        chip.dataset.group = group.from || group.key;
+        chip.dataset.value = String(facet.value);
+        if (group.dot) {
+          const key = /铁/.test(facet.label) ? "iron" : /铜/.test(facet.label) ? "copper" : /银/.test(facet.label) ? "silver" : /金/.test(facet.label) ? "gold" : "";
+          if (key) chip.appendChild(el("u", "kz-dot " + key));
+        }
+        chip.appendChild(el("span", "", facet.label));
+        chip.appendChild(el("i", "", String(facet.count || 0)));
+        chip.addEventListener("click", () => toggleFilter(group, facet.value));
+        wrap.appendChild(chip);
+      }
+      section.appendChild(wrap);
     }
-    if (!values.length) chips.appendChild(el("span", "fg-none", "无可用选项"));
-    section.appendChild(chips);
     box.appendChild(section);
   }
 }
 
+function nationChip(group, facet, span) {
+  const on = filtersOf(group).includes(String(facet.value));
+  const chip = el("button", "kz-nation" + (span ? " kz-span" : "") + (on ? " on" : ""));
+  chip.type = "button";
+  chip.dataset.group = "nation";
+  chip.dataset.value = String(facet.value);
+  const src = nationIconSrc(String(facet.value));
+  if (src) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "";
+    chip.appendChild(img);
+  } else {
+    chip.appendChild(el("i", "kz-none"));
+  }
+  chip.appendChild(el("b", "", facet.label));
+  chip.appendChild(el("small", "", String(facet.count || 0)));
+  chip.addEventListener("click", () => toggleFilter(group, facet.value));
+  return chip;
+}
+
+// ---------- 结果 ----------
 function cardMatchesSelection(card) {
   return state.selection.has(card.id);
 }
 
 function buildGridCard(card) {
-  const node = el("article", "cc");
+  const node = el("figure", "kz-card");
   node.dataset.id = card.id;
+  node.dataset.cost = card.cost == null ? "" : String(card.cost);
+  node.dataset.nation = card.nation || "";
   node.tabIndex = 0;
   node.setAttribute("role", "button");
   node.setAttribute("aria-label", card.name + "，点击查看详情");
@@ -204,12 +291,10 @@ function buildGridCard(card) {
   const tags = el("div", "cc-tags");
   if (card.isDiy) tags.appendChild(el("span", "tag tag-diy", "DIY"));
   if (!card.playable) tags.appendChild(el("span", "tag tag-token", "衍生物"));
-  if (card.relations && card.relations.includes("从属")) tags.appendChild(el("span", "tag tag-rel", "从属"));
   if (tags.childNodes.length) node.appendChild(tags);
 
   node.classList.toggle("selected", cardMatchesSelection(card));
   node.addEventListener("click", () => openDetail(card.id));
-  node.addEventListener("dblclick", () => toast("卡组编辑器（P4）接入后可双击加入卡组", "warn"));
   node.addEventListener("keydown", (ev) => {
     if (ev.key === "Enter") { ev.preventDefault(); openDetail(card.id); }
     if (ev.key === " ") { ev.preventDefault(); toggleSelect(card.id); }
@@ -270,8 +355,6 @@ function renderResults() {
   const data = state.data;
   if (!data) return;
   const items = data.items || [];
-  if (refs.resultCount) refs.resultCount.textContent = data.total + " 张";
-  if (refs.matchCount) refs.matchCount.textContent = String(data.total);
 
   refs.grid.hidden = state.view !== "grid";
   refs.list.hidden = state.view !== "list";
@@ -301,7 +384,6 @@ function renderResults() {
 }
 
 function buildEmptyState() {
-  const data = state.data;
   refs.empty.innerHTML = "";
   const wrap = el("div", "empty");
   if (state.mode === "diy" && !hasFilters()) {
@@ -327,13 +409,44 @@ function buildEmptyState() {
 
 function resetFilters() {
   state.q = "";
-  for (const group of GROUPS) state.filters[group.key] = [];
+  for (const group of GROUPS) state.filters[group.from || group.key] = [];
   state.inverse = false;
-  renderInverse();
   if (refs.search) refs.search.value = "";
-  if (refs.clearSearch) refs.clearSearch.hidden = true;
   renderFilterGroups();
+  renderFsum();
   refresh();
+}
+
+function renderFsum() {
+  if (refs.fcount) refs.fcount.innerHTML = "<b>" + (state.data ? Number(state.data.total).toLocaleString("zh") : "—") + "</b>张命中";
+  const tokens = refs.tokens;
+  if (!tokens) return;
+  tokens.innerHTML = "";
+  const names = { cost: "费用", type: "类别", "type-units": "兵种", nation: "国家", rarity: "稀有度", series: "套装", pool: "现役", relation: "关系" };
+  let shown = 0;
+  for (const group of GROUPS) {
+    const key = group.from || group.key;
+    for (const value of state.filters[key] || []) {
+      shown++;
+      const facet = groupValues(group).find((v) => String(v.value) === value);
+      const token = el("button", "kz-token", (names[group.key] || group.title) + " " + ((facet && facet.label) || value) + " ×");
+      token.type = "button";
+      token.title = "移除该条件";
+      token.addEventListener("click", () => {
+        const list = state.filters[key];
+        list.splice(list.indexOf(value), 1);
+        renderFilterGroups();
+        scheduleRefresh();
+      });
+      tokens.appendChild(token);
+    }
+  }
+  if (state.inverse) {
+    shown++;
+    tokens.appendChild(el("span", "kz-token", "反选"));
+  }
+  tokens.hidden = shown === 0;
+  if (refs.clearAll) refs.clearAll.hidden = shown === 0;
 }
 
 function toggleSelect(id) {
@@ -346,7 +459,7 @@ function updateSelectionUI() {
   const count = state.selection.size;
   if (refs.selBar) refs.selBar.hidden = count === 0;
   if (refs.selCount) refs.selCount.textContent = String(count);
-  for (const node of document.querySelectorAll(".cc, .lr")) {
+  for (const node of document.querySelectorAll(".kz-card, .lr")) {
     const id = node.dataset.id;
     if (!id) continue;
     const on = state.selection.has(id);
@@ -362,6 +475,7 @@ function clearSelection() {
   updateSelectionUI();
 }
 
+// ---------- 详情抽屉 + 放大浮层 ----------
 async function openDetail(id) {
   state.selectedId = id;
   if (refs.drawer) {
@@ -394,71 +508,69 @@ function renderDetail(card) {
   const drawer = refs.drawer;
   drawer.innerHTML = "";
 
-  const head = el("div", "dd-head");
-  const close = el("button", "iconbtn", "×");
+  const box = el("div", "kz-detail");
+  const close = el("button", "kz-x", "×");
   close.type = "button";
   close.setAttribute("aria-label", "关闭详情");
   close.addEventListener("click", closeDetail);
-  head.appendChild(el("div", "dd-eyebrow", (card.nationName || "") + " · " + (card.typeName || "")));
-  head.appendChild(close);
-  drawer.appendChild(head);
-  const body = el("div", "dd-body");
+  box.appendChild(close);
 
+  const dimg = el("div", "kz-dimg");
   const img = document.createElement("img");
-  img.className = "dd-img";
   img.src = card.image;
   img.alt = card.name;
-  body.appendChild(img);
+  img.addEventListener("click", () => openLightbox(card));
+  dimg.appendChild(img);
+  const zoom = el("button", "kz-zoom", "放大");
+  zoom.type = "button";
+  zoom.setAttribute("data-zoom", "");
+  zoom.addEventListener("click", () => openLightbox(card));
+  dimg.appendChild(zoom);
+  box.appendChild(dimg);
 
-  const title = el("div", "dd-title");
-  title.appendChild(el("h2", "", card.name));
-  if (card.english) title.appendChild(el("span", "dd-en", card.english));
-  const cost = el("span", "dd-cost", card.cost === null ? "—" : String(card.cost));
-  cost.title = "费用";
-  title.appendChild(cost);
-  body.appendChild(title);
-
-  if (card.text) body.appendChild(el("p", "dd-text", card.text));
+  box.appendChild(el("div", "kz-meta", (card.nationName || "") + " · " + (card.typeName || "") + " · " + (card.series || "—") + " · " + (card.rarity || "—")));
+  const title = el("h2", "", card.name);
+  box.appendChild(title);
+  if (card.english) box.appendChild(el("p", "kz-en", card.english));
+  if (card.text) box.appendChild(el("p", "kz-text", card.text));
 
   const keywords = card.keywords || [];
   if (keywords.length) {
-    const kw = el("div", "dd-kw");
+    const kw = el("div", "kz-kw");
     for (const word of keywords) kw.appendChild(el("span", "chip on", word));
-    body.appendChild(kw);
+    box.appendChild(kw);
   }
 
-  const stats = el("div", "dd-stats");
+  const stats = el("dl", "kz-stats");
   const rows = [
     ["费用", card.cost === null ? "—" : String(card.cost)],
-    ["行动费用", card.actionCost === null || card.actionCost === undefined ? "—" : String(card.actionCost)],
-    ["攻击", card.attack === null || card.attack === undefined ? "—" : String(card.attack)],
-    ["防御", card.defense === null || card.defense === undefined ? "—" : String(card.defense)],
-    ["稀有度", card.rarity || "—"],
-    ["套装", card.series || "—"],
+    ["行动费用", card.actionCost == null ? "—" : String(card.actionCost)],
+    ["攻击", card.attack == null ? "—" : String(card.attack)],
+    ["防御", card.defense == null ? "—" : String(card.defense)],
     ["卡池", card.pool || "—"],
     ["导入码", card.importCode || "—"]
   ];
   for (const [key, value] of rows) {
-    const row = el("div", "dd-stat");
-    row.appendChild(el("span", "k", key));
-    row.appendChild(el("span", "v" + (key === "导入码" ? " mono" : ""), value));
+    const row = el("div", "");
+    row.appendChild(el("dt", "", key));
+    row.appendChild(el("dd", key === "导入码" ? "mono" : "", value));
     stats.appendChild(row);
   }
-  body.appendChild(stats);
+  box.appendChild(stats);
 
-  const flags = el("div", "dd-flags");
+  const flags = el("div", "kz-flags");
   flags.appendChild(el("span", "tag " + (card.playable ? "tag-ok" : "tag-token"), card.playable ? "可构筑" : "不可构筑"));
   if (card.isDiy) flags.appendChild(el("span", "tag tag-diy", "DIY"));
   if ((card.relations || []).includes("老兵")) flags.appendChild(el("span", "tag", "老兵"));
   if ((card.relations || []).includes("从属")) flags.appendChild(el("span", "tag", "从属"));
-  body.appendChild(flags);
+  box.appendChild(flags);
 
   const related = card.related || [];
   if (related.length) {
-    const box = el("div", "dd-related");
-    box.appendChild(el("div", "dd-sec-title", "关系卡（" + related.length + "）"));
+    const rel = el("div", "kz-rel");
+    rel.appendChild(el("h4", "", "关联卡牌（" + related.length + "）"));
     for (const item of related) {
-      const btn = el("button", "dd-rel");
+      const btn = el("button", "kz-relrow");
       btn.type = "button";
       if (item.thumb) {
         const thumb = document.createElement("img");
@@ -467,16 +579,15 @@ function renderDetail(card) {
         thumb.alt = "";
         btn.appendChild(thumb);
       }
-      btn.appendChild(el("span", "dd-rel-name", item.name));
-      btn.appendChild(el("span", "pill", item.type + (item.direction === "out" ? " →" : " ←")));
+      btn.appendChild(el("span", "", item.name));
+      btn.appendChild(el("i", "", item.type + (item.direction === "out" ? " →" : " ←")));
       btn.addEventListener("click", () => openDetail(item.id));
-      box.appendChild(btn);
+      rel.appendChild(btn);
     }
-    body.appendChild(box);
+    box.appendChild(rel);
   }
 
-  drawer.appendChild(body);
-  const actions = el("div", "dd-actions");
+  const actions = el("div", "kz-dact");
   const selectBtn = el("button", "btn gold", state.selection.has(card.id) ? "取消选择" : "加入测评选择");
   selectBtn.type = "button";
   selectBtn.addEventListener("click", () => {
@@ -497,13 +608,34 @@ function renderDetail(card) {
     });
     actions.appendChild(copy);
   }
-  drawer.appendChild(actions);
+  box.appendChild(actions);
+  drawer.appendChild(box);
 }
 
+// 放大浮层：一个框把卡牌框住，右上角取消；点背景 / Esc 也能关
+function openLightbox(card) {
+  const lb = refs.lightbox;
+  if (!lb) return;
+  lb.querySelector(".kz-lb-frame img").src = card.image;
+  lb.querySelector(".kz-lb-frame figcaption").innerHTML = "<b>" + card.name + "</b><span>" + (card.english || "") + " · " + (card.cost == null ? "—" : card.cost) + " 费 · " + (card.typeName || "") + "</span>";
+  lb.hidden = false;
+  document.body.dataset.lb = "open";
+  requestAnimationFrame(() => lb.classList.add("is-in"));
+}
+
+function closeLightbox() {
+  const lb = refs.lightbox;
+  if (!lb || lb.hidden) return;
+  lb.classList.remove("is-in");
+  delete document.body.dataset.lb;
+  setTimeout(() => { if (!lb.classList.contains("is-in")) lb.hidden = true; }, 380);
+}
+
+// ---------- 送入测评白板 ----------
 async function openEvalDialog() {
   const ids = [...state.selection];
   if (!ids.length) {
-    toast("先在卡牌上勾选，再送入测评白板", "warn");
+    toast("先在卡上勾选，再送入测评白板", "warn");
     return;
   }
   if (!refs.modal) return;
@@ -599,32 +731,32 @@ function closeEvalDialog() {
   if (refs.modal) refs.modal.hidden = true;
 }
 
-function togglePanel() {
-  state.panelOpen = !state.panelOpen;
-  if (page) page.classList.toggle("panel-collapsed", !state.panelOpen);
-}
-
 function bindEvents() {
-  refs.modeSeg.addEventListener("click", (ev) => {
-    const btn = ev.target.closest(".segbtn");
-    if (!btn) return;
-    state.mode = btn.dataset.value;
-    renderSegments();
-    refresh();
-  });
   refs.viewSeg.addEventListener("click", (ev) => {
-    const btn = ev.target.closest(".segbtn");
+    const btn = ev.target.closest("[data-view]");
     if (!btn) return;
-    state.view = btn.dataset.value;
-    renderSegments();
+    state.view = btn.dataset.view;
+    for (const b of refs.viewSeg.querySelectorAll("[data-view]")) {
+      b.classList.toggle("on", b === btn);
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    }
     renderResults();
   });
-  refs.fpToggle.addEventListener("click", togglePanel);
-  refs.fpExpand.addEventListener("click", togglePanel);
+  refs.modeSeg.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("[data-mode]");
+    if (!btn) return;
+    state.mode = btn.dataset.mode;
+    for (const b of refs.modeSeg.querySelectorAll("[data-mode]")) {
+      b.classList.toggle("on", b === btn);
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    }
+    refresh();
+  });
   refs.btnReset.addEventListener("click", resetFilters);
   refs.btnInverse.addEventListener("click", () => {
     state.inverse = !state.inverse;
-    renderInverse();
+    refs.btnInverse.classList.toggle("on", state.inverse);
+    refs.btnInverse.setAttribute("aria-pressed", state.inverse ? "true" : "false");
     refresh();
   });
   refs.btnEval.addEventListener("click", openEvalDialog);
@@ -638,13 +770,18 @@ function bindEvents() {
   refs.clearSearch.addEventListener("click", () => {
     state.q = "";
     refs.search.value = "";
+    if (refs.searchTop) refs.searchTop.value = "";
     refs.clearSearch.hidden = true;
     scheduleRefresh();
   });
+  refs.clearAll.addEventListener("click", resetFilters);
   refs.modalClose.addEventListener("click", closeEvalDialog);
   refs.evalCancel.addEventListener("click", closeEvalDialog);
   refs.evalConfirm.addEventListener("click", confirmEval);
   refs.modal.addEventListener("click", (ev) => { if (ev.target === refs.modal) closeEvalDialog(); });
+  refs.lightbox.addEventListener("click", (ev) => {
+    if (ev.target === refs.lightbox || ev.target.closest("[data-lightbox-close]")) closeLightbox();
+  });
   document.addEventListener("keydown", onKeydown);
 }
 
@@ -655,6 +792,7 @@ function onKeydown(ev) {
   }
   if (ev.key === "Escape") {
     if (refs.modal && !refs.modal.hidden) { closeEvalDialog(); return; }
+    if (refs.lightbox && !refs.lightbox.hidden) { closeLightbox(); return; }
     if (state.selectedId) { closeDetail(); return; }
   }
 }
@@ -662,54 +800,60 @@ function onKeydown(ev) {
 export default async function render({ view }) {
   state.selection = state.selection || new Set();
   view.innerHTML = "";
-  page = el("section", "cards-page" + (state.panelOpen ? "" : " panel-collapsed"));
+  page = el("div", "tool three");
   page.innerHTML = `
-    <aside class="filter-panel" id="filterPanel">
-      <div class="fp-head">
-        <span class="fp-title">筛选</span>
-        <button class="iconbtn" id="fpToggle" title="收起筛选面板" aria-label="收起筛选面板"><svg class="i"><use href="#i-panel"/></svg></button>
+    <aside class="side">
+      <div class="kz-filters" data-scroll>
+        <section class="kz-fg kz-fg-view">
+          <h4>视图与排序</h4>
+          <div class="kz-viewbar" data-viewbar>
+            <div class="kz-seg" id="cardViewSeg"></div>
+            <div class="kz-seg kz-seg-pool" id="cardModeSeg"></div>
+            <label class="kz-field kz-sort"><span>排序</span><select data-noop><option>费用</option><option>名称</option><option>推出时间</option></select></label>
+          </div>
+          <div class="kz-fcount" id="cardFcount"><b>—</b>张命中</div>
+        </section>
+        <div class="kz-fg" id="cardFilterGroups"></div>
+        <section class="kz-fg">
+          <h4>关键词</h4>
+          <label class="kz-field"><input id="cardSearch" type="search" placeholder="搜卡名 / 英文 / 卡牌文本" autocomplete="off" spellcheck="false"></label>
+          <div class="kz-fg-actions"><button class="kz-link" id="btnInverse" type="button" aria-pressed="false">反选</button><button class="kz-link" id="btnResetFilters" type="button">重置全部</button></div>
+        </section>
       </div>
-      <div class="fp-body">
-        <div class="fp-section">
-          <div class="fp-label">模式</div>
-          <div class="seg" id="modeSeg"></div>
-        </div>
-        <div class="fp-section">
-          <div class="fp-label">呈现形式</div>
-          <div class="seg" id="viewSeg"></div>
-        </div>
-        <button class="btn gold eval-btn" id="btnEval" type="button"><svg class="i"><use href="#i-chart"/></svg>测评</button>
-        <div class="fp-section fp-filters">
-          <div class="fp-filter-head"><span class="fp-label">筛选项</span><div class="fp-filter-actions"><button class="linkbtn" id="btnInverse" type="button" aria-pressed="false">反选</button><button class="linkbtn" id="btnResetFilters" type="button">重置</button></div></div>
-          <div class="filter-groups" id="filterGroups"></div>
-        </div>
-        <div class="fp-foot"><b id="matchCount">—</b> 张命中</div>
-      </div>
-      <button class="fp-expand" id="fpExpand" type="button" title="展开筛选面板"><svg class="i"><use href="#i-panel"/></svg><span>筛选</span></button>
     </aside>
-    <div class="cards-main">
-      <div class="cards-toolbar">
-        <div class="ct-left"><h1>卡牌库</h1><span class="ct-count" id="resultCount">—</span></div>
+    <section class="mid">
+      <div class="head">
+        <span class="kz-fsum"><span class="kz-tokens" id="cardTokens" hidden></span><button class="kz-link" id="cardClearAll" type="button" hidden>清空全部</button></span>
+        <span class="sp"></span>
         <div class="ct-search">
           <svg class="i"><use href="#i-search"/></svg>
-          <input id="cardSearch" type="search" placeholder="搜索卡名 / 英文 / 卡牌文本" autocomplete="off" spellcheck="false">
+          <input id="cardSearchTop" type="search" placeholder="搜索卡名 / 英文 / 卡牌文本" autocomplete="off" spellcheck="false">
           <button class="ct-clear" id="btnClearSearch" type="button" hidden>×</button>
         </div>
+        <button class="btn gold" id="btnEval" type="button"><svg class="i"><use href="#i-chart"/></svg>测评</button>
       </div>
       <div class="sel-bar" id="selBar" hidden>
         <span>已选 <b id="selCount">0</b> 张</span>
         <button class="btn primary" id="btnSendEval" type="button">送入测评白板</button>
         <button class="btn" id="btnClearSel" type="button">清空</button>
       </div>
-      <div class="cards-scroll" id="cardsScroll">
-        <div class="card-grid" id="cardGrid"></div>
+      <div class="gridwrap" data-scroll id="cardsScroll">
+        <div class="kz-grid" id="cardGrid"></div>
         <div class="card-list" id="cardList" hidden></div>
         <div class="cards-empty" id="cardsEmpty" hidden></div>
         <div class="cards-more" id="cardsMore"></div>
         <div class="cards-loading" id="cardsLoading" hidden>正在筛选…</div>
       </div>
+    </section>
+    <aside class="side detail" data-scroll id="detailDrawer" hidden aria-label="卡牌详情"></aside>
+    <div class="kz-lb" data-lightbox hidden>
+      <div class="kz-lb-back" data-lightbox-close></div>
+      <figure class="kz-lb-frame">
+        <button type="button" class="kz-lb-x" data-lightbox-close aria-label="取消放大">×</button>
+        <img alt="">
+        <figcaption><b></b><span></span></figcaption>
+      </figure>
     </div>
-    <aside class="detail-drawer" id="detailDrawer" hidden aria-label="卡牌详情"></aside>
     <div class="modal-backdrop" id="evalModal" hidden>
       <div class="modal" role="dialog" aria-modal="true" aria-label="送入测评白板">
         <div class="modal-head"><h2>送入测评白板</h2><button class="iconbtn" id="evalClose" type="button" aria-label="关闭">×</button></div>
@@ -722,14 +866,16 @@ export default async function render({ view }) {
     </div>`;
   view.appendChild(page);
 
+  // 双搜索框（左栏关键词 + 页头）同步
+  const searchTop = page.querySelector("#cardSearchTop");
+
   refs = {
-    modeSeg: page.querySelector("#modeSeg"),
-    viewSeg: page.querySelector("#viewSeg"),
-    filterGroups: page.querySelector("#filterGroups"),
-    matchCount: page.querySelector("#matchCount"),
-    resultCount: page.querySelector("#resultCount"),
-    fpToggle: page.querySelector("#fpToggle"),
-    fpExpand: page.querySelector("#fpExpand"),
+    modeSeg: page.querySelector("#cardModeSeg"),
+    viewSeg: page.querySelector("#cardViewSeg"),
+    filterGroups: page.querySelector("#cardFilterGroups"),
+    fcount: page.querySelector("#cardFcount"),
+    tokens: page.querySelector("#cardTokens"),
+    clearAll: page.querySelector("#cardClearAll"),
     btnReset: page.querySelector("#btnResetFilters"),
     btnInverse: page.querySelector("#btnInverse"),
     btnEval: page.querySelector("#btnEval"),
@@ -738,6 +884,7 @@ export default async function render({ view }) {
     selBar: page.querySelector("#selBar"),
     selCount: page.querySelector("#selCount"),
     search: page.querySelector("#cardSearch"),
+    searchTop,
     clearSearch: page.querySelector("#btnClearSearch"),
     grid: page.querySelector("#cardGrid"),
     list: page.querySelector("#cardList"),
@@ -745,32 +892,59 @@ export default async function render({ view }) {
     more: page.querySelector("#cardsMore"),
     loading: page.querySelector("#cardsLoading"),
     drawer: page.querySelector("#detailDrawer"),
+    lightbox: page.querySelector("[data-lightbox]"),
     modal: page.querySelector("#evalModal"),
     modalBody: page.querySelector("#evalBody"),
     modalClose: page.querySelector("#evalClose"),
     evalCancel: page.querySelector("#evalCancel"),
     evalConfirm: page.querySelector("#evalConfirm"),
-    evalNote: null,
     evalTitle: null
   };
-  refs.search.value = state.q;
-  if (state.q) refs.clearSearch.hidden = false;
 
-  renderSegments();
-  renderInverse();
+  // 模式与视图段
+  for (const item of MODES) {
+    const btn = el("button", "kz-tg" + (item.id === state.mode ? " on" : ""), item.label);
+    btn.type = "button";
+    btn.dataset.mode = item.id;
+    btn.setAttribute("aria-pressed", item.id === state.mode ? "true" : "false");
+    refs.modeSeg.appendChild(btn);
+  }
+  for (const item of VIEWS) {
+    const btn = el("button", "kz-tg" + (item.id === state.view ? " on" : ""), item.label);
+    btn.type = "button";
+    btn.dataset.view = item.id;
+    btn.setAttribute("aria-pressed", item.id === state.view ? "true" : "false");
+    refs.viewSeg.appendChild(btn);
+  }
+
+  refs.search.value = state.q;
+  const syncSearch = (source) => {
+    const other = source === refs.search ? searchTop : refs.search;
+    other.value = refs.search.value;
+    if (refs.clearSearch) refs.clearSearch.hidden = !refs.search.value;
+  };
+  refs.search.addEventListener("input", () => { syncSearch(refs.search); });
+  searchTop.addEventListener("input", () => {
+    refs.search.value = searchTop.value;
+    state.q = searchTop.value.trim();
+    if (refs.clearSearch) refs.clearSearch.hidden = !searchTop.value;
+    scheduleRefresh();
+  });
+  searchTop.addEventListener("keydown", (ev) => { if (ev.key === "Enter") scheduleRefresh(); });
+
   bindEvents();
   updateSelectionUI();
 
   const wantedFocus = store.get("focusCardSearch");
   if (wantedFocus) {
     store.set({ focusCardSearch: false });
-    refs.search.focus();
-    refs.search.select();
+    searchTop.focus();
+    searchTop.select();
   }
   const focusHandler = () => {
     if (!page || !page.isConnected) return;
-    refs.search.focus();
-    refs.search.select();
+    searchTop.focus();
+    searchTop.select();
   };
   window.addEventListener("kz:focus-search", focusHandler);
 

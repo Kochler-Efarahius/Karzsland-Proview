@@ -7,6 +7,7 @@ import store
 
 DEFAULTS = {
     "theme": "warm",
+    "scheme": "A",
     "topbarCollapsed": False,
     "quickbarWidth": 196,
     "quickbarHidden": False,
@@ -22,6 +23,7 @@ DEFAULTS = {
 
 THEMES = {"warm", "ink", "sand", "navy", "teal", "clay", "charcoal",
           "violet", "retro", "iron", "oxblood", "champagne"}
+SCHEMES = {"A", "B", "C", "D", "E"}
 EXPORT_MODES = {"code", "image", "both"}
 
 # 已知键的校验器：返回 True 表示合法
@@ -36,6 +38,8 @@ def _in_01(v):
 def _validate_one(key, value):
     if key == "theme":
         return isinstance(value, str) and value in THEMES
+    if key == "scheme":
+        return isinstance(value, str) and value in SCHEMES
     if key in ("topbarCollapsed", "quickbarHidden", "confirmDeleteDeck", "confirmDeleteBoard", "diyAllyGoldAllowed"):
         return _is_bool(value)
     if key == "quickbarWidth":
